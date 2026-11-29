@@ -242,3 +242,11 @@ equal-budget control comes before the second VLM.
   lost successes, the 15-point decision rule, probe arms). 186 tests pass. The notebook is set to
   `conv_eval,conv,conv_probe`; about 150 GPU hours, about 33 sessions. The operator runs the same
   notebook repeatedly; `conv_dz` is queued later, after the local sanitize of the completed runs.
+- Convergence, first result (2026-11-29, `results/convergence`, exact metric, 100 images, 16/255, JPEG 50 attack
+  scored through real JPEG 50): final-iterate success 21/100 at 500 steps, 27/100 at 1000, 37/100 at 2000;
+  best-so-far 21, 35, 46. The pre-specified rule fires (2000 vs 500 is +16 points against the 15-point MEI),
+  so for JPEG 50 the 500-step budget is not adequate for a ranking claim; the paper must say
+  "final-iterate rate at this budget". Successes are also lost along the grid (best-so-far exceeds
+  final-iterate). Still missing: checkpoint scoring (`conv_eval`, `ckpt_results.jsonl` is empty on Drive although
+  1000 checkpoint files are stored), the Dangerzone arm (`conv_dangerzone_ll_e16_s1000` 30/100 attacked) and
+  the three probe arms. Resumed-continuation caveat of plan section 2 applies.
