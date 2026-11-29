@@ -218,8 +218,8 @@ vn = lambda x, d=1: f"{x:.{d}f}"
 # ----------------------------------------------------------------------- slides (English)
 def s_title():
     s = new("", dark=True)
-    text(s, 0.9, 1.5, 11.6, 2.7, "Can Image Sanitization Prevent Adversarial Manipulation of Vision-Language Models?", 40, True, LIGHT_ON_DARK, DARK)
-    text(s, 0.9, 4.3, 11.6, 0.9, "Defense-aware attacks on Content Disarm and Reconstruction (CDR) and JPEG", 24, False, MUTED_ON_DARK, DARK)
+    text(s, 0.9, 1.5, 11.6, 2.7, "Can Content Sanitization Defend Vision-Language Models Against Adversarial Images?", 40, True, LIGHT_ON_DARK, DARK)
+    text(s, 0.9, 4.3, 11.6, 0.9, "An empirical evaluation of Dangerzone (CDR) and JPEG under defense-aware attacks", 24, False, MUTED_ON_DARK, DARK)
     text(s, 0.9, 5.6, 11.6, 1.0, ["Nông Văn Tình", "Advanced Computer Vision"], 24, False, LIGHT_ON_DARK, DARK)
     return s
 
@@ -257,12 +257,12 @@ def s_problem():
 
 
 def s_objectives():
-    s = new("Objective: measure how well JPEG and Dangerzone resist defense-aware attacks, a gap in the papers I read", "Objectives & Research Gap")
+    s = new("Objective: measure how well JPEG and Dangerzone resist defense-aware attacks", "Objectives & Research Gap")
     card(s, 0.6, 1.95, 6.3, 3.7, "Research questions", ["1. Does sanitization reduce attack success?", "2. Is Dangerzone better than JPEG?",
          "3. What changes when the attacker knows the defense?", "4. Does the result depend on the optimization budget?"], T_BLUE, INK, 22, 24, hcolor=ACC)
     for i, (h, b) in enumerate([("Adaptive evaluation [4]", "attacks designed against the defense"), ("JPEG as a defense [5]", "proposed and evaluated before"), ("Image CDR [6]", "image-rebuilding systems already exist")]):
         card(s, 7.1, 1.95 + i * 1.25, 5.7, 1.1, h, [b], T_GRAY, INK, 20, 22)
-    card(s, 0.6, 5.85, 12.2, 0.95, None, ["Gap: in the papers I read, none evaluates a deployed CDR tool under a defense-aware attack on a VLM."], ACC, "FFFFFF", 22, 22, line=ACC)
+    card(s, 0.6, 5.85, 12.2, 0.95, None, ["Gap: I found no evaluation of a deployed CDR tool under a defense-aware attack on a VLM (search not exhaustive)."], ACC, "FFFFFF", 22, 22, line=ACC)
     return s
 
 
@@ -275,7 +275,7 @@ def s_system():
     card(s, 8.75, 1.85, 4.05, 2.25, "OUTPUT", ["VLM answer", "Attack success or failure", "Clean accuracy, statistics"], T_GREEN, INK, 20, 24, hcolor="166534")
     card(s, 0.6, 4.55, 1.6, 1.6, "200 images", None, T_GRAY, INK, 20, 22, align=PP_ALIGN.CENTER)
     arrow(s, 2.25, 5.15, 0.3, 0.35)
-    card(s, 2.6, 4.55, 2.2, 1.6, "Attack generator", ["PGD, cached"], T_BLUE, INK, 20, 22, align=PP_ALIGN.CENTER)
+    card(s, 2.6, 4.55, 2.2, 1.6, "Attacks", ["PGD; aware: per defense"], T_BLUE, INK, 20, 22, align=PP_ALIGN.CENTER)
     arrow(s, 4.85, 5.15, 0.3, 0.35)
     card(s, 5.2, 4.55, 3.5, 0.5, "No defense", None, T_GRAY, INK, 20, 20, align=PP_ALIGN.CENTER)
     card(s, 5.2, 5.15, 3.5, 0.5, "JPEG 50", None, T_AMBER, INK, 20, 20, align=PP_ALIGN.CENTER)
@@ -284,17 +284,17 @@ def s_system():
     card(s, 9.1, 4.55, 1.5, 1.6, "LLaVA", None, ACC, "FFFFFF", 20, 22, line=ACC, align=PP_ALIGN.CENTER)
     arrow(s, 10.65, 5.15, 0.3, 0.35)
     card(s, 11.0, 4.55, 1.8, 1.6, "Scoring", ["+ statistics"], T_GREEN, INK, 20, 22, align=PP_ALIGN.CENTER)
-    foot(s, "Model level: image + question → VLM → answer. Experiment level: the whole pipeline. Each attack is generated once and reused for all three branches.")
+    foot(s, "Model level: image + question → VLM → answer. Experiment level: the whole pipeline. Aware attacks are optimized per defense; every adversarial image is stored and scored through its real defense.")
     return s
 
 
 def s_defenses():
     s = new("JPEG discards detail; Dangerzone rebuilds the file from rasterized pixels", "JPEG & Dangerzone Defenses")
-    card(s, 0.6, 1.95, 4.0, 3.7, "JPEG 50 [5]", ["Lossy compression", "Removes high-frequency detail", "Pillow, quality 50"], T_AMBER, INK, 22, 24)
+    card(s, 0.6, 1.95, 4.0, 3.7, "JPEG 50", ["Lossy compression", "Removes high-frequency detail", "Pillow, quality 50"], T_AMBER, INK, 22, 24)
     card(s, 4.8, 1.95, 4.0, 3.7, "Dangerzone [7]", ["Opens the file in a sandbox", "Rasterizes it to pixels", "Rebuilds a clean file", "Not a machine-learning model"], T_BLUE, INK, 22, 24)
-    card(s, 9.0, 1.95, 3.8, 3.7, "Lossless adapter", ["Dangerzone needs a PDF", "Legacy adapter hid a JPEG 75 step", "New adapter embeds pixels unchanged"], T_GRAY, INK, 20, 24)
+    card(s, 9.0, 1.95, 3.8, 3.7, "Lossless adapter", ["Dangerzone needs a PDF", "Legacy adapter hid a JPEG 75 step", "New adapter: no JPEG step, still rasterizes"], T_GRAY, INK, 20, 24)
     card(s, 0.6, 5.9, 12.2, 0.9, None, ["All Dangerzone results use the lossless adapter."], ACC, "FFFFFF", 22, 22, line=ACC)
-    foot(s, "Image CDR has also been studied in [6].")
+    foot(s, "JPEG as a defense: [5] (only its JPEG step is used here, not all of SHIELD). Image CDR: [6].")
     return s
 
 
@@ -306,16 +306,15 @@ def s_method():
     chips = ["Image → model", "Compute loss", "Compute gradient", "Update pixels (1/255)", "Project to budget"]
     for i, c in enumerate(chips):
         card(s, 0.6 + i * 2.5, 4.4, 2.25, 0.85, None, [c], T_GRAY if i % 2 == 0 else "FFFFFF", INK, 20, 20, align=PP_ALIGN.CENTER)
-    card(s, 0.6, 5.5, 12.2, 1.3, "BPDA [3]: defenses block gradients", ["Forward: real JPEG, or a fitted surrogate for Dangerzone. Backward: a smooth approximation. Final results use the real Dangerzone."], T_AMBER, INK, 20, 22)
+    card(s, 0.6, 5.5, 12.2, 1.3, "BPDA [3]: defenses block gradients", ["Forward: real JPEG, or a fitted linear surrogate for Dangerzone. Backward: a smooth approximation. All reported results are scored through the real defenses."], T_AMBER, INK, 20, 22)
     return s
 
 
 def s_impl():
     s = new("I built the experimental framework and validation workflow; the core algorithms are existing tools", "Implementation & Contributions")
-    card(s, 0.6, 1.95, 4.6, 4.7, "Existing methods and tools", ["LLaVA-1.5-7B [1]", "ImageNet", "Dangerzone [7], JPEG", "PGD [2], BPDA [3]"], T_GRAY, INK, 22, 24)
-    card(s, 5.4, 1.95, 7.4, 4.7, "My implementation and research work", ["Reproducible experiment pipeline", "Differentiable LLaVA wrapper, lossless adapter",
-         "PGD + BPDA integration, validated surrogate", "Resumable runs on Colab", "Scoring, statistics, figures",
-         "Confound detection and correction; reproducibility checks"], T_BLUE, INK, 22, 24, hcolor=ACC)
+    card(s, 0.6, 1.95, 3.95, 4.7, "Existing methods and tools", ["LLaVA-1.5-7B [1]", "ImageNet", "Dangerzone [7], JPEG", "PGD [2], BPDA [3]"], T_GRAY, INK, 22, 24)
+    card(s, 4.7, 1.95, 4.1, 4.7, "Engineering contributions", ["Differentiable LLaVA wrapper", "Lossless Dangerzone adapter", "PGD + BPDA integration, surrogate", "Resumable runs, reproducibility checks"], T_BLUE, INK, 20, 24, hcolor=ACC)
+    card(s, 8.95, 1.95, 3.85, 4.7, "Research contributions", ["Matched-budget comparison", "Hidden JPEG 75 confound found and fixed", "Paired statistics, convergence study"], T_GREEN, INK, 20, 24, hcolor="166534")
     foot(s, "Verified against the repository (src/, scripts/, tests/). No algorithm was invented in this project.")
     return s
 
@@ -378,10 +377,10 @@ def s_analysis():
         series_style(ser, col, '0"%"')
     d = {t["epsilon"]: t for t in TESTS if t["id"].startswith("cdr_vs_jpeg")}
     t8, t16 = d[0.031372549], d[0.062745098]
-    card(s, 6.8, 1.9, 6.0, 1.1, "Dangerzone vs JPEG 50 (aware)", [f"+{vn(t8['diff_a_minus_b'] * 100)} pts (8/255), +{vn(t16['diff_a_minus_b'] * 100)} pts (16/255)"], T_BLUE, INK, 20, 22)
-    card(s, 6.8, 3.15, 6.0, 1.1, "500 steps is a budget, not a limit", ["JPEG 50: 21% rises to 37% at 2000 steps"], T_AMBER, INK, 20, 22)
-    card(s, 6.8, 4.35, 6.0, 1.1, "Clean images", ["Accuracy unchanged (68.5%)"], T_GRAY, INK, 20, 22)
-    card(s, 6.8, 5.55, 6.0, 1.3, "Limitations", ["One VLM, one task, one CDR tool; attacks not converged"], T_RED, INK, 20, 22)
+    card(s, 6.8, 1.85, 6.0, 1.05, "Dangerzone vs JPEG 50 (aware)", [f"+{vn(t8['diff_a_minus_b'] * 100)} pts (8/255), +{vn(t16['diff_a_minus_b'] * 100)} pts (16/255)"], T_BLUE, INK, 20, 22)
+    card(s, 6.8, 2.95, 6.0, 1.05, "500 steps is a budget, not a limit", ["JPEG 50: 21% rises to 37% at 2000 steps"], T_AMBER, INK, 20, 22)
+    card(s, 6.8, 4.05, 6.0, 1.65, "Clean images", ["Accepted-set accuracy 68.5%, same in all three conditions; answer set defined post hoc"], T_GRAY, INK, 20, 22)
+    card(s, 6.8, 5.75, 6.0, 1.15, "Limitations", ["One VLM, one CDR tool, not converged"], T_RED, INK, 20, 22)
     return s
 
 
@@ -392,20 +391,24 @@ def s_conclude():
              ("Not concluded", ["That all CDR tools fail", "That JPEG is always better"])]
     for i, (h, b) in enumerate(cards):
         card(s, 0.6 + i * 4.15, 1.95, 3.95, 2.8, h, b, [T_BLUE, T_GREEN, T_AMBER][i], INK, 20, 24)
-    card(s, 0.6, 4.95, 12.2, 1.9, "Content sanitization does not automatically guarantee adversarial robustness.", ["Treat an input filter as a defense only after testing it against an attacker who knows it."], ACC, "FFFFFF", 22, 24, line=ACC)
+    card(s, 0.6, 4.95, 12.2, 1.9, "Content sanitization does not automatically guarantee adversarial robustness.", ["Robustness claims require evaluation against sufficiently strong, defense-aware attacks."], ACC, "FFFFFF", 22, 24, line=ACC)
     return s
 
 
 def s_future():
-    s = new("Future work: finish the running experiments, then broaden models, defenses and attacks", "Future Work")
-    card(s, 0.6, 1.95, 3.9, 4.8, "Done", ["500-step matched comparison", "Surrogate validation", "JPEG 50 convergence study"], T_GREEN, INK, 22, 24)
-    card(s, 4.7, 1.95, 3.9, 4.8, "Running", ["Dangerzone convergence (30 of 100 images)", "Checkpoint scoring", "Restarts, optimizer variants"], T_AMBER, INK, 22, 24)
-    card(s, 8.8, 1.95, 4.0, 4.8, "Planned (no results yet)", ["Stronger adaptive attacks and convergence", "Additional VLMs, e.g. Qwen2-VL-2B", "Isolate Dangerzone from PDF wrapping", "More datasets, CDR tools, attack types"], T_GRAY, INK, 20, 24)
+    s = new("Future work: stronger attacks, other models, an ablation of the CDR pipeline, and broader evaluation", "Future Work")
+    items = [("Stronger adaptive attacks", "Longer budgets, restarts, other optimizers; finish the Dangerzone convergence study", T_AMBER),
+             ("Cross-model validation", "Repeat the experiments on another VLM, e.g. Qwen2-VL-2B", T_BLUE),
+             ("CDR pipeline ablation", "Separate Dangerzone from PDF wrapping and rasterization", T_GRAY),
+             ("Broader security evaluation", "More datasets, CDR tools and visual attack types", T_GREEN)]
+    for i, (h, b, c) in enumerate(items):
+        card(s, 0.6 + (i % 2) * 6.2, 1.95 + (i // 2) * 2.5, 6.0, 2.3, h, [b], c, INK, 22, 26)
+    foot(s, "Convergence for Dangerzone has only the 500-step point so far, so no ranking conclusion is drawn.")
     return s
 
 
 REFS = [
-    "[1] H. Liu, C. Li, Y. Li, and Y. J. Lee, “Improved baselines with visual instruction tuning,” arXiv:2310.03744, 2023.",
+    "[1] H. Liu, C. Li, Y. Li, and Y. J. Lee, “Improved baselines with visual instruction tuning,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2024, pp. 26296–26306.",
     "[2] A. Madry, A. Makelov, L. Schmidt, D. Tsipras, and A. Vladu, “Towards deep learning models resistant to adversarial attacks,” arXiv:1706.06083, 2017.",
     "[3] A. Athalye, N. Carlini, and D. Wagner, “Obfuscated gradients give a false sense of security: Circumventing defenses to adversarial examples,” arXiv:1802.00420, 2018.",
     "[4] F. Tramèr, N. Carlini, W. Brendel, and A. Madry, “On adaptive attacks to adversarial example defenses,” arXiv:2002.08347, 2020.",
