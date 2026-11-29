@@ -1,13 +1,15 @@
 <section id="a2" data-transition="fade">
-<p class="kick">APPENDIX A2</p>
-<h2>Backup: how the Dangerzone surrogate was checked</h2>
+<p class="kick">PHỤ LỤC A2</p>
+<h2>Slide phụ: cách kiểm tra surrogate của Dangerzone</h2>
 <div class="col" style="gap:28px;margin-top:12px">
-<div class="box"><h3>Output match</h3>48.9 dB on held-out clean images, 48.1 dB on held-out attacked images.</div>
-<div class="box"><h3>Direction check</h3>Along the final perturbation, the real tool's response matches the surrogate's prediction with median cosine 0.993 (16/255) and 0.977 (8/255). An identity baseline gives about 0.78.</div>
-<div class="box warn"><h3 style="color:#1B2430">Limit</h3>This checks the directions the attack used, not the real tool's local gradient.</div>
+<div class="box"><h3>Độ giống đầu ra</h3>48,9 dB trên ảnh sạch giữ lại, 48,1 dB trên ảnh bị tấn công giữ lại.</div>
+<div class="box"><h3>Kiểm tra hướng</h3>Dọc nhiễu cuối cùng, đáp ứng của công cụ thật khớp dự đoán của surrogate với cosine trung vị 0,993 (16/255) và 0,977 (8/255). Baseline đồng nhất cho khoảng 0,78.</div>
+<div class="box warn"><h3 style="color:#1B2430">Giới hạn</h3>Đây là kiểm tra các hướng mà tấn công đã dùng, không phải gradient cục bộ của công cụ thật.</div>
 </div>
-<p class="src">Source: results/surrogate_check/*.json and docs/phase3_plan.md.</p>
-<aside>VI: Phụ lục A2: độ giống đầu ra 48,9 dB (sạch) và 48,1 dB (ảnh đối kháng) trên ảnh giữ lại. Hướng đáp ứng dọc nhiễu cuối: cosine trung vị 0,993 (16/255) và 0,977 (8/255) so với 0,78 của baseline đồng nhất. Giới hạn: kiểm tra hướng mà tấn công đã dùng, không phải gradient cục bộ của công cụ thật.
+<p class="src">Nguồn: results/surrogate_check/*.json và docs/phase3_plan.md.</p>
+<aside>CẦN HIỂU: Độ giống đầu ra 48,9 dB (sạch) và 48,1 dB (đối kháng). Hướng đáp ứng dọc nhiễu cuối: cosine trung vị 0,993 và 0,977 so với 0,78 của baseline đồng nhất. Giới hạn: không phải gradient cục bộ.
 
-EN: Backup slide on the surrogate. On held-out images, the surrogate matches the real Dangerzone output at about forty-eight decibels. Along the final perturbation, the real tool's response agrees with the surrogate with median cosine zero point nine nine three at the larger budget. The identity baseline gives about zero point seven eight. This does not prove the local gradients agree.</aside>
+LỜI THOẠI: Đây là slide phụ về surrogate. Trên các ảnh giữ lại, surrogate khớp đầu ra của Dangerzone thật ở khoảng bốn mươi tám đê-xi-ben. Dọc theo nhiễu cuối cùng, đáp ứng của công cụ thật khớp với surrogate với cosine trung vị không phẩy chín chín ba ở ngân sách lớn. Baseline đồng nhất cho khoảng không phẩy bảy tám. Điều này không chứng minh gradient cục bộ giống nhau.
+
+HƯỚNG DẪN: Chỉ dùng khi bị hỏi về surrogate.</aside>
 </section>

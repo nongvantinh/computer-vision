@@ -1,26 +1,26 @@
 <section id="phase1" data-transition="fade">
-<p class="kick">PHASE 1</p>
-<h2>The first results looked like a perfect defense, and were misleading</h2>
+<p class="kick">GIAI ĐOẠN 1</p>
+<h2>Kết quả ban đầu trông như phòng thủ hoàn hảo, nhưng gây hiểu lầm</h2>
 <div class="row" style="gap:48px;margin-top:8px">
 <div class="row" style="gap:24px;align-items:center;width:960px">
-<div class="col" style="align-items:center;width:400px"><img class="pic" src="/_blob/dcdda5ee94903261b2cf2ec3f769aa5b" alt="Attacked photo, no defense" style="width:380px;height:380px"><p class="cap" style="font-size:26px">No defense: “Shih-Tzu”</p></div>
+<div class="col" style="align-items:center;width:400px"><img class="pic" src="/_blob/dcdda5ee94903261b2cf2ec3f769aa5b" alt="Ảnh bị tấn công, không phòng thủ" style="width:380px;height:380px"><p class="cap" style="font-size:26px">Không phòng thủ: “Shih-Tzu”</p></div>
 <x-shape kind="arrow-right" style="width:70px;height:46px;background:#4A5568"></x-shape>
-<div class="col" style="align-items:center;width:400px"><img class="pic" src="/_blob/319ccceaf0f9446e9efe9692ad16dd52" alt="The same photo after Dangerzone" style="width:380px;height:380px"><p class="cap" style="font-size:26px">After Dangerzone: “Cat”</p></div>
+<div class="col" style="align-items:center;width:400px"><img class="pic" src="/_blob/319ccceaf0f9446e9efe9692ad16dd52" alt="Cùng ảnh sau Dangerzone" style="width:380px;height:380px"><p class="cap" style="font-size:26px">Sau Dangerzone: “Cat”</p></div>
 </div>
 <div class="col" style="width:660px;gap:16px">
-<div class="box">With no defense the attack works on 21, 52 and 104 of 200 images (4, 8, 16/255)</div>
-<div class="box">Through JPEG or Dangerzone: about 0</div>
-<div class="box bad fragment" style="font-weight:600">Problem 1: the attacker ignored the defense</div>
-<div class="box bad fragment" style="font-weight:600">Problem 2: the first adapter hid a JPEG 75</div>
+<div class="box">Không có phòng thủ, tấn công thành công trên 21, 52 và 104 trong 200 ảnh (4, 8, 16/255)</div>
+<div class="box">Qua JPEG hoặc Dangerzone: gần 0</div>
+<div class="box bad fragment" style="font-weight:600">Vấn đề 1: kẻ tấn công bỏ qua cơ chế phòng thủ</div>
+<div class="box bad fragment" style="font-weight:600">Vấn đề 2: adapter đầu tiên ngầm có JPEG 75</div>
 </div>
 </div>
-<p class="src">Exact match, 200-step attack without the defense in the loop (results/corrected). Images: real example, defense-unaware attack.</p>
+<p class="src">So khớp chính xác, tấn công 200 bước không có phòng thủ trong vòng lặp (results/corrected). Ảnh: ví dụ thật, kẻ tấn công không biết phòng thủ.</p>
 <div class="pg"></div>
-<aside>VI: Giai đoạn 1: kẻ tấn công không biết defense. Không có defense, tấn công thành công 21, 52, 104 trên 200 ảnh (4, 8, 16/255, exact match). Qua JPEG hay Dangerzone gần như về 0, trông như defense hoàn hảo. Hai vấn đề: (1) kẻ tấn công chưa biết defense; (2) adapter Dangerzone đầu tiên chứa JPEG 75, mà JPEG 75 một mình đã loại 184 trong 185 tấn công thành công. Vậy kết quả đó không thể ghi cho Dangerzone. Bài học: kết quả đẹp vẫn có thể dẫn đến kết luận sai nếu không kiểm soát biến gây nhiễu.
+<aside>CẦN HIỂU: Giai đoạn 1: kẻ tấn công không biết phòng thủ. Không có phòng thủ, thành công 21, 52, 104 trên 200 ảnh. Qua JPEG hay Dangerzone gần như về 0, trông như phòng thủ hoàn hảo. Hai vấn đề: kẻ tấn công chưa biết phòng thủ; adapter Dangerzone đầu chứa JPEG 75, mà JPEG 75 một mình đã loại 184 trong 185 tấn công thành công.
 
-EN: Let me explain why the first results were misleading. In the first phase, the attacker did not know the defense. With no defense, the attack worked on 21, 52, and 104 images out of 200 at the three budgets. After JPEG or Dangerzone, almost none worked. That looks like a perfect defense. [Click] But the attacker did not know the defense. [Click] And my first Dangerzone adapter included a hidden JPEG step, which alone removed nearly all of those attacks. So the good result could not be credited to Dangerzone. A good-looking result can still lead to a wrong conclusion.
+LỜI THOẠI: Mình giải thích vì sao các kết quả đầu tiên gây hiểu lầm. Ở giai đoạn đầu, kẻ tấn công không biết cơ chế phòng thủ. Khi không có phòng thủ, tấn công thành công trên 21, 52 và 104 trong 200 ảnh ở ba mức ngân sách. Sau JPEG hoặc Dangerzone, gần như không còn cái nào. Trông như một cơ chế phòng thủ hoàn hảo. [Bấm] Nhưng kẻ tấn công không biết cơ chế phòng thủ. [Bấm] Và adapter Dangerzone đầu tiên của mình có một bước JPEG ẩn, mà riêng bước đó đã loại gần hết các tấn công. Vậy kết quả tốt này không thể ghi cho Dangerzone. Một kết quả trông đẹp vẫn có thể dẫn đến kết luận sai.
 
-Hướng dẫn: Giọng thừa nhận sai sót bình tĩnh, đây là điểm cộng về trung thực khoa học.
+HƯỚNG DẪN: Giọng thừa nhận sai sót bình tĩnh. Đây là điểm cộng về sự trung thực khoa học.
 
-Hỏi đáp: Did you correct the earlier report? Yes. An erratum documents the JPEG 75 in the first adapter and that 39 baseline rows were scored on different pixels than the stored arrays. The conclusions did not change.</aside>
+HỎI ĐÁP: Bạn có đính chính báo cáo trước không? Có. Một erratum ghi lại rằng điều kiện Dangerzone đầu tiên chứa JPEG 75, và 39 hàng baseline bị chấm trên pixel khác với mảng đã lưu. Kết luận không thay đổi.</aside>
 </section>

@@ -1,26 +1,26 @@
 <section id="cdr" data-transition="fade">
-<p class="kick">BACKGROUND</p>
-<h2>Content Disarm and Reconstruction rebuilds a file instead of inspecting it</h2>
+<p class="kick">KIẾN THỨC NỀN</p>
+<h2>CDR dựng lại tệp thay vì kiểm tra tệp</h2>
 <div class="flow" style="margin-top:16px">
-<div class="step" style="width:360px;height:130px">Untrusted file</div>
+<div class="step" style="width:360px;height:130px">Tệp không đáng tin</div>
 <x-shape kind="arrow-right" style="width:60px;height:44px;background:#4A5568"></x-shape>
-<div class="step" style="width:360px;height:130px">Open in a sandbox</div>
+<div class="step" style="width:360px;height:130px">Mở trong sandbox</div>
 <x-shape kind="arrow-right" style="width:60px;height:44px;background:#4A5568"></x-shape>
-<div class="step" style="width:360px;height:130px">Render to plain pixels</div>
+<div class="step" style="width:360px;height:130px">Chuyển thành ảnh điểm thuần</div>
 <x-shape kind="arrow-right" style="width:60px;height:44px;background:#4A5568"></x-shape>
-<div class="step blue" style="width:360px;height:130px">Build a new, clean file</div>
+<div class="step blue" style="width:360px;height:130px">Dựng tệp mới, sạch</div>
 </div>
 <div class="row" style="margin-top:24px">
-<div class="box good fragment" style="width:810px;height:200px;font-weight:600;align-items:center;text-align:center">Designed to remove<span style="font-weight:400">dangerous file content</span></div>
-<div class="box warn fragment" style="width:810px;height:200px;font-weight:600;align-items:center;text-align:center">Not designed to remove<span style="font-weight:400">small pixel changes that fool an AI model</span></div>
+<div class="box good fragment" style="width:810px;height:200px;font-weight:600;align-items:center;text-align:center">Được thiết kế để loại bỏ<span style="font-weight:400">nội dung nguy hiểm trong tệp</span></div>
+<div class="box warn fragment" style="width:810px;height:200px;font-weight:600;align-items:center;text-align:center">Không được thiết kế để loại bỏ<span style="font-weight:400">thay đổi pixel nhỏ đánh lừa mô hình AI</span></div>
 </div>
-<p class="src">Tool used: Dangerzone. We test whether its side effects (re-rendering) also weaken pixel attacks.</p>
+<p class="src">Công cụ dùng: Dangerzone. Ta kiểm tra xem tác dụng phụ (kết xuất lại ảnh) có làm yếu tấn công pixel không.</p>
 <div class="pg"></div>
-<aside>VI: CDR: thay vì cố phát hiện mã độc trong tệp, bỏ cấu trúc gốc và dựng lại tệp mới từ nội dung hiển thị. Dangerzone làm vậy: mở tệp trong sandbox, chuyển thành ảnh điểm, tạo lại tệp sạch. Quan trọng: CDR sinh ra để loại mã độc trong tệp, không phải để chống nhiễu pixel đối kháng. Nghiên cứu chỉ hỏi liệu hiệu ứng phụ có tình cờ giúp được không. Đừng nói Dangerzone sinh ra để chống adversarial.
+<aside>CẦN HIỂU: CDR: thay vì cố phát hiện mã độc trong tệp, bỏ cấu trúc gốc và dựng lại tệp mới từ nội dung hiển thị. Dangerzone: mở tệp trong sandbox, chuyển thành ảnh điểm, tạo lại tệp sạch. CDR sinh ra để loại mã độc, không phải để chống nhiễu pixel đối kháng. Đừng nói Dangerzone sinh ra để chống adversarial.
 
-EN: Content Disarm and Reconstruction, or CDR, is a security idea for untrusted files. Instead of trying to detect what is dangerous, the tool throws away the original file structure and builds a new, clean file from what you can see. Dangerzone does this by opening the file in a sandbox, turning it into plain pixels, and rebuilding it. [Click] Notice what it is designed for. It removes dangerous file content. [Click] It is not designed to remove small pixel changes that fool an AI model. So our question is whether its side effects might help anyway.
+LỜI THOẠI: Vô hiệu hóa và tái tạo nội dung, viết tắt là CDR, là một ý tưởng bảo mật cho các tệp không đáng tin. Thay vì cố phát hiện cái gì nguy hiểm, công cụ bỏ toàn bộ cấu trúc gốc của tệp và dựng một tệp mới, sạch, từ những gì ta nhìn thấy. Dangerzone làm việc này bằng cách mở tệp trong sandbox, chuyển thành ảnh điểm thuần, rồi dựng lại. [Bấm] Hãy chú ý nó được thiết kế để làm gì. Nó loại bỏ nội dung nguy hiểm trong tệp. [Bấm] Nó không được thiết kế để loại bỏ những thay đổi pixel nhỏ đánh lừa mô hình AI. Vì vậy câu hỏi của ta là liệu tác dụng phụ của nó có tình cờ giúp được hay không.
 
-Hướng dẫn: Hai lần bấm hiện hai ô cuối. Nhấn mạnh not designed for, đây là điểm công bằng với Dangerzone.
+HƯỚNG DẪN: Hai lần bấm hiện hai ô cuối. Nhấn mạnh "không được thiết kế để": đây là điểm công bằng với Dangerzone.
 
-Hỏi đáp: Is Dangerzone designed to stop adversarial images? No. It neutralizes malicious file content. I test a side effect, which is a different question.</aside>
+HỎI ĐÁP: Dangerzone có được thiết kế để chống ảnh đối kháng không? Không. Nó được thiết kế để vô hiệu hóa nội dung độc hại trong tệp. Mình kiểm tra một tác dụng phụ, đó là một câu hỏi khác.</aside>
 </section>

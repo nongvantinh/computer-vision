@@ -1,52 +1,22 @@
 [
- [
-  "Is the attacker realistic? Would they know the defense and the model?",
-  "This is a white-box setting: the attacker has the model weights and knows the defense. It is the standard way to test a defense, because secrecy is a weak protection. A black-box attacker is harder, and I did not test one.",
-  "Đây là kịch bản white-box: kẻ tấn công có trọng số mô hình và biết defense. Đó là cách kiểm tra chuẩn vì bí mật là lớp bảo vệ yếu. Kịch bản black-box khó hơn và chưa được kiểm tra."
- ],
- [
-  "What is the difference between final-iterate and best-so-far success?",
-  "Final iterate is whether the last image of the attack works. Best-so-far counts an image if any saved checkpoint worked. Best-so-far can only go up, and a gap between them means some successes were lost along the way.",
-  "Final-iterate: ảnh cuối của vòng lặp có thành công không. Best-so-far: ảnh có từng thành công ở checkpoint nào không. Khoảng cách nghĩa là có ảnh thành công rồi mất."
- ],
- [
-  "Why a linear surrogate for Dangerzone?",
-  "I fitted it from input and output pairs of the real tool, and a linear model reproduced the output at 48.9 dB on held-out images. It is a modeling choice, and a different surrogate could give a different attack strength.",
-  "Surrogate được fit từ cặp đầu vào và đầu ra của công cụ thật; mô hình tuyến tính tái tạo đầu ra ở 48,9 dB trên ảnh giữ lại. Đây là lựa chọn mô hình, surrogate khác có thể cho kết quả khác."
- ],
- [
-  "What does the lossless adapter mean?",
-  "To send an image through Dangerzone it must be in a PDF. My first PDF writer compressed the image as a JPEG 75. The lossless adapter embeds the pixels without compression, so JPEG is not hidden in the Dangerzone condition.",
-  "Dangerzone cần PDF. Adapter đầu nén ảnh thành JPEG 75. Adapter lossless nhúng pixel không nén, nên không còn JPEG ẩn."
- ],
- [
-  "Does the result mean Dangerzone is a bad tool?",
-  "No. It is built to neutralize malicious file content. I tested something it was not designed for. The result says the tested pipeline does not stop an attacker who accounts for it.",
-  "Không. Dangerzone sinh ra để chống mã độc trong tệp. Nghiên cứu kiểm tra thứ nó không được thiết kế cho."
- ],
- [
-  "Did you plan the analysis before seeing the data?",
-  "The main tests and the success rule for the confirmatory runs were registered before the runs. Changes made later, such as the exact-match metric and the equal-budget control, are marked as post hoc and not registered.",
-  "Các kiểm định chính được đăng ký trước. Thay đổi sau đó (exact match, kiểm soát cùng số bước) được đánh dấu là post hoc."
- ],
- [
-  "How does this relate to earlier work on adaptive attacks?",
-  "Adaptive evaluation is the recommended practice for defenses (for example Carlini and coauthors 2019, and Tramèr and coauthors 2020). My contribution is applying it to a real CDR tool and JPEG on a vision-language model. I do not claim a new attack.",
-  "Đánh giá adaptive là thực hành được khuyến nghị (Carlini 2019, Tramèr 2020). Đóng góp là áp dụng cho CDR thật và JPEG trên VLM. Không tuyên bố tấn công mới."
- ],
- [
-  "Could a different JPEG quality change the result?",
-  "Probably, and I only attacked JPEG 50 adaptively at full scale. A higher quality removes less of the perturbation, so I would expect it to be easier to attack. I did not test that.",
-  "Chỉ tấn công adaptive JPEG 50 ở quy mô đầy đủ. Chất lượng cao hơn loại bỏ ít nhiễu hơn nên có thể dễ bị tấn công hơn, nhưng chưa kiểm tra."
- ],
- [
-  "Why does the attack use 1/255 steps with random start?",
-  "Constant sign steps of 1/255 inside the epsilon ball are a standard PGD setup, and the random start avoids one fixed starting point. The same settings and seed are used for aware and unaware attackers.",
-  "Bước dấu cố định 1/255 và khởi tạo ngẫu nhiên là thiết lập PGD chuẩn. Cùng thiết lập và seed cho cả hai loại kẻ tấn công."
- ],
- [
-  "Are the numbers reproducible?",
-  "The analysis scripts regenerate every table from the stored run files, and checksums of the raw files are recorded. The GPU attacks themselves are not bit-reproducible, so rerunning an attack gives slightly different images.",
-  "Script phân tích tái tạo mọi bảng từ file chạy đã lưu, và có checksum. Bản thân tấn công trên GPU không tái lập từng bit."
- ]
+["Kẻ tấn công có thực tế không? Họ có biết cơ chế phòng thủ và mô hình không?",
+ "Đây là kịch bản white-box: kẻ tấn công có trọng số mô hình và biết cơ chế phòng thủ. Đó là cách kiểm tra chuẩn vì giữ bí mật là lớp bảo vệ yếu. Kẻ tấn công black-box khó hơn và mình chưa kiểm tra."],
+["Khác nhau giữa final-iterate và best-so-far là gì?",
+ "Final-iterate là ảnh cuối cùng của vòng tấn công có thành công không. Best-so-far đếm một ảnh nếu bất kỳ checkpoint nào đã lưu từng thành công. Best-so-far chỉ có thể tăng, và khoảng cách giữa hai số nghĩa là một số thành công đã bị mất dọc đường."],
+["Vì sao dùng surrogate tuyến tính cho Dangerzone?",
+ "Mình fit nó từ các cặp đầu vào và đầu ra của công cụ thật, và một mô hình tuyến tính tái tạo đầu ra ở 48,9 dB trên ảnh giữ lại. Đó là một lựa chọn mô hình; một surrogate khác có thể cho sức mạnh tấn công khác."],
+["Adapter lossless nghĩa là gì?",
+ "Để đưa ảnh qua Dangerzone, ảnh phải nằm trong PDF. Bộ ghi PDF đầu tiên của mình nén ảnh thành JPEG 75. Adapter lossless nhúng pixel không nén, nên điều kiện Dangerzone không còn JPEG ẩn."],
+["Kết quả này có nghĩa Dangerzone là công cụ tệ không?",
+ "Không. Nó được làm để vô hiệu hóa nội dung độc hại trong tệp. Mình kiểm tra một việc nó không được thiết kế cho. Kết quả chỉ nói rằng pipeline đã thử không chặn được kẻ tấn công có tính đến nó."],
+["Bạn có lên kế hoạch phân tích trước khi thấy dữ liệu không?",
+ "Các kiểm định chính và luật thành công cho các lần chạy xác nhận được đăng ký trước khi chạy. Những thay đổi sau đó, như thước đo so khớp chính xác và đối chứng cùng số bước, được ghi rõ là post hoc, không phải đăng ký trước."],
+["Nghiên cứu liên quan thế nào với các công trình về tấn công thích ứng trước đây?",
+ "Đánh giá thích ứng là thực hành được khuyến nghị cho các cơ chế phòng thủ (ví dụ Carlini và cộng sự 2019, Tramèr và cộng sự 2020). Đóng góp của mình là áp dụng nó cho một công cụ CDR thật và JPEG trên mô hình thị giác-ngôn ngữ. Mình không tuyên bố một tấn công mới."],
+["Đổi chất lượng JPEG có thể đổi kết quả không?",
+ "Có thể, và mình chỉ tấn công thích ứng JPEG 50 ở quy mô đầy đủ. Chất lượng cao hơn loại bỏ ít nhiễu hơn nên mình kỳ vọng dễ tấn công hơn, nhưng mình chưa kiểm tra."],
+["Vì sao tấn công dùng bước 1/255 và khởi tạo ngẫu nhiên?",
+ "Bước dấu cố định 1/255 trong hình cầu epsilon là thiết lập PGD chuẩn, và khởi tạo ngẫu nhiên tránh một điểm bắt đầu cố định. Cùng thiết lập và cùng seed cho cả hai kiểu kẻ tấn công."],
+["Các số liệu có tái lập được không?",
+ "Các script phân tích tái tạo mọi bảng từ các file chạy đã lưu, và checksum của file thô được ghi lại. Bản thân các tấn công trên GPU không tái lập từng bit, nên chạy lại một tấn công cho ảnh hơi khác."]
 ]

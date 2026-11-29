@@ -1,211 +1,149 @@
-# Questions and answers
+# Câu hỏi và trả lời
 
-Answers in English for speaking, explanations in Vietnamese for studying. Every answer stays within what the data shows. If a question goes beyond it, say: "We did not test that."
+Mọi câu trả lời bám theo dữ liệu. Nếu câu hỏi vượt ngoài dữ liệu, hãy nói: "Mình chưa kiểm tra điều đó."
 
-## 1. Is this study about prompt injection?
+## 1. Đây có phải prompt injection không?
 *Slide: why*
 
-**Answer (English).** Only in a narrow sense. The attacker changes pixels to force one chosen answer. I did not test text hidden in images or other prompt injection styles.
+Chỉ theo nghĩa hẹp: kẻ tấn công đổi pixel để ép một đáp án đã chọn. Mình không kiểm tra chữ ẩn trong ảnh hay các kiểu prompt injection khác.
 
-**Giải thích (tiếng Việt).** Nghiên cứu chỉ làm thay đổi pixel để ép một đáp án. Không kiểm tra chữ ẩn trong ảnh hay các kiểu prompt injection khác. Trả lời thẳng như vậy là đúng phạm vi.
-
-## 2. Why did you choose LLaVA?
+## 2. Vì sao chọn LLaVA?
 *Slide: vlm*
 
-**Answer (English).** It is open, widely used, and differentiable end to end, so I can compute gradients for the attack. It also fits a free T4 GPU in four-bit mode. The limit is that results are for one model.
+Vì nó mã nguồn mở, tính được gradient từ đầu đến cuối nên mình tấn công được, và chạy vừa GPU T4 miễn phí ở chế độ 4-bit. Hạn chế là kết quả chỉ cho một mô hình.
 
-**Giải thích (tiếng Việt).** Chọn LLaVA vì mã nguồn mở, tính được gradient và chạy được trên GPU miễn phí. Hạn chế: chỉ một mô hình. Qwen2-VL-2B là bản sao kiểm chứng dự kiến nhưng chưa chạy.
-
-## 3. What does epsilon 16/255 mean?
+## 3. Epsilon 16/255 nghĩa là gì?
 *Slide: adv*
 
-**Answer (English).** Each pixel channel can change by at most sixteen of the two hundred fifty-five brightness levels. It is the attacker's budget.
+Mỗi kênh màu của mỗi pixel được đổi tối đa 16 trên 255 mức sáng. Đó là ngân sách nhiễu của kẻ tấn công: epsilon càng lớn, kẻ tấn công càng mạnh nhưng ảnh càng dễ thấy khác.
 
-**Giải thích (tiếng Việt).** Epsilon là ngân sách nhiễu: mỗi kênh màu đổi tối đa 16/255. Epsilon lớn hơn thì kẻ tấn công mạnh hơn nhưng ảnh dễ thấy khác hơn.
-
-## 4. Is Dangerzone designed to defend against adversarial images?
+## 4. Dangerzone có được thiết kế để chống ảnh đối kháng không?
 *Slide: cdr*
 
-**Answer (English).** No. It is designed to neutralize malicious file content. I test whether its rasterization also weakens pixel attacks, which is a different question.
+Không. Nó được thiết kế để vô hiệu hóa nội dung độc hại trong tệp. Mình kiểm tra một tác dụng phụ, đó là một câu hỏi khác. Kết quả xấu ở đây không có nghĩa Dangerzone kém ở mục tiêu gốc.
 
-**Giải thích (tiếng Việt).** Không. Nó được thiết kế chống mã độc trong tệp. Nghiên cứu chỉ kiểm tra hiệu ứng phụ. Kết quả xấu không có nghĩa Dangerzone kém ở mục tiêu gốc.
-
-## 5. Why JPEG 50 and why Dangerzone?
+## 5. Vì sao chọn JPEG 50 và Dangerzone?
 *Slide: pipeline*
 
-**Answer (English).** JPEG is the simplest common transform, and quality 50 is a strong setting. Dangerzone is a real CDR tool I could run. JPEG gives a baseline to see whether CDR adds anything beyond ordinary compression.
+JPEG là phép biến đổi phổ biến đơn giản nhất và chất lượng 50 là mức mạnh. Dangerzone là một công cụ CDR thật mà mình chạy được. JPEG cho biết CDR có thêm giá trị nào so với nén thông thường hay không.
 
-**Giải thích (tiếng Việt).** JPEG là baseline đơn giản; Dangerzone là công cụ CDR thật. So sánh cho biết CDR có thêm giá trị so với nén thông thường hay không.
-
-## 6. Why is a defense-aware attack stronger?
+## 6. Vì sao kẻ tấn công biết phòng thủ mạnh hơn?
 *Slide: attackers*
 
-**Answer (English).** Because the optimizer sees what the defense does and searches for images that survive it. The oblivious attacker wastes part of its budget on changes the defense removes.
+Vì bộ tối ưu nhìn thấy cơ chế phòng thủ làm gì và chỉ giữ lại những thay đổi sống sót qua nó. Kẻ không biết thì lãng phí một phần ngân sách vào những thay đổi mà cơ chế phòng thủ xóa mất.
 
-**Giải thích (tiếng Việt).** Kẻ tấn công biết defense đưa defense vào vòng tối ưu nên chỉ giữ những thay đổi sống sót sau làm sạch. Kẻ không biết thì lãng phí ngân sách vào những thay đổi bị xóa.
-
-## 7. Why only 200 images?
+## 7. Vì sao chỉ 200 ảnh?
 *Slide: setup*
 
-**Answer (English).** Each 500-step attack takes about twelve to fifteen minutes per image on a free T4 GPU. Two hundred images give confidence intervals of roughly plus or minus six points, enough to see the large effects, but not small ones.
+Mỗi tấn công 500 bước mất khoảng 12 đến 15 phút mỗi ảnh trên GPU T4 miễn phí. 200 ảnh cho khoảng tin cậy cỡ cộng trừ 6 điểm phần trăm, đủ thấy các hiệu ứng lớn nhưng không đủ cho hiệu ứng nhỏ.
 
-**Giải thích (tiếng Việt).** Giới hạn do chi phí GPU. 200 ảnh cho khoảng tin cậy khoảng ±6 điểm phần trăm, đủ thấy hiệu ứng lớn nhưng không đủ cho hiệu ứng nhỏ.
-
-## 8. Why ImageNet?
+## 8. Vì sao dùng ImageNet?
 *Slide: setup*
 
-**Answer (English).** It has clean labels and common object classes, so I can check whether the model's clean answers are correct. It is a convenient benchmark, not a realistic deployment. That is a limitation.
+Vì nhãn rõ và lớp quen thuộc, nên mình kiểm tra được câu trả lời trên ảnh sạch có đúng không. Đây là benchmark thuận tiện, chưa phải môi trường triển khai thực. Đó là một hạn chế.
 
-**Giải thích (tiếng Việt).** ImageNet có nhãn rõ và quen thuộc. Đây là benchmark thuận tiện, chưa phải môi trường triển khai thực. Hãy nhận đó là hạn chế.
-
-## 9. What is BPDA?
+## 9. BPDA là gì?
 *Slide: attack*
 
-**Answer (English).** Backward Pass Differentiable Approximation. When a defense cannot give gradients, you run the real defense forward and use a smooth stand-in for the backward step.
+Backward Pass Differentiable Approximation: khi cơ chế phòng thủ không cho gradient, ta chạy phòng thủ thật ở chiều xuôi và dùng một xấp xỉ trơn ở chiều ngược để vẫn có gradient.
 
-**Giải thích (tiếng Việt).** BPDA: đi xuôi qua defense thật, đi ngược qua xấp xỉ khả vi để vẫn có gradient.
-
-## 10. How do you know the surrogate is a good stand-in?
+## 10. Làm sao biết surrogate đủ tốt?
 *Slide: attack*
 
-**Answer (English).** On held-out images it reproduces the real tool's output at 48.9 dB. Along the final perturbation, the real tool's response matches the surrogate's prediction with median cosine 0.993 at 16/255 and 0.977 at 8/255. This checks directions the attack used, not the real tool's local gradient.
+Hai kiểm tra. Trên ảnh giữ lại, nó tái tạo đầu ra của công cụ thật ở 48,9 dB. Dọc theo nhiễu cuối cùng, đáp ứng của công cụ thật khớp dự đoán của surrogate với cosine trung vị 0,993 ở 16/255 và 0,977 ở 8/255. Giới hạn: đây là kiểm tra các hướng mà tấn công đã dùng, không phải gradient cục bộ của công cụ thật.
 
-**Giải thích (tiếng Việt).** Hai kiểm tra: độ giống đầu ra (48,9 dB) và hướng đáp ứng (cosine 0,993 và 0,977). Giới hạn: không chứng minh gradient cục bộ của công cụ thật giống surrogate.
-
-## 11. Did you correct the earlier report?
+## 11. Bạn có đính chính báo cáo trước không?
 *Slide: phase1*
 
-**Answer (English).** Yes. An erratum documents that the first Dangerzone condition included a JPEG 75, and that 39 baseline rows were scored on different pixels than the stored arrays. The conclusions did not change.
+Có. Một erratum ghi lại rằng điều kiện Dangerzone đầu tiên chứa JPEG 75, và 39 hàng baseline bị chấm trên pixel khác với mảng đã lưu. Kết luận không thay đổi.
 
-**Giải thích (tiếng Việt).** Có. Có erratum cho báo cáo giai đoạn 1: adapter cũ chứa JPEG 75, và 39 hàng baseline bị chấm trên pixel khác. Kết luận không đổi.
-
-## 12. Why not just continue the 200-step attacks?
+## 12. Sao không tiếp tục từ các mảng 200 bước?
 *Slide: fair*
 
-**Answer (English).** I tested that first with a rule fixed in advance. Resumed attacks were not equivalent to uninterrupted ones on the GPU, so I did not call them an exact control and reran from scratch.
+Mình đã thử với một quy tắc đặt trước. Tấn công tiếp tục không tương đương với tấn công chạy liền trên GPU (GPU không tái lập từng bit), nên mình không gọi nó là đối chứng chính xác mà chạy lại từ đầu.
 
-**Giải thích (tiếng Việt).** Đã thử tiếp tục từ mảng 200 bước với quy tắc đặt trước; không đạt (GPU không tái lập từng bit), nên chạy lại từ đầu.
-
-## 13. How do you know the attack succeeded?
+## 13. Làm sao biết một tấn công đã thành công?
 *Slide: main*
 
-**Answer (English).** The model's answer, lowercased and stripped of punctuation, must equal the target word exactly. An earlier substring rule counted a few extra cases, such as typos that contain the word, so I switched to exact match.
+Câu trả lời, sau khi chuyển chữ thường và bỏ dấu câu, phải bằng đúng từ mục tiêu. Luật substring ban đầu tính thừa khoảng 10 trên 271 ca thành công (ví dụ lỗi chính tả có chứa từ đó), nên mình chuyển sang so khớp chính xác.
 
-**Giải thích (tiếng Việt).** Thành công = đáp án trùng từ mục tiêu sau chuẩn hóa. Ban đầu dùng substring, tính thừa khoảng 10 trên 271 ca nên đã chuyển sang exact match.
-
-## 14. Is this statistically reliable?
+## 14. Kết quả có đáng tin về thống kê không?
 *Slide: main*
 
-**Answer (English).** I used paired exact McNemar tests with Holm correction across six tests. All reject. The confidence intervals show the size: for example plus 72.5 points for Dangerzone at sixteen, with interval 65.7 to 78.2.
+Mình dùng kiểm định McNemar chính xác theo cặp với hiệu chỉnh Holm cho sáu kiểm định, cả sáu đều bác bỏ. Khoảng tin cậy cho biết độ lớn: ví dụ +72,5 điểm cho Dangerzone ở 16/255, khoảng 65,7 đến 78,2.
 
-**Giải thích (tiếng Việt).** Dùng McNemar chính xác theo cặp, hiệu chỉnh Holm cho sáu kiểm định. Khoảng tin cậy cho biết độ lớn hiệu ứng. Ý nghĩa thống kê không có nghĩa là hiệu ứng lớn hay kết luận tổng quát.
-
-## 15. Why do you need confidence intervals and significance tests?
+## 15. Vì sao cần khoảng tin cậy và kiểm định ý nghĩa?
 *Slide: sure*
 
-**Answer (English).** With two hundred images, a rate like seventy-three percent has uncertainty. The interval shows how large it is, and the paired test shows whether the difference between two attackers could be chance. Neither proves the result holds for other models.
+Với 200 ảnh, một tỷ lệ như 73% có độ bất định. Khoảng tin cậy cho biết độ bất định đó lớn cỡ nào, còn kiểm định cặp cho biết sự khác biệt giữa hai kẻ tấn công có thể là ngẫu nhiên hay không. Không cái nào chứng minh kết quả đúng cho mô hình khác.
 
-**Giải thích (tiếng Việt).** Khoảng tin cậy cho biết độ bất định của tỷ lệ; kiểm định cho biết sự khác biệt có thể là ngẫu nhiên không. Không cái nào chứng minh kết quả đúng cho mô hình khác.
-
-## 16. Can you claim JPEG is more robust than Dangerzone?
+## 16. Bạn có khẳng định JPEG bền hơn Dangerzone không?
 *Slide: cdrvsjpeg*
 
-**Answer (English).** Only for the tested attack: 500 steps, this surrogate, this model and task. The JPEG attack is still improving with more steps, so I cannot claim an ordering that holds for stronger attackers.
+Chỉ cho tấn công đã thử: 500 bước, surrogate này, mô hình và tác vụ này. Tấn công vào JPEG vẫn còn tăng khi thêm bước, nên mình không khẳng định thứ tự đó đúng với kẻ tấn công mạnh hơn.
 
-**Giải thích (tiếng Việt).** Chỉ khẳng định trong phạm vi đã thử. Tấn công JPEG còn tăng khi thêm bước, nên không thể kết luận thứ tự cho kẻ tấn công mạnh hơn.
-
-## 17. Why 500 steps, and why is the attack not converged?
+## 17. Vì sao 500 bước, và vì sao chưa hội tụ?
 *Slide: converge*
 
-**Answer (English).** Five hundred steps was fixed before the confirmatory runs because of GPU cost. The convergence study shows JPEG 50 success still rising at two thousand steps, so I report rates at this budget and make no claim about limits.
+500 bước được chọn trước các lần chạy xác nhận vì chi phí GPU. Nghiên cứu hội tụ cho thấy thành công qua JPEG 50 vẫn tăng ở 2000 bước, nên mình báo cáo tỷ lệ ở ngân sách này và không khẳng định gì về giới hạn.
 
-**Giải thích (tiếng Việt).** 500 bước chọn trước vì chi phí. Nghiên cứu hội tụ cho thấy tấn công JPEG còn tăng. Vì vậy báo cáo là tỷ lệ ở ngân sách này, không phải giới hạn.
-
-## 18. Is the accepted-answer set a fair measure?
+## 18. Tập đáp án chấp nhận có công bằng không?
 *Slide: clean*
 
-**Answer (English).** It is useful but not perfectly neutral. I wrote it after seeing the answer distribution, so it can favor the model. That is why I also report exact class-name accuracy.
+Nó hữu ích nhưng không hoàn toàn trung lập. Mình viết nó sau khi xem phân bố câu trả lời nên có thể có lợi cho mô hình. Vì vậy mình cũng báo cáo thêm độ chính xác theo đúng tên lớp.
 
-**Giải thích (tiếng Việt).** Tập này viết sau khi xem đáp án nên có thể có lợi cho mô hình. Vì vậy cũng báo cáo thêm độ chính xác theo tên lớp chính xác.
-
-## 19. What is the novelty of your research?
+## 19. Điểm mới của nghiên cứu là gì?
 *Slide: conclude*
 
-**Answer (English).** I do not claim a new attack or a new defense. The contribution is an empirical evaluation of a real CDR tool and JPEG under defense-aware attacks on a vision-language model, with corrected metrics and open limitations.
+Mình không tuyên bố một tấn công hay phòng thủ mới. Đóng góp là một đánh giá thực nghiệm một công cụ CDR thật và JPEG trước tấn công biết phòng thủ trên một mô hình thị giác-ngôn ngữ, với các thước đo đã sửa và hạn chế được nêu rõ.
 
-**Giải thích (tiếng Việt).** Không tuyên bố mới về tấn công hay defense. Đóng góp là đánh giá thực nghiệm CDR thật và JPEG dưới tấn công biết defense, với số liệu đã sửa và hạn chế được nêu rõ. Đừng dùng từ 'first'.
-
-## 20. What are the main limitations?
+## 20. Những hạn chế chính là gì?
 *Slide: conclude*
 
-**Answer (English).** One model and task, 200 images, one surrogate for Dangerzone, attacks not converged, an accepted-answer set written after seeing answers, and no ablation yet of the PDF wrapping step.
+Một mô hình và một tác vụ, 200 ảnh, một surrogate, tấn công chưa hội tụ, tập đáp án viết sau khi xem câu trả lời, và chưa tách riêng đóng góp của bước đóng gói PDF.
 
-**Giải thích (tiếng Việt).** Một mô hình, 200 ảnh, một surrogate, tấn công chưa hội tụ, tập đáp án viết sau, và chưa tách riêng bước đóng gói PDF.
-
-## 21. What would you do next?
+## 21. Bước tiếp theo là gì?
 *Slide: conclude*
 
-**Answer (English).** Finish the Dangerzone convergence arm, run restart and optimizer probes, separate Dangerzone from the PDF wrap, and repeat on a second model such as Qwen2-VL-2B.
+Hoàn tất nhánh hội tụ Dangerzone, chạy thử nghiệm khởi tạo lại và biến thể tối ưu, tách Dangerzone khỏi bước đóng gói PDF, và lặp lại trên mô hình thứ hai như Qwen2-VL-2B.
 
-**Giải thích (tiếng Việt).** Hoàn tất hội tụ Dangerzone, thử khởi tạo lại, tách đóng góp Dangerzone, và lặp lại trên Qwen2-VL-2B.
+## 22. Kẻ tấn công có thực tế không? Họ có biết cơ chế phòng thủ và mô hình không?
 
-## 22. Is the attacker realistic? Would they know the defense and the model?
+Đây là kịch bản white-box: kẻ tấn công có trọng số mô hình và biết cơ chế phòng thủ. Đó là cách kiểm tra chuẩn vì giữ bí mật là lớp bảo vệ yếu. Kẻ tấn công black-box khó hơn và mình chưa kiểm tra.
 
-**Answer (English).** This is a white-box setting: the attacker has the model weights and knows the defense. It is the standard way to test a defense, because secrecy is a weak protection. A black-box attacker is harder, and I did not test one.
+## 23. Khác nhau giữa final-iterate và best-so-far là gì?
 
-**Giải thích (tiếng Việt).** Đây là kịch bản white-box: kẻ tấn công có trọng số mô hình và biết defense. Đó là cách kiểm tra chuẩn vì bí mật là lớp bảo vệ yếu. Kịch bản black-box khó hơn và chưa được kiểm tra.
+Final-iterate là ảnh cuối cùng của vòng tấn công có thành công không. Best-so-far đếm một ảnh nếu bất kỳ checkpoint nào đã lưu từng thành công. Best-so-far chỉ có thể tăng, và khoảng cách giữa hai số nghĩa là một số thành công đã bị mất dọc đường.
 
-## 23. What is the difference between final-iterate and best-so-far success?
+## 24. Vì sao dùng surrogate tuyến tính cho Dangerzone?
 
-**Answer (English).** Final iterate is whether the last image of the attack works. Best-so-far counts an image if any saved checkpoint worked. Best-so-far can only go up, and a gap between them means some successes were lost along the way.
+Mình fit nó từ các cặp đầu vào và đầu ra của công cụ thật, và một mô hình tuyến tính tái tạo đầu ra ở 48,9 dB trên ảnh giữ lại. Đó là một lựa chọn mô hình; một surrogate khác có thể cho sức mạnh tấn công khác.
 
-**Giải thích (tiếng Việt).** Final-iterate: ảnh cuối của vòng lặp có thành công không. Best-so-far: ảnh có từng thành công ở checkpoint nào không. Khoảng cách nghĩa là có ảnh thành công rồi mất.
+## 25. Adapter lossless nghĩa là gì?
 
-## 24. Why a linear surrogate for Dangerzone?
+Để đưa ảnh qua Dangerzone, ảnh phải nằm trong PDF. Bộ ghi PDF đầu tiên của mình nén ảnh thành JPEG 75. Adapter lossless nhúng pixel không nén, nên điều kiện Dangerzone không còn JPEG ẩn.
 
-**Answer (English).** I fitted it from input and output pairs of the real tool, and a linear model reproduced the output at 48.9 dB on held-out images. It is a modeling choice, and a different surrogate could give a different attack strength.
+## 26. Kết quả này có nghĩa Dangerzone là công cụ tệ không?
 
-**Giải thích (tiếng Việt).** Surrogate được fit từ cặp đầu vào và đầu ra của công cụ thật; mô hình tuyến tính tái tạo đầu ra ở 48,9 dB trên ảnh giữ lại. Đây là lựa chọn mô hình, surrogate khác có thể cho kết quả khác.
+Không. Nó được làm để vô hiệu hóa nội dung độc hại trong tệp. Mình kiểm tra một việc nó không được thiết kế cho. Kết quả chỉ nói rằng pipeline đã thử không chặn được kẻ tấn công có tính đến nó.
 
-## 25. What does the lossless adapter mean?
+## 27. Bạn có lên kế hoạch phân tích trước khi thấy dữ liệu không?
 
-**Answer (English).** To send an image through Dangerzone it must be in a PDF. My first PDF writer compressed the image as a JPEG 75. The lossless adapter embeds the pixels without compression, so JPEG is not hidden in the Dangerzone condition.
+Các kiểm định chính và luật thành công cho các lần chạy xác nhận được đăng ký trước khi chạy. Những thay đổi sau đó, như thước đo so khớp chính xác và đối chứng cùng số bước, được ghi rõ là post hoc, không phải đăng ký trước.
 
-**Giải thích (tiếng Việt).** Dangerzone cần PDF. Adapter đầu nén ảnh thành JPEG 75. Adapter lossless nhúng pixel không nén, nên không còn JPEG ẩn.
+## 28. Nghiên cứu liên quan thế nào với các công trình về tấn công thích ứng trước đây?
 
-## 26. Does the result mean Dangerzone is a bad tool?
+Đánh giá thích ứng là thực hành được khuyến nghị cho các cơ chế phòng thủ (ví dụ Carlini và cộng sự 2019, Tramèr và cộng sự 2020). Đóng góp của mình là áp dụng nó cho một công cụ CDR thật và JPEG trên mô hình thị giác-ngôn ngữ. Mình không tuyên bố một tấn công mới.
 
-**Answer (English).** No. It is built to neutralize malicious file content. I tested something it was not designed for. The result says the tested pipeline does not stop an attacker who accounts for it.
+## 29. Đổi chất lượng JPEG có thể đổi kết quả không?
 
-**Giải thích (tiếng Việt).** Không. Dangerzone sinh ra để chống mã độc trong tệp. Nghiên cứu kiểm tra thứ nó không được thiết kế cho.
+Có thể, và mình chỉ tấn công thích ứng JPEG 50 ở quy mô đầy đủ. Chất lượng cao hơn loại bỏ ít nhiễu hơn nên mình kỳ vọng dễ tấn công hơn, nhưng mình chưa kiểm tra.
 
-## 27. Did you plan the analysis before seeing the data?
+## 30. Vì sao tấn công dùng bước 1/255 và khởi tạo ngẫu nhiên?
 
-**Answer (English).** The main tests and the success rule for the confirmatory runs were registered before the runs. Changes made later, such as the exact-match metric and the equal-budget control, are marked as post hoc and not registered.
+Bước dấu cố định 1/255 trong hình cầu epsilon là thiết lập PGD chuẩn, và khởi tạo ngẫu nhiên tránh một điểm bắt đầu cố định. Cùng thiết lập và cùng seed cho cả hai kiểu kẻ tấn công.
 
-**Giải thích (tiếng Việt).** Các kiểm định chính được đăng ký trước. Thay đổi sau đó (exact match, kiểm soát cùng số bước) được đánh dấu là post hoc.
+## 31. Các số liệu có tái lập được không?
 
-## 28. How does this relate to earlier work on adaptive attacks?
-
-**Answer (English).** Adaptive evaluation is the recommended practice for defenses (for example Carlini and coauthors 2019, and Tramèr and coauthors 2020). My contribution is applying it to a real CDR tool and JPEG on a vision-language model. I do not claim a new attack.
-
-**Giải thích (tiếng Việt).** Đánh giá adaptive là thực hành được khuyến nghị (Carlini 2019, Tramèr 2020). Đóng góp là áp dụng cho CDR thật và JPEG trên VLM. Không tuyên bố tấn công mới.
-
-## 29. Could a different JPEG quality change the result?
-
-**Answer (English).** Probably, and I only attacked JPEG 50 adaptively at full scale. A higher quality removes less of the perturbation, so I would expect it to be easier to attack. I did not test that.
-
-**Giải thích (tiếng Việt).** Chỉ tấn công adaptive JPEG 50 ở quy mô đầy đủ. Chất lượng cao hơn loại bỏ ít nhiễu hơn nên có thể dễ bị tấn công hơn, nhưng chưa kiểm tra.
-
-## 30. Why does the attack use 1/255 steps with random start?
-
-**Answer (English).** Constant sign steps of 1/255 inside the epsilon ball are a standard PGD setup, and the random start avoids one fixed starting point. The same settings and seed are used for aware and unaware attackers.
-
-**Giải thích (tiếng Việt).** Bước dấu cố định 1/255 và khởi tạo ngẫu nhiên là thiết lập PGD chuẩn. Cùng thiết lập và seed cho cả hai loại kẻ tấn công.
-
-## 31. Are the numbers reproducible?
-
-**Answer (English).** The analysis scripts regenerate every table from the stored run files, and checksums of the raw files are recorded. The GPU attacks themselves are not bit-reproducible, so rerunning an attack gives slightly different images.
-
-**Giải thích (tiếng Việt).** Script phân tích tái tạo mọi bảng từ file chạy đã lưu, và có checksum. Bản thân tấn công trên GPU không tái lập từng bit.
+Các script phân tích tái tạo mọi bảng từ các file chạy đã lưu, và checksum của file thô được ghi lại. Bản thân các tấn công trên GPU không tái lập từng bit, nên chạy lại một tấn công cho ảnh hơi khác.
 

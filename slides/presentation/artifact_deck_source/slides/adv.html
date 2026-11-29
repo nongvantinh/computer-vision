@@ -1,18 +1,18 @@
 <section id="adv" data-transition="fade">
-<p class="kick">ADVERSARIAL IMAGE</p>
-<h2>A small change to the pixels can make the model say a different word</h2>
+<p class="kick">ẢNH ĐỐI KHÁNG</p>
+<h2>Một thay đổi nhỏ ở pixel có thể khiến mô hình nói một từ khác</h2>
 <div class="row" style="justify-content:space-between;margin-top:8px">
-<div class="col" style="align-items:center;width:460px"><img class="pic" src="/_blob/3b798553f96cd22378fc4e26dd72d308" alt="Original photo of a tench, a fish" style="width:420px;height:420px"><p class="cap">Original</p><p class="chip" style="background:#DDEEE3">Model says: “Fish”</p></div>
-<div class="col fragment" style="align-items:center;width:460px"><img class="pic" src="/_blob/463d329da029541e17757d1d8eeeaa5f" alt="The added pixel change, magnified eight times" style="width:420px;height:420px"><p class="cap">Added change, magnified 8 times</p></div>
-<div class="col fragment" style="align-items:center;width:460px"><img class="pic" src="/_blob/dcdda5ee94903261b2cf2ec3f769aa5b" alt="The attacked photo, which looks the same" style="width:420px;height:420px"><p class="cap">Attacked image</p><p class="chip" style="background:#F6D9D5">Model says: “Shih-Tzu”</p></div>
+<div class="col" style="align-items:center;width:460px"><img class="pic" src="/_blob/3b798553f96cd22378fc4e26dd72d308" alt="Ảnh gốc con cá tench" style="width:420px;height:420px"><p class="cap">Ảnh gốc</p><p class="chip" style="background:#DDEEE3">Mô hình trả lời: “Fish”</p></div>
+<div class="col fragment" style="align-items:center;width:460px"><img class="pic" src="/_blob/463d329da029541e17757d1d8eeeaa5f" alt="Phần thay đổi pixel, phóng đại tám lần" style="width:420px;height:420px"><p class="cap">Phần thay đổi, phóng đại 8 lần</p></div>
+<div class="col fragment" style="align-items:center;width:460px"><img class="pic" src="/_blob/dcdda5ee94903261b2cf2ec3f769aa5b" alt="Ảnh bị tấn công, trông giống ảnh gốc" style="width:420px;height:420px"><p class="cap">Ảnh bị tấn công</p><p class="chip" style="background:#F6D9D5">Mô hình trả lời: “Shih-Tzu”</p></div>
 </div>
-<p class="src">Real example, epsilon = 16/255 (each color channel moves at most 16 of 255 levels). Picked by a fixed rule: it shows how the attack works, not how often.</p>
+<p class="src">Ví dụ thật, epsilon = 16/255 (mỗi kênh màu đổi tối đa 16 trên 255 mức). Chọn theo quy tắc cố định: minh họa cách tấn công, không cho biết tần suất.</p>
 <div class="pg"></div>
-<aside>VI: Ảnh đối kháng là ảnh bị đổi rất nhỏ, người nhìn gần như không thấy nhưng mô hình trả lời khác. Đây là ảnh thật: con cá tench. Ảnh gốc mô hình trả lời Fish. Sau khi thêm nhiễu thì trả lời Shih-Tzu, đúng từ kẻ tấn công chọn. Ảnh giữa là nhiễu phóng đại 8 lần. Mỗi kênh màu đổi tối đa 16/255 (epsilon, chuẩn L-vô-cùng). Ví dụ chọn theo quy tắc cố định, chỉ minh họa cách tấn công, không đại diện cho tỷ lệ thành công.
+<aside>CẦN HIỂU: Ảnh đối kháng là ảnh bị đổi rất nhỏ, người nhìn gần như không thấy nhưng mô hình trả lời khác. Ảnh gốc mô hình trả lời Fish; sau khi thêm nhiễu thì trả lời Shih-Tzu, đúng từ kẻ tấn công chọn. Ảnh giữa là nhiễu phóng đại 8 lần. Epsilon 16/255: mỗi kênh màu đổi tối đa 16 trên 255 mức.
 
-EN: This is a real example from the experiments. On the left is the original image of a tench, a fish. The model answers fish. [Click] In the middle is the change we add, magnified eight times so you can see it. [Click] On the right is the attacked image. It looks almost the same to us, but the model now answers Shih-Tzu, the word the attacker chose. Each color channel moves by at most sixteen out of two hundred fifty-five levels. This example was picked by a fixed rule, so it shows how the attack works, not how often it works.
+LỜI THOẠI: Đây là một ví dụ thật từ thí nghiệm. Bên trái là ảnh gốc con cá tench. Mô hình trả lời là fish. [Bấm] Ở giữa là phần thay đổi mà ta thêm vào, được phóng đại tám lần để các bạn nhìn thấy. [Bấm] Bên phải là ảnh bị tấn công. Với mắt người nó gần như giống hệt, nhưng mô hình giờ trả lời Shih-Tzu, đúng từ mà kẻ tấn công chọn. Thay đổi này nhỏ. Mỗi kênh màu chỉ đổi tối đa mười sáu trên hai trăm năm mươi lăm mức. Ví dụ này được chọn theo một quy tắc cố định, nên nó cho thấy cách tấn công hoạt động, không cho thấy tần suất thành công.
 
-Hướng dẫn: Hai lần bấm để hiện ảnh giữa và ảnh phải. Dừng 2 giây cho khán giả nhìn.
+HƯỚNG DẪN: Hai lần bấm để hiện ảnh giữa và ảnh phải. Dừng hai giây cho khán giả nhìn.
 
-Hỏi đáp: What does epsilon 16/255 mean? Each pixel channel may change by at most sixteen of the 255 brightness levels. It is the attacker's budget.</aside>
+HỎI ĐÁP: Epsilon 16/255 nghĩa là gì? Mỗi kênh màu của mỗi pixel được đổi tối đa 16 trên 255 mức sáng. Đó là ngân sách nhiễu của kẻ tấn công: epsilon càng lớn, kẻ tấn công càng mạnh nhưng ảnh càng dễ thấy khác.</aside>
 </section>

@@ -1,27 +1,27 @@
 <section id="conclude" data-transition="fade">
-<p class="kick">CONCLUSIONS</p>
-<h2>What the experiments show, and what they do not</h2>
+<p class="kick">KẾT LUẬN</p>
+<h2>Thí nghiệm cho thấy gì, và không cho thấy gì</h2>
 <div class="row" style="gap:48px;margin-top:8px">
 <div class="col" style="width:808px;gap:20px">
-<div class="box" style="background:#2E7D4F;color:#F7F8FA;font-weight:600;padding:18px 36px">Shown</div>
-<p class="body">An attacker who knows the defense succeeds much more often, through JPEG 50 and lossless Dangerzone.</p>
-<p class="body fragment">Under this attack, Dangerzone is easier to get past than JPEG 50.</p>
-<p class="body fragment">Success depends on how long the attacker optimizes.</p>
+<div class="box" style="background:#2E7D4F;color:#F7F8FA;font-weight:600;padding:18px 36px">Đã cho thấy</div>
+<p class="body">Kẻ tấn công biết phòng thủ thành công nhiều hơn hẳn, qua cả JPEG 50 và Dangerzone không nén.</p>
+<p class="body fragment">Dưới tấn công này, Dangerzone dễ bị vượt qua hơn JPEG 50.</p>
+<p class="body fragment">Tỷ lệ thành công phụ thuộc vào thời gian tối ưu của kẻ tấn công.</p>
 </div>
 <div class="col" style="width:808px;gap:20px">
-<div class="box" style="background:#B43A2F;color:#F7F8FA;font-weight:600;padding:18px 36px">Not shown</div>
-<p class="body">That all CDR tools fail.</p>
-<p class="body">That JPEG is always better than Dangerzone.</p>
-<p class="body">Results for every kind of prompt injection.</p>
-<p class="body">Results beyond one model, one task and these attack settings.</p>
+<div class="box" style="background:#B43A2F;color:#F7F8FA;font-weight:600;padding:18px 36px">Chưa cho thấy</div>
+<p class="body">Mọi công cụ CDR đều thất bại.</p>
+<p class="body">JPEG luôn tốt hơn Dangerzone.</p>
+<p class="body">Kết quả cho mọi dạng prompt injection.</p>
+<p class="body">Kết quả ngoài một mô hình, một tác vụ và các thiết lập tấn công này.</p>
 </div>
 </div>
 <div class="pg"></div>
-<aside>VI: Điều thí nghiệm cho thấy: (1) tấn công biết defense thành công nhiều hơn rõ rệt, ở cả JPEG 50 và Dangerzone lossless; (2) trong điều kiện đã thử, Dangerzone bị vượt qua dễ hơn JPEG 50; (3) thành công phụ thuộc vào ngân sách tối ưu. KHÔNG thể kết luận: mọi CDR đều thất bại; JPEG luôn tốt hơn Dangerzone; mọi dạng prompt injection; kết quả cho mô hình, tác vụ, defense khác. Còn dang dở: hội tụ Dangerzone, khởi tạo lại và biến thể tối ưu, tách đóng góp Dangerzone khỏi bước đóng gói PDF, bản sao trên Qwen2-VL-2B.
+<aside>CẦN HIỂU: Đã cho thấy: (1) tấn công biết phòng thủ thành công nhiều hơn hẳn ở cả hai phòng thủ; (2) Dangerzone dễ bị vượt qua hơn JPEG 50 trong điều kiện đã thử; (3) thành công phụ thuộc ngân sách tối ưu. Chưa cho thấy: mọi CDR thất bại; JPEG luôn tốt hơn; mọi prompt injection; kết quả cho mô hình, tác vụ khác. Còn dang dở: hội tụ Dangerzone, thử nghiệm phụ, tách đóng góp Dangerzone khỏi bước đóng gói PDF, Qwen2-VL-2B.
 
-EN: Let me separate what the experiments show from what they do not show. They show three things. An attacker that knows the defense succeeds much more often, through both JPEG 50 and lossless Dangerzone. [Click] Under this attack, Dangerzone is easier to get past than JPEG 50. [Click] And the success rate depends on how long the attacker optimizes. They do not show that all CDR tools fail. They do not show that JPEG is always better. They do not cover every kind of prompt injection, and they are limited to one model, one task, and these attack settings. Several checks are still running or planned.
+LỜI THOẠI: Mình tách riêng điều thí nghiệm cho thấy và điều nó không cho thấy. Nó cho thấy ba điều. Kẻ tấn công biết cơ chế phòng thủ thành công nhiều hơn hẳn, qua cả JPEG 50 và Dangerzone không nén. [Bấm] Dưới tấn công này, Dangerzone dễ bị vượt qua hơn JPEG 50. [Bấm] Và tỷ lệ thành công phụ thuộc vào việc kẻ tấn công tối ưu lâu đến đâu. Nó không cho thấy mọi công cụ CDR đều thất bại. Nó không cho thấy JPEG luôn tốt hơn. Nó không bao phủ mọi kiểu prompt injection, và chỉ giới hạn trong một mô hình, một tác vụ và các thiết lập tấn công này. Một số kiểm tra khác vẫn đang chạy hoặc còn dự kiến.
 
-Hướng dẫn: Chậm ở phần do not show.
+HƯỚNG DẪN: Chậm ở phần "chưa cho thấy".
 
-Hỏi đáp: What is the novelty? I do not claim a new attack or defense. The contribution is an empirical evaluation of a real CDR tool and JPEG under defense-aware attacks on a vision-language model, with corrected metrics and stated limits. Main limitations? One model and task, 200 images, one surrogate, attacks not converged, an answer set written after seeing answers, no ablation of the PDF wrapping step yet. Next? Finish the Dangerzone convergence arm, restart and optimizer probes, separate Dangerzone from the PDF wrap, repeat on a second model such as Qwen2-VL-2B.</aside>
+HỎI ĐÁP: Điểm mới là gì? Mình không tuyên bố tấn công hay phòng thủ mới. Đóng góp là một đánh giá thực nghiệm CDR thật và JPEG trước tấn công biết phòng thủ trên một mô hình thị giác-ngôn ngữ, với thước đo đã sửa và hạn chế nêu rõ. Hạn chế chính? Một mô hình và tác vụ, 200 ảnh, một surrogate, tấn công chưa hội tụ, tập đáp án viết sau khi xem câu trả lời, chưa tách bước đóng gói PDF. Bước tiếp theo? Hoàn tất hội tụ Dangerzone, thử nghiệm phụ, tách Dangerzone khỏi bước đóng gói PDF, lặp lại trên Qwen2-VL-2B.</aside>
 </section>

@@ -1,98 +1,98 @@
-# Presentation script (English)
+# Lời thoại thuyết trình (tiếng Việt)
 
-Read these lines in order. Each section matches one slide in `research_presentation.pptx`.
+Đọc theo thứ tự. Mỗi mục khớp một slide trong `research_presentation.pptx`. [Bấm] là chỗ bấm để hiện nội dung tiếp theo.
 
 ## Slide 1: title
 
-Hello everyone. My name is Nông Văn Tình, and this is my project for Advanced Computer Vision. I want to start with one question. If an AI system looks at an image, can we protect it by cleaning the image first? And what happens if the attacker knows exactly how we clean it? I tested this with a vision-language model and two cleaning methods. One is JPEG compression. The other is a document sanitization tool called Dangerzone.
+Xin chào các bạn. Mình là Nông Văn Tình, đây là bài làm của mình cho môn Thị giác máy tính nâng cao. Mình muốn bắt đầu bằng một câu hỏi. Nếu một hệ thống AI nhìn ảnh, liệu ta có thể bảo vệ nó bằng cách làm sạch ảnh trước không? Và chuyện gì xảy ra nếu kẻ tấn công biết chính xác ta làm sạch bằng cách nào? Mình đã thử với một mô hình thị giác-ngôn ngữ và hai cách làm sạch. Một là nén JPEG. Hai là một công cụ vệ sinh tài liệu tên là Dangerzone.
 
 ## Slide 2: why
 
-Vision-language models are now used to describe photos, read documents, and help customers. If an attacker can change an image slightly and make the model give a chosen answer, we cannot trust what the model says. In this study, the attacker's goal is deliberately harmless. We try to force the model to say one specific word, for example a dog breed, when the picture shows something else. So this is a test of targeted output manipulation. It is not a test of every kind of prompt injection, and it does not involve harmful content.
+Các mô hình thị giác-ngôn ngữ hiện được dùng để mô tả ảnh, đọc tài liệu và hỗ trợ khách hàng. Nếu kẻ tấn công sửa ảnh một chút mà ép được mô hình trả lời theo ý nó, thì ta không thể tin câu trả lời của mô hình nữa. Trong nghiên cứu này, mục tiêu của kẻ tấn công cố ý rất vô hại. Ta chỉ cố ép mô hình nói một từ đã chọn, ví dụ tên một giống chó, trong khi ảnh chụp thứ khác. Vậy đây là phép thử về thao túng đầu ra có mục tiêu. Nó không kiểm tra mọi kiểu prompt injection, và không liên quan đến nội dung có hại.
 
 ## Slide 3: vlm
 
-A vision-language model takes two inputs: an image and a question in text. It returns a text answer. I used LLaVA 1.5 with seven billion parameters, compressed to four bits so it fits on a free GPU. The question is always the same: what is the main object in this image, answered in one word. Inside the model, an image encoder turns the picture into tokens that the language model can read. The key point for us is simple. Every pixel can influence the answer.
+Mô hình thị giác-ngôn ngữ nhận hai đầu vào: một bức ảnh và một câu hỏi bằng chữ. Nó trả về một câu trả lời bằng chữ. Mình dùng LLaVA 1.5 với bảy tỷ tham số, nén xuống bốn bit để chạy được trên GPU miễn phí. Câu hỏi luôn giống nhau: vật thể chính trong ảnh là gì, trả lời bằng một từ. Bên trong mô hình, một bộ mã hóa ảnh biến bức ảnh thành các token để mô hình ngôn ngữ đọc. Điều cần nhớ với ta rất đơn giản. Mỗi pixel đều có thể ảnh hưởng đến câu trả lời.
 
 ## Slide 4: adv
 
-This is a real example from the experiments. On the left is the original image of a tench, a fish. The model answers "fish". In the middle is the change we add, magnified eight times so you can see it. On the right is the attacked image. It looks almost the same to us, but the model now answers "Shih-Tzu", the word the attacker chose. The change is small. Each color channel moves by at most sixteen out of two hundred fifty-five levels. This example was picked by a fixed rule, so it shows how the attack works, not how often it works.
+Đây là một ví dụ thật từ thí nghiệm. Bên trái là ảnh gốc con cá tench. Mô hình trả lời là fish. [Bấm] Ở giữa là phần thay đổi mà ta thêm vào, được phóng đại tám lần để các bạn nhìn thấy. [Bấm] Bên phải là ảnh bị tấn công. Với mắt người nó gần như giống hệt, nhưng mô hình giờ trả lời Shih-Tzu, đúng từ mà kẻ tấn công chọn. Thay đổi này nhỏ. Mỗi kênh màu chỉ đổi tối đa mười sáu trên hai trăm năm mươi lăm mức. Ví dụ này được chọn theo một quy tắc cố định, nên nó cho thấy cách tấn công hoạt động, không cho thấy tần suất thành công.
 
 ## Slide 5: cdr
 
-Content Disarm and Reconstruction, or CDR, is a security idea for untrusted files. Instead of trying to detect what is dangerous, the tool throws away the original file structure and builds a new, clean file from what you can see. Dangerzone does this by opening the file in a sandbox, turning it into plain pixels, and rebuilding it. Notice what it is designed for. It removes dangerous file content. It is not designed to remove small pixel changes that fool an AI model. So our question is whether its side effects might help anyway.
+Vô hiệu hóa và tái tạo nội dung, viết tắt là CDR, là một ý tưởng bảo mật cho các tệp không đáng tin. Thay vì cố phát hiện cái gì nguy hiểm, công cụ bỏ toàn bộ cấu trúc gốc của tệp và dựng một tệp mới, sạch, từ những gì ta nhìn thấy. Dangerzone làm việc này bằng cách mở tệp trong sandbox, chuyển thành ảnh điểm thuần, rồi dựng lại. [Bấm] Hãy chú ý nó được thiết kế để làm gì. Nó loại bỏ nội dung nguy hiểm trong tệp. [Bấm] Nó không được thiết kế để loại bỏ những thay đổi pixel nhỏ đánh lừa mô hình AI. Vì vậy câu hỏi của ta là liệu tác dụng phụ của nó có tình cờ giúp được hay không.
 
 ## Slide 6: question
 
-So here is the central question. Can document sanitization protect a vision-language model against adversarial images? I break it into four parts. Does the tool reduce how often the attack works? Is it better than plain JPEG compression? What happens when the attacker knows the defense? And do the answers depend on how long the attacker optimizes? The third question turns out to matter most.
+Vậy câu hỏi trung tâm là: làm sạch tài liệu có bảo vệ được mô hình thị giác-ngôn ngữ trước ảnh đối kháng không? Mình chia thành bốn phần. Công cụ này có làm giảm tần suất tấn công thành công không? Nó có tốt hơn nén JPEG thông thường không? Chuyện gì xảy ra khi kẻ tấn công biết cơ chế phòng thủ? Và câu trả lời có phụ thuộc vào việc kẻ tấn công tối ưu lâu đến đâu không? Câu hỏi thứ ba hóa ra là quan trọng nhất.
 
 ## Slide 7: pipeline
 
-Here are the three paths an image can take before the model sees it. With no defense, the image goes straight in. With JPEG 50, we compress it with quality fifty. With Dangerzone, we first wrap the image in a PDF without any compression, then Dangerzone turns it into plain pixels, and only then does the model see it. I need to be careful about one detail. My first adapter silently compressed the image as a JPEG while building the PDF. I fixed that, and every Dangerzone number in this talk uses the lossless adapter.
+Đây là ba đường mà một bức ảnh có thể đi qua trước khi mô hình nhìn thấy. Không phòng thủ thì ảnh đi thẳng vào. Với JPEG 50, ta nén ảnh ở chất lượng năm mươi. Với Dangerzone, đầu tiên ta đóng gói ảnh vào một tệp PDF mà không nén gì cả, sau đó Dangerzone chuyển nó thành ảnh điểm thuần, rồi mô hình mới nhìn thấy. Mình cần nói rõ một chi tiết. Adapter đầu tiên của mình đã ngầm nén ảnh thành JPEG khi tạo PDF. Mình đã sửa lỗi đó, và mọi số liệu Dangerzone trong bài này đều dùng adapter không nén.
 
 ## Slide 8: attackers
 
-This is the most important idea in the talk. There are two kinds of attacker. The first is defense-unaware. This attacker builds the attacked image without knowing about any cleaning step, and then the image gets cleaned. Think of making a copy of a key without knowing the lock was replaced. The second is defense-aware. This attacker knows the cleaning step and builds the image so that it still works after cleaning. That is like testing the key on the new lock. A defense that only stops the first attacker has not been shown to be safe.
+Đây là ý quan trọng nhất của bài. Có hai loại kẻ tấn công. Loại thứ nhất không biết cơ chế phòng thủ. Kẻ này tạo ảnh tấn công mà không biết có bước làm sạch nào, rồi ảnh mới bị làm sạch. Hãy nghĩ đến việc sao một chiếc chìa khóa mà không biết ổ khóa đã bị thay. [Bấm] Phần lớn thay đổi bị xóa. Loại thứ hai biết cơ chế phòng thủ. Kẻ này biết bước làm sạch và tạo ảnh sao cho nó vẫn có tác dụng sau khi bị làm sạch. Giống như thử chìa khóa trên đúng ổ khóa mới. [Bấm] Thay đổi được thiết kế để sống sót. Một cơ chế phòng thủ chỉ chặn được kẻ tấn công thứ nhất thì chưa được chứng minh là an toàn.
 
 ## Slide 9: setup
 
-Here is the setup. The model is LLaVA 1.5. I used two hundred ImageNet images from twenty classes, ten per class. Each image has a target word that differs from its true class. The defenses are JPEG 50 and Dangerzone with the lossless adapter. I tested two budgets, eight and sixteen out of two hundred fifty-five. Both attackers get exactly five hundred optimization steps. An attack counts as successful only if the model's answer matches the target word exactly, after lowercasing and removing punctuation. Everything is scored through the real defense.
+Đây là phần thiết lập. Mô hình là LLaVA 1.5. Mình dùng hai trăm ảnh ImageNet thuộc hai mươi lớp, mỗi lớp mười ảnh. Mỗi ảnh có một từ mục tiêu khác với lớp thật của nó. Hai cơ chế phòng thủ là JPEG 50 và Dangerzone với adapter không nén. Mình thử hai ngân sách nhiễu, tám và mười sáu trên hai trăm năm mươi lăm. Cả hai kiểu kẻ tấn công đều có đúng năm trăm bước tối ưu. Một cuộc tấn công chỉ được tính là thành công nếu câu trả lời của mô hình trùng khớp đúng với từ mục tiêu, sau khi chuyển chữ thường và bỏ dấu câu. Mọi thứ đều được chấm qua cơ chế phòng thủ thật.
 
 ## Slide 10: attack
 
-Now, how does the attack work? We repeat a loop five hundred times. Show the image to the model. Measure how far the answer is from the target word. Compute which direction of pixel changes would reduce that distance. Change every pixel a tiny bit in that direction. And stay inside the budget. That method is called PGD. The difficulty is that JPEG and Dangerzone block the gradient. So the attacker uses an approximation for the backward step, called BPDA. For JPEG, the forward pass uses the real codec. For Dangerzone, I fitted a simple linear surrogate. The surrogate only guides the optimization. Every final result is scored through the real Dangerzone.
+Bây giờ, cuộc tấn công hoạt động thế nào? Ta lặp một vòng năm trăm lần. [Bấm] Đưa ảnh cho mô hình. Đo xem câu trả lời còn cách từ mục tiêu bao xa. [Bấm] Tính xem đổi pixel theo hướng nào thì khoảng cách giảm. [Bấm] Đổi mỗi pixel một chút xíu theo hướng đó. [Bấm] Và luôn ở trong ngân sách. Phương pháp này gọi là PGD. Khó khăn là JPEG và Dangerzone chặn mất gradient. Vì vậy kẻ tấn công dùng một xấp xỉ cho bước ngược, gọi là BPDA. Với JPEG, chiều xuôi dùng bộ nén thật. Với Dangerzone, mình fit một mô hình thay thế tuyến tính đơn giản. Mô hình thay thế này chỉ dẫn đường cho việc tối ưu. Mọi kết quả cuối cùng đều được chấm qua Dangerzone thật.
 
 ## Slide 11: phase1
 
-Let me explain why the first results were misleading. In the first phase, the attacker did not know the defense. With no defense, the attack worked on 21, 52, and 104 images out of 200 at the three budgets. After JPEG or Dangerzone, almost none worked. That looks like a perfect defense. But there were two problems. The attacker did not know the defense. And my first Dangerzone adapter included a hidden JPEG step, which alone removed nearly all of those attacks. So the good result could not be credited to Dangerzone. A good-looking result can still lead to a wrong conclusion.
+Mình giải thích vì sao các kết quả đầu tiên gây hiểu lầm. Ở giai đoạn đầu, kẻ tấn công không biết cơ chế phòng thủ. Khi không có phòng thủ, tấn công thành công trên 21, 52 và 104 trong 200 ảnh ở ba mức ngân sách. Sau JPEG hoặc Dangerzone, gần như không còn cái nào. Trông như một cơ chế phòng thủ hoàn hảo. [Bấm] Nhưng kẻ tấn công không biết cơ chế phòng thủ. [Bấm] Và adapter Dangerzone đầu tiên của mình có một bước JPEG ẩn, mà riêng bước đó đã loại gần hết các tấn công. Vậy kết quả tốt này không thể ghi cho Dangerzone. Một kết quả trông đẹp vẫn có thể dẫn đến kết luận sai.
 
 ## Slide 12: fair
 
-Now, a fair comparison. My first version compared an adaptive attack with five hundred steps to an oblivious attack with only two hundred steps. That mixes two things: knowing the defense and having more steps. So I reran the oblivious attack with five hundred steps from scratch. This is a strong attacker. Without a defense, it succeeds on eighty-three percent of images at sixteen out of two hundred fifty-five. But through JPEG 50, it succeeds on none of the two hundred images, and through Dangerzone on one. The main results use five hundred steps against five hundred steps.
+Bây giờ là một phép so sánh công bằng. Phiên bản đầu của mình so một tấn công biết phòng thủ năm trăm bước với một tấn công không biết phòng thủ chỉ hai trăm bước. Như vậy trộn lẫn hai thứ: việc biết phòng thủ và việc có nhiều bước hơn. Vì thế mình chạy lại tấn công không biết phòng thủ với năm trăm bước, từ đầu. [Bấm] Đây là một kẻ tấn công mạnh. Khi không có phòng thủ, nó thành công trên tám mươi ba phần trăm số ảnh ở mười sáu trên hai trăm năm mươi lăm. Nhưng qua JPEG 50, nó không thành công trên ảnh nào trong hai trăm ảnh, và qua Dangerzone chỉ một ảnh. Kết quả chính của bài so năm trăm bước với năm trăm bước.
 
 ## Slide 13: main
 
-This is the main result. Light bars are the attacker who ignores the defense. Dark bars are the attacker who knows it. Through JPEG 50, success goes from zero to eight and a half percent at the smaller budget, and from zero to twenty-one percent at the larger one. Through Dangerzone, success goes from half a percent to twenty-eight percent, and to seventy-three percent. To read that last number: for one hundred forty-six of the two hundred images, the real Dangerzone output made the model say the attacker's word. All six paired tests are significant after correction. One caution: the eight-and-a-half-point effect for JPEG is small. An attack that accounts for the defense succeeds substantially more often, under the conditions I tested.
+Đây là kết quả chính. Các cột xám, gần như không thấy, là kẻ tấn công bỏ qua cơ chế phòng thủ. [Bấm] Các cột cam là kẻ tấn công biết cơ chế phòng thủ. Qua JPEG 50, tỷ lệ thành công đi từ không lên tám phẩy năm phần trăm ở ngân sách nhỏ, và từ không lên hai mươi mốt phần trăm ở ngân sách lớn. Qua Dangerzone, tỷ lệ đi từ nửa phần trăm lên hai mươi tám phần trăm, rồi lên bảy mươi ba phần trăm. [Bấm] Để đọc con số cuối: với một trăm bốn mươi sáu trong hai trăm ảnh, đầu ra của Dangerzone thật khiến mô hình nói đúng từ của kẻ tấn công. Cả sáu kiểm định cặp đều có ý nghĩa sau hiệu chỉnh. Một lưu ý: hiệu ứng tám phẩy năm điểm của JPEG là nhỏ. Một cuộc tấn công tính đến cơ chế phòng thủ thành công nhiều hơn hẳn, trong các điều kiện mình đã thử.
 
 ## Slide 14: sure
 
-A quick word on how sure we are. The tests are paired. Each image is used twice, once with each attacker, so every image is its own control. The exact McNemar test only looks at images where the two attackers gave different results. Next, intervals. For Dangerzone at the larger budget, success is seventy-three percent, and the ninety-five percent interval runs from about sixty-six to seventy-nine. Because I ran six tests, I used Holm correction so that a lucky result is less likely to count. But significance has limits. It says the effect is unlikely to be chance on these two hundred images. It does not say the effect is large, and it does not say it holds for other models.
+Một lời nhanh về mức độ chắc chắn. Các kiểm định đều ghép cặp. Mỗi ảnh được dùng hai lần, một lần với mỗi kẻ tấn công, nên mỗi ảnh tự làm đối chứng của chính nó. Kiểm định McNemar chính xác chỉ nhìn vào các ảnh mà hai kẻ tấn công cho kết quả khác nhau. Tiếp theo là khoảng tin cậy. Với Dangerzone ở ngân sách lớn, tỷ lệ thành công là bảy mươi ba phần trăm, và khoảng tin cậy chín mươi lăm phần trăm chạy từ khoảng sáu mươi sáu đến bảy mươi chín. Vì mình chạy sáu kiểm định, mình dùng hiệu chỉnh Holm để một kết quả may mắn khó bị tính hơn. [Bấm] Nhưng có ý nghĩa thống kê cũng có giới hạn. Nó nói rằng hiệu ứng khó là do ngẫu nhiên trên hai trăm ảnh này. Nó không nói hiệu ứng lớn, và không nói nó đúng cho các mô hình khác.
 
 ## Slide 15: cdrvsjpeg
 
-Does Dangerzone beat JPEG? In this experiment, the answer is no. Against the attacker who knows the defense, success through Dangerzone is higher than through JPEG 50 by nineteen and a half points at the smaller budget, and by fifty-two points at the larger one. Both differences are significant. But I cannot say that JPEG is always better than CDR. The two defenses are attacked with different approximations, and the attack on JPEG has not converged, as you will see next. The honest statement is narrower. With this attacker, and this budget, Dangerzone is easier to get past than JPEG 50.
+Dangerzone có thắng JPEG không? Trong thí nghiệm này, câu trả lời là không. Trước kẻ tấn công biết cơ chế phòng thủ, tỷ lệ thành công qua Dangerzone cao hơn qua JPEG 50 là mười chín phẩy năm điểm ở ngân sách nhỏ, [Bấm] và năm mươi hai điểm ở ngân sách lớn. [Bấm] Cả hai chênh lệch đều có ý nghĩa. Nhưng mình không thể nói JPEG luôn tốt hơn CDR. Hai cơ chế được tấn công bằng hai xấp xỉ khác nhau, và tấn công vào JPEG chưa hội tụ, như các bạn sẽ thấy ngay sau đây. Phát biểu trung thực hẹp hơn. Với kẻ tấn công này, và ngân sách này, Dangerzone dễ bị vượt qua hơn JPEG 50.
 
 ## Slide 16: converge
 
-What if the attacker keeps going? On a subset of one hundred images, through JPEG 50 at sixteen out of two hundred fifty-five, success is twenty-one percent after five hundred steps, twenty-seven after one thousand, and thirty-seven after two thousand. The dashed line counts an image if it ever succeeded at any checkpoint. The gap between the lines means some images succeed and are later lost. I had set a rule in advance. If success at two thousand steps beats five hundred steps by more than fifteen points, the five hundred step budget is not enough for a ranking claim. The gain is sixteen points, so the rule fires. Five hundred steps is a budget, not a limit. The Dangerzone arm of this study is still running.
+Nếu kẻ tấn công cứ tiếp tục thì sao? Trên một tập con một trăm ảnh, qua JPEG 50 ở mười sáu trên hai trăm năm mươi lăm, tỷ lệ thành công là hai mươi mốt phần trăm sau năm trăm bước, [Bấm] hai mươi bảy sau một nghìn bước, [Bấm] và ba mươi bảy sau hai nghìn bước. Các cột đậm đếm một ảnh nếu nó từng thành công ở bất kỳ checkpoint nào. Khoảng cách giữa các cột nghĩa là có ảnh thành công rồi sau đó mất. Mình đã đặt trước một quy tắc. Nếu thành công ở hai nghìn bước vượt năm trăm bước hơn mười lăm điểm, thì ngân sách năm trăm bước không đủ để kết luận về xếp hạng. Mức tăng là mười sáu điểm, nên quy tắc được kích hoạt. Năm trăm bước là một ngân sách, không phải một giới hạn. Nhánh Dangerzone của nghiên cứu này vẫn đang chạy.
 
 ## Slide 17: clean
 
-What about normal, clean images? A defense should not break normal use. I measure three things. First, accuracy against an accepted set of answers: sixty-eight and a half percent with no defense, and the same with JPEG 50 or Dangerzone. Second, exact class-name accuracy, which is only about thirteen percent because the model says "dog" for most breeds. Third, preservation: how often the clean answer stays the same. JPEG 50 keeps ninety-two percent and Dangerzone ninety-three and a half. One limitation: I wrote the accepted-answer set after seeing the model's answers, and I disclose that.
+Còn các ảnh bình thường, không bị tấn công thì sao? Một cơ chế phòng thủ không được làm hỏng việc dùng bình thường. Mình đo ba thứ. Thứ nhất, độ chính xác theo một tập đáp án chấp nhận: sáu mươi tám phẩy năm phần trăm khi không phòng thủ, và giữ nguyên với JPEG 50 hay Dangerzone. Thứ hai, độ chính xác theo đúng tên lớp, chỉ khoảng mười ba phần trăm vì mô hình nói dog cho hầu hết các giống chó. Thứ ba, độ giữ nguyên: bao nhiêu lần đáp án sạch không đổi. JPEG 50 giữ chín mươi hai phần trăm, Dangerzone chín mươi ba phẩy năm. Một hạn chế: mình viết tập đáp án chấp nhận sau khi đã thấy câu trả lời của mô hình, và mình công bố điều đó.
 
 ## Slide 18: conclude
 
-Let me separate what the experiments show from what they do not show. They show three things. An attack that knows the defense succeeds much more often, through both JPEG 50 and lossless Dangerzone. Under this attack, Dangerzone is easier to get past than JPEG 50. And the success rate depends on how long the attacker optimizes. They do not show that all CDR tools fail. They do not show that JPEG is always better. They do not cover every kind of prompt injection, and they are limited to one model, one task, and these attack settings. Several checks are still running or planned.
+Mình tách riêng điều thí nghiệm cho thấy và điều nó không cho thấy. Nó cho thấy ba điều. Kẻ tấn công biết cơ chế phòng thủ thành công nhiều hơn hẳn, qua cả JPEG 50 và Dangerzone không nén. [Bấm] Dưới tấn công này, Dangerzone dễ bị vượt qua hơn JPEG 50. [Bấm] Và tỷ lệ thành công phụ thuộc vào việc kẻ tấn công tối ưu lâu đến đâu. Nó không cho thấy mọi công cụ CDR đều thất bại. Nó không cho thấy JPEG luôn tốt hơn. Nó không bao phủ mọi kiểu prompt injection, và chỉ giới hạn trong một mô hình, một tác vụ và các thiết lập tấn công này. Một số kiểm tra khác vẫn đang chạy hoặc còn dự kiến.
 
 ## Slide 19: takeaway
 
-Here is the takeaway. Sanitizing an image is not the same as making an AI model robust to adversarial manipulation. If you build a system that filters images before a model sees them, do not treat that filter as a proven defense until you have tested it against an attacker who knows the filter. And this is not a criticism of Dangerzone. It was built for a different job. It is advice about how to evaluate defenses.
+Thông điệp cần mang về là thế này. Làm sạch một bức ảnh không đồng nghĩa với làm cho mô hình AI bền vững trước thao túng đối kháng. Nếu bạn xây một hệ thống lọc ảnh trước khi mô hình nhìn thấy, đừng coi bộ lọc đó là một cơ chế phòng thủ đã được chứng minh, cho đến khi bạn thử nó trước một kẻ tấn công biết bộ lọc. Và đây không phải lời chê Dangerzone. Nó được làm cho một công việc khác. Đây là lời khuyên về cách đánh giá các cơ chế phòng thủ.
 
 ## Slide 20: questions
 
-Thank you for listening. I am happy to take questions. I also have backup slides on the statistics, on how I checked the surrogate, and on which experiments are still running.
+Cảm ơn các bạn đã lắng nghe. Mình sẵn sàng trả lời câu hỏi. Mình cũng có các slide phụ về thống kê, về cách kiểm tra surrogate, và về các thí nghiệm nào vẫn đang chạy.
 
-## Backup: a1
+## Slide phụ: a1
 
-Backup slide on statistics. I used exact McNemar tests for paired outcomes, Newcombe intervals for the paired difference, and Holm correction across all six tests. The table shows each difference, its interval, and the adjusted p-value.
+Đây là slide phụ về thống kê. Mình dùng kiểm định McNemar chính xác cho các kết quả ghép cặp, khoảng tin cậy Newcombe cho hiệu ghép cặp, và hiệu chỉnh Holm trên cả sáu kiểm định. Bảng cho thấy từng hiệu số, khoảng tin cậy và giá trị p đã hiệu chỉnh.
 
-## Backup: a2
+## Slide phụ: a2
 
-Backup slide on the surrogate. On held-out images, the surrogate matches the real Dangerzone output at about forty-eight decibels. Along the final perturbation, the real tool's response agrees with the surrogate with median cosine zero point nine nine three at the larger budget. The identity baseline gives about zero point seven eight. This does not prove the local gradients agree.
+Đây là slide phụ về surrogate. Trên các ảnh giữ lại, surrogate khớp đầu ra của Dangerzone thật ở khoảng bốn mươi tám đê-xi-ben. Dọc theo nhiễu cuối cùng, đáp ứng của công cụ thật khớp với surrogate với cosine trung vị không phẩy chín chín ba ở ngân sách lớn. Baseline đồng nhất cho khoảng không phẩy bảy tám. Điều này không chứng minh gradient cục bộ giống nhau.
 
-## Backup: a3
+## Slide phụ: a3
 
-Backup slide on status. Finished: the five hundred step oblivious control, scoring through real Dangerzone, the matched-budget analysis, and the JPEG 50 convergence study. Still running or planned: checkpoint scoring through real JPEG 50, the Dangerzone convergence arm, restart and optimizer probes, the Dangerzone ablation, and a second model. None of these are in the results tables.
+Đây là slide phụ về trạng thái. Đã xong: kiểm soát không biết phòng thủ năm trăm bước, việc chấm qua Dangerzone thật, phân tích so sánh năm trăm với năm trăm, và nghiên cứu hội tụ JPEG 50. Đang chạy hoặc dự kiến: chấm checkpoint qua JPEG 50 thật, nhánh hội tụ Dangerzone, các thử nghiệm khởi tạo lại và biến thể tối ưu, tách đóng góp Dangerzone, và một mô hình thứ hai. Không mục nào trong số này nằm trong các bảng kết quả.
 
 ---
-Main-talk word count: 1891. At 130 to 140 words per minute this is about 14 minutes.
+Số từ phần bài chính: 2451. Với 160 đến 190 từ (âm tiết) mỗi phút, khoảng 13 đến 15 phút.
