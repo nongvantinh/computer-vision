@@ -1,0 +1,27 @@
+<section id="phase1" data-transition="fade">
+<p class="tag">PHÁT HIỆN BAN ĐẦU VÀ HIỆU CHỈNH</p>
+<h2>Kết quả đầu trông như phòng thủ hoàn hảo, nhưng thiếu kẻ tấn công biết phòng thủ và so sánh công bằng</h2>
+<div class="row" style="gap:36px;margin-top:4px">
+<div class="col" style="width:820px;gap:16px">
+<div class="card" style="font-size:30px;padding:18px 30px"><h3 style="font-size:32px">Giai đoạn 1, không biết phòng thủ</h3>Không phòng thủ: 21, 52, 104 trên 200. Qua JPEG hoặc Dangerzone: gần 0.</div>
+<div class="card amber fragment" style="font-size:32px;padding:18px 30px"><h3>Vấn đề 1</h3>Kẻ tấn công chưa biết phòng thủ</div>
+<div class="card red fragment" style="font-size:32px;padding:18px 30px"><h3>Vấn đề 2</h3>Adapter đầu có JPEG 75 ẩn, riêng nó đã loại 184 trong 185 tấn công</div>
+</div>
+<div class="col" style="width:808px;gap:16px">
+<div class="card red fragment" style="font-size:30px;padding:16px 30px"><h3>Trước</h3>Biết phòng thủ 500 bước, không biết 200 bước</div>
+<div class="card green fragment" style="font-size:30px;padding:16px 30px"><h3>Sau</h3>Cả hai 500 bước, không biết phòng thủ chạy lại</div>
+<div class="card fragment" style="font-size:30px;padding:16px 30px"><h3 style="font-size:32px">Kẻ tấn công 500 bước không biết phòng thủ</h3>Không phòng thủ: 34% (8/255), 83,5% (16/255)<br>Qua JPEG 50: 0/200. Qua Dangerzone: 1/200</div>
+</div>
+</div>
+<p class="src">Nguồn: results/corrected, results/runs/obl500s_e08 và obl500s_e16 (so khớp chính xác).</p>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 1 phút 20 giây
+
+CẦN HIỂU: Giai đoạn 1 (200 bước, so khớp chính xác): không phòng thủ 21, 52, 104 trên 200 ở 4, 8, 16/255; qua JPEG hay Dangerzone gần 0. JPEG 75 một mình loại 184/185 tấn công. Hiệu chỉnh: chạy lại không biết phòng thủ 500 bước từ đầu. Đã thử tiếp tục từ mảng 200 bước nhưng kiểm tra tương đương (quy tắc đặt trước) không đạt: hai lần chạy 500 bước cùng seed lệch tới 32/255. Kết quả 500 bước: 68/200 (8/255) và 167/200 (16/255) không phòng thủ; 0/200 qua JPEG 50; 1/200 qua Dangerzone.
+
+LỜI THOẠI: Ở giai đoạn đầu kẻ tấn công không biết phòng thủ. Khi không có phòng thủ, tấn công thành công trên hai mươi mốt, năm mươi hai và một trăm linh bốn trong hai trăm ảnh. Sau JPEG hoặc Dangerzone, gần như không còn cái nào. Trông như một phòng thủ hoàn hảo, nhưng có hai vấn đề. [Bấm] Một, kẻ tấn công chưa biết phòng thủ. [Bấm] Hai, adapter đầu tiên của mình có một bước JPEG bảy mươi lăm ẩn, mà riêng nó đã loại hầu hết tấn công, nên kết quả không thể ghi cho Dangerzone. Mình ghi lại điều này trong một erratum. Vấn đề thứ ba là so sánh: bản đầu so tấn công năm trăm bước với tấn công chỉ hai trăm bước, nên trộn lẫn hai yếu tố. [Bấm] Mình chạy lại kẻ tấn công không biết phòng thủ với năm trăm bước. Nó mạnh: khi không có phòng thủ, nó thành công trên tám mươi ba phẩy năm phần trăm ảnh. Nhưng qua JPEG là không ảnh nào, và qua Dangerzone chỉ một ảnh. Từ đây, hai kẻ tấn công chỉ khác nhau ở một điểm: biết hay không biết phòng thủ.
+
+CHUYỂN: Và đây là kết quả chính của thiết kế công bằng đó.
+
+Q&A: Vì sao cần matched-budget? Để chỉ khác nhau một yếu tố là biết hay không biết phòng thủ. Sao không tiếp tục từ mảng 200 bước? Đã thử; không tương đương chạy liền trên GPU. Có đính chính báo cáo trước không? Có, erratum: JPEG 75 ẩn và 39 hàng chấm trên pixel khác; kết luận không đổi.</aside>
+</section>

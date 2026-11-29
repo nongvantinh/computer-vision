@@ -1,0 +1,33 @@
+<section id="analysis" data-transition="fade">
+<p class="tag">PHÂN TÍCH VÀ HẠN CHẾ</p>
+<h2>Biết phòng thủ giúp tấn công, nhưng chưa đủ để kết luận phòng thủ nào mạnh hơn, và thời gian tối ưu có ảnh hưởng</h2>
+<div class="row" style="gap:44px">
+<div class="col" style="width:820px;gap:10px">
+<p class="note" style="font-weight:600;color:#111827">JPEG 50 khi tối ưu lâu hơn (100 ảnh, 16/255)</p>
+<div class="bars" style="justify-content:space-around;height:400px">
+<div class="grp"><div class="bar j" style="height:126px"></div><div class="bar g" style="height:126px"></div></div>
+<div class="grp"><div class="bar j" style="height:162px"></div><div class="bar g" style="height:210px"></div></div>
+<div class="grp"><div class="bar j" style="height:222px"></div><div class="bar g" style="height:276px"></div></div>
+</div>
+<div class="row" style="justify-content:space-around"><p class="lab" style="width:260px">500 bước<br>21% · 21%</p><p class="lab" style="width:260px">1000 bước<br>27% · 35%</p><p class="lab" style="width:260px">2000 bước<br>37% · 46%</p></div>
+<div class="row" style="gap:36px"><div class="row" style="gap:12px;align-items:center"><x-shape kind="rounded" style="width:28px;height:28px;background:#B45309"></x-shape><p class="note" style="color:#111827">Ảnh cuối vòng lặp</p></div><div class="row" style="gap:12px;align-items:center"><x-shape kind="rounded" style="width:28px;height:28px;background:#475569"></x-shape><p class="note" style="color:#111827">Tốt nhất từng đạt</p></div></div>
+</div>
+<div class="col" style="width:800px;gap:16px">
+<div class="card blue fragment" style="font-size:30px;padding:16px 28px"><h3 style="font-size:32px">Dangerzone hơn JPEG 50</h3>+19,5 điểm (8/255), +52,0 điểm (16/255)</div>
+<div class="card amber fragment" style="font-size:30px;padding:16px 28px"><h3 style="font-size:32px">500 bước là một ngân sách</h3>JPEG 50: 21% lên 37% sau 2000 bước (+16 điểm)</div>
+<div class="card fragment" style="font-size:30px;padding:16px 28px"><h3 style="font-size:32px">Ảnh sạch</h3>Độ chính xác 68,5% không đổi; 6 đến 8% đáp án đổi</div>
+<div class="card red fragment" style="font-size:30px;padding:16px 28px"><h3 style="font-size:32px">Hạn chế</h3>Một VLM, một tác vụ, một CDR; chưa hội tụ</div>
+</div>
+</div>
+<p class="src">Nguồn: results/convergence, results/confirmatory_matched, results/corrected. Hai nhánh 1000 và 2000 bước là tiếp tục từ mảng 500 bước đã lưu.</p>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 1 phút 30 giây
+
+CẦN HIỂU: Hội tụ (100 ảnh, 16/255, JPEG 50, so khớp chính xác): ảnh cuối vòng lặp 21%, 27%, 37% ở 500, 1000, 2000 bước; tốt nhất từng đạt 21%, 35%, 46%. Quy tắc đặt trước: tăng hơn 15 điểm thì 500 bước không đủ để kết luận xếp hạng; +16 nên kích hoạt. Nhánh Dangerzone mới 30/100 ảnh, chưa đưa vào kết quả. Dangerzone dùng surrogate tuyến tính, JPEG dùng Pillow thật + straight-through: hai xấp xỉ khác nhau. Ảnh sạch (N=200): độ chính xác theo tập đáp án chấp nhận 68,5% cho cả ba điều kiện; đúng tên lớp 12,5%, 14,0% (JPEG 50), 13,5% (Dangerzone); giữ nguyên đáp án 92,0% (JPEG 50) và 93,5% (Dangerzone). Tập đáp án viết sau khi xem câu trả lời (đã công bố).
+
+LỜI THOẠI: Từ các con số đó mình rút ra bốn điều. Một, kẻ tấn công biết phòng thủ cải thiện tỷ lệ thành công ở cả hai phòng thủ. [Bấm] Hai, dưới tấn công này Dangerzone bị vượt qua dễ hơn JPEG năm mươi, hơn mười chín phẩy năm điểm ở ngân sách nhỏ và năm mươi hai điểm ở ngân sách lớn. [Bấm] Ba, mình không thể nói JPEG luôn tốt hơn CDR, vì hai phòng thủ được tấn công bằng hai xấp xỉ khác nhau, và vì thời gian tối ưu ảnh hưởng đến kết quả. Qua JPEG năm mươi, tỷ lệ thành công tăng từ hai mươi mốt phần trăm ở năm trăm bước lên ba mươi bảy ở hai nghìn bước. Mình đã đặt trước quy tắc rằng mức tăng trên mười lăm điểm nghĩa là năm trăm bước chưa đủ để kết luận xếp hạng, và nó được kích hoạt. Năm trăm bước là một ngân sách, không phải một giới hạn. [Bấm] Bốn, về tiện ích, độ chính xác trên ảnh sạch giữ nguyên, nhưng khoảng sáu đến tám phần trăm đáp án sạch bị đổi. [Bấm] Các hạn chế là một mô hình, một tác vụ, một công cụ CDR, và tấn công chưa hội tụ.
+
+CHUYỂN: Từ đó, mình tóm tắt những gì có thể kết luận.
+
+Q&A: Có khẳng định JPEG bền hơn không? Chỉ cho tấn công đã thử; tấn công JPEG còn tăng khi thêm bước. Vì sao 500 bước? Chọn trước vì chi phí; chưa hội tụ nên báo cáo tỷ lệ ở ngân sách này. Tập đáp án có công bằng không? Viết sau khi xem câu trả lời nên có thể có lợi cho mô hình; vì vậy báo cáo thêm đúng tên lớp. Hạn chế lớn nhất? Phạm vi hẹp và chưa hội tụ.</aside>
+</section>

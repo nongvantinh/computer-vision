@@ -1,0 +1,21 @@
+<section id="defenses" data-transition="fade">
+<p class="tag">CƠ CHẾ PHÒNG THỦ</p>
+<h2>Hai phòng thủ khác bản chất: JPEG nén mất dữ liệu, Dangerzone dựng lại tệp từ ảnh điểm</h2>
+<div class="row" style="gap:28px;margin-top:8px">
+<div class="card amber" style="width:530px;height:470px"><h3>JPEG 50 [5]</h3>Nén mất dữ liệu<br>Bỏ chi tiết tần số cao<br>Pillow, chất lượng 50</div>
+<div class="card blue" style="width:570px;height:470px"><h3>Dangerzone [7]</h3>Mở tệp trong sandbox<br>Chuyển thành ảnh điểm<br>Dựng lại tệp sạch<br>Không phải mô hình học máy</div>
+<div class="card" style="width:530px;height:470px"><h3>Adapter không nén</h3>Dangerzone cần PDF<br>Adapter đầu ngầm nén JPEG 75<br>Adapter mới nhúng pixel nguyên vẹn</div>
+</div>
+<div class="card solid fragment" style="font-weight:600">Mọi số liệu Dangerzone trong bài dùng adapter không nén.</div>
+<p class="src">CDR cho ảnh cũng được nghiên cứu [6].</p>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 1 phút
+
+CẦN HIỂU: JPEG 50 bỏ chi tiết tần số cao. Dangerzone là CDR, KHÔNG phải mô hình học máy; thiết kế chống mã độc trong tệp. Bộ ghi PDF mặc định của Pillow ngầm nén JPEG 75 (bit-identical với JPEG 75, đã kiểm tra), nên điều kiện đầu chứa JPEG 75. Adapter lossless nhúng pixel Flate không nén.
+
+LỜI THOẠI: Có hai cơ chế phòng thủ. JPEG là nén mất dữ liệu: nó bỏ các chi tiết tần số cao, và mình dùng chất lượng năm mươi. Dangerzone là công cụ vô hiệu hóa và tái tạo nội dung. Nó không phải mô hình học máy. Nó mở tệp trong sandbox, chuyển thành ảnh điểm thuần rồi dựng lại một tệp sạch. Nó được thiết kế để chống mã độc trong tệp, không phải để chống nhiễu pixel, nên mình chỉ kiểm tra một tác dụng phụ của nó. [Bấm] Một chi tiết rất quan trọng: để đưa ảnh vào Dangerzone ta cần đóng gói vào PDF, và bộ ghi PDF mặc định ngầm nén ảnh thành JPEG bảy mươi lăm. Vì vậy mình viết một adapter không nén. Mọi số liệu Dangerzone trong bài đều dùng adapter này.
+
+CHUYỂN: Giờ ta có hai phòng thủ. Câu hỏi là kẻ tấn công nào sẽ thử chúng.
+
+Q&A: Vì sao chọn Dangerzone và JPEG? Dangerzone là CDR thật mình chạy được; JPEG là baseline đơn giản nhất. Dangerzone có chống ảnh đối kháng không? Không, nó chống mã độc trong tệp.</aside>
+</section>

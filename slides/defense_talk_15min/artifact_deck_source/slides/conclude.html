@@ -1,0 +1,20 @@
+<section id="conclude" data-transition="fade">
+<p class="tag">KẾT LUẬN</p>
+<h2>Làm sạch nội dung không tự động bảo đảm độ bền trước thao túng đối kháng</h2>
+<div class="row" style="gap:28px;margin-top:4px">
+<div class="card blue" style="width:540px;height:430px;font-size:32px"><h3>Đóng góp</h3>So sánh cùng 500 bước qua phòng thủ thật<br>Phát hiện và sửa JPEG 75 ẩn<br>Pipeline chạy lại được</div>
+<div class="card green" style="width:540px;height:430px;font-size:32px"><h3 style="color:#166534">Thí nghiệm cho thấy</h3>Biết phòng thủ thành công nhiều hơn hẳn<br>Dangerzone dễ bị vượt qua hơn JPEG 50 dưới tấn công này</div>
+<div class="card amber" style="width:540px;height:430px;font-size:32px"><h3>Điều không kết luận</h3>Mọi CDR đều thất bại<br>JPEG luôn tốt hơn</div>
+</div>
+<div class="card solid fragment" style="font-size:34px"><h3 style="font-size:36px">Content sanitization does not automatically guarantee adversarial robustness.</h3>Đừng coi bộ lọc đầu vào là phòng thủ nếu chưa thử trước kẻ tấn công biết nó.</div>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 50 giây
+
+CẦN HIỂU: Đóng góp thực nghiệm (cùng 500 bước qua phòng thủ thật; sửa JPEG 75 ẩn) và kỹ thuật (pipeline chạy lại được, adapter không nén, surrogate đã kiểm tra). Kết luận quan trọng nhất: "Content sanitization does not automatically guarantee adversarial robustness." Không suy rộng thành "CDR vô dụng" hay "JPEG luôn tốt hơn"; Dangerzone được thiết kế cho mục đích khác. Giữ slide này trên màn hình trong lúc hỏi đáp.
+
+LỜI THOẠI: Mình kết luận như sau. Về đóng góp, mình so tấn công biết và không biết phòng thủ ở cùng năm trăm bước, chấm qua phòng thủ thật, phát hiện và sửa bước JPEG ẩn, và xây một pipeline có thể chạy lại. Thí nghiệm cho thấy kẻ tấn công biết phòng thủ thành công nhiều hơn hẳn, và Dangerzone bị vượt qua dễ hơn JPEG năm mươi dưới tấn công này. [Bấm] Kết luận quan trọng nhất: làm sạch nội dung không tự động bảo đảm độ bền trước thao túng đối kháng, nghĩa là sạch tệp và bền với tấn công là hai tính chất khác nhau. Nếu bạn xây một hệ thống lọc ảnh, đừng coi bộ lọc là phòng thủ đã được chứng minh cho đến khi thử nó trước một kẻ tấn công biết bộ lọc. Mình không kết luận CDR vô dụng, cũng không kết luận JPEG luôn tốt hơn.
+
+CHUYỂN: Cuối cùng là hướng phát triển.
+
+Q&A: Đóng góp mới là gì? Không có tấn công hay phòng thủ mới; đóng góp là đánh giá thực nghiệm có kiểm soát cho CDR thật và JPEG dưới tấn công biết phòng thủ, kèm quy trình kiểm chứng và giới hạn nêu rõ.</aside>
+</section>

@@ -1,0 +1,25 @@
+<section id="setup" data-transition="fade">
+<p class="tag">THIẾT LẬP THÍ NGHIỆM</p>
+<h2>Thiết lập: một mô hình, 200 ảnh, hai phòng thủ, và cùng 500 bước cho cả hai kẻ tấn công</h2>
+<div class="row" style="gap:28px;margin-top:4px">
+<div class="card" style="width:540px;height:250px"><h3>Mô hình</h3>LLaVA-1.5-7B [1], 4-bit</div>
+<div class="card" style="width:540px;height:250px"><h3>Dữ liệu</h3>200 ảnh ImageNet, 20 lớp</div>
+<div class="card" style="width:540px;height:250px"><h3>Phòng thủ</h3>JPEG 50 và Dangerzone</div>
+</div>
+<div class="row" style="gap:28px">
+<div class="card" style="width:540px;height:250px"><h3>Ngân sách và bước</h3>epsilon 8/255 và 16/255; 500 bước</div>
+<div class="card" style="width:540px;height:250px"><h3>Thành công</h3>Đáp án trùng đúng từ mục tiêu</div>
+<div class="card" style="width:540px;height:250px;font-size:30px"><h3>Thước đo khác</h3>Độ chính xác ảnh sạch; so sánh ghép cặp; khoảng tin cậy 95%</div>
+</div>
+<p class="src">200 ảnh vì chi phí GPU: 12 đến 15 phút cho mỗi tấn công 500 bước trên T4.</p>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 1 phút
+
+CẦN HIỂU: 200 ảnh ImageNet (20 lớp, 10 mỗi lớp), mỗi ảnh một từ mục tiêu khác lớp thật; bước 1/255, khởi tạo ngẫu nhiên, seed 1234. 200 ảnh cho khoảng tin cậy cỡ ±6 điểm. Thành công: đáp án sau chuẩn hóa chữ thường và dấu câu bằng đúng từ mục tiêu (luật substring ban đầu tính thừa khoảng 10 trên 271 ca; chuyển sang so khớp chính xác là thay đổi sau khi thấy dữ liệu, ghi là post hoc). Ảnh sạch: độ chính xác theo tập đáp án chấp nhận (viết sau khi xem câu trả lời, đã công bố) và theo đúng tên lớp; giữ nguyên đáp án. Thống kê: McNemar chính xác ghép cặp, khoảng tin cậy Newcombe, Holm trên sáu kiểm định đăng ký.
+
+LỜI THOẠI: Đây là thiết lập. Mô hình là LLaVA một phẩy năm chạy bốn bit. Dữ liệu là hai trăm ảnh ImageNet thuộc hai mươi lớp, mỗi ảnh có một từ mục tiêu khác lớp thật. Hai phòng thủ là JPEG năm mươi và Dangerzone. Hai ngân sách nhiễu là tám và mười sáu trên hai trăm năm mươi lăm. Quan trọng là cả hai kiểu tấn công đều có đúng năm trăm bước. Mình dùng hai trăm ảnh vì chi phí: mỗi tấn công mất mười hai đến mười lăm phút trên GPU miễn phí. Một tấn công thành công khi câu trả lời, sau khi chuẩn hóa, trùng đúng với từ mục tiêu. Ngoài tỷ lệ thành công, mình đo độ chính xác trên ảnh sạch, để biết phòng thủ có làm hỏng việc dùng bình thường không, và so sánh ghép cặp: mỗi ảnh được dùng với cả hai kẻ tấn công nên tự làm đối chứng.
+
+CHUYỂN: Với thiết lập này, đây là những gì mình thấy đầu tiên, và vì sao nó gây hiểu lầm.
+
+Q&A: Vì sao 200 ảnh? Chi phí GPU; đủ thấy hiệu ứng lớn, không đủ cho hiệu ứng nhỏ. Vì sao ImageNet? Nhãn rõ; là benchmark thuận tiện, chưa phải môi trường thực. Làm sao xác nhận thành công? So khớp chính xác sau chuẩn hóa. Vì sao khoảng tin cậy? Với 200 ảnh một tỷ lệ có độ bất định; không chứng minh đúng cho mô hình khác.</aside>
+</section>

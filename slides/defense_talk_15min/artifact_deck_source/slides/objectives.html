@@ -1,0 +1,23 @@
+<section id="objectives" data-transition="fade">
+<p class="tag">MỤC TIÊU VÀ KHOẢNG TRỐNG</p>
+<h2>Mục tiêu: đo hiệu quả của hai cách làm sạch trước kẻ tấn công biết chúng, một khoảng trống chưa được kiểm tra</h2>
+<div class="row" style="gap:32px;margin-top:4px">
+<div class="card blue" style="width:900px;height:470px;font-size:32px"><h3>Bốn câu hỏi nghiên cứu</h3><p>1. Làm sạch có giảm tần suất tấn công thành công không?</p><p>2. Dangerzone có tốt hơn nén JPEG không?</p><p>3. Điều gì thay đổi khi kẻ tấn công biết phòng thủ?</p><p>4. Kết quả có phụ thuộc thời gian tối ưu không?</p></div>
+<div class="col" style="width:732px;gap:16px">
+<div class="card" style="font-size:30px;padding:16px 28px;height:140px"><h3 style="font-size:32px">Đánh giá thích ứng [4]</h3>thử phòng thủ bằng tấn công thiết kế cho nó</div>
+<div class="card" style="font-size:30px;padding:16px 28px;height:140px"><h3 style="font-size:32px">JPEG làm phòng thủ [5]</h3>đã được đề xuất và đánh giá</div>
+<div class="card" style="font-size:30px;padding:16px 28px;height:140px"><h3 style="font-size:32px">CDR cho ảnh [6]</h3>hệ thống dựng lại ảnh đã có</div>
+</div>
+</div>
+<div class="card solid fragment" style="font-size:32px;font-weight:600">Khoảng trống: trong các bài đã đọc, chưa có đánh giá một công cụ CDR đã triển khai dưới tấn công biết phòng thủ trên VLM.</div>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 1 phút
+
+CẦN HIỂU: Carlini và cs. 2019 và Tramèr và cs. 2020 [4] khuyến nghị đánh giá bằng tấn công thích ứng; Das và cs. 2018 [5] đề xuất JPEG làm phòng thủ; Belkind và cs. 2023 [6] là hệ CDR cho ảnh. Trong notes: Räber và cs. 2025 (arXiv 2508.05489) tấn công thích ứng phòng thủ nén học được trên ảnh; Zhang và cs. 2026 (arXiv 2601.21531) tấn công VLM qua nén token. Khoảng trống chỉ trong phạm vi các bài đã đọc, không phải "chưa ai làm".
+
+LỜI THOẠI: Mục tiêu chính là đo xem JPEG và Dangerzone còn bảo vệ được bao nhiêu khi kẻ tấn công biết chúng. Mình đặt bốn câu hỏi: làm sạch có giảm tần suất tấn công thành công không; Dangerzone có tốt hơn nén JPEG thông thường không; chuyện gì xảy ra khi kẻ tấn công biết phòng thủ; và kết quả có phụ thuộc vào thời gian tối ưu không. Về nghiên cứu liên quan, tài liệu về đánh giá phòng thủ khuyến nghị thử bằng tấn công thích ứng, tức tấn công được thiết kế cho chính phòng thủ đó. JPEG đã được đề xuất làm phòng thủ, và đã có hệ thống CDR cho ảnh. [Bấm] Nhưng trong các bài mình đã đọc, mình chưa thấy bài nào đánh giá một công cụ CDR đã triển khai dưới tấn công biết phòng thủ trên một mô hình thị giác-ngôn ngữ. Đó là khoảng trống mình kiểm tra, trong phạm vi mô hình, tác vụ và hai trăm ảnh này.
+
+CHUYỂN: Để làm điều đó, trước hết hệ thống phải rõ nhận vào gì và trả về gì.
+
+Q&A: Điểm mới là gì? Không có tấn công hay phòng thủ mới; đóng góp là đánh giá thực nghiệm có kiểm soát cho CDR thật và JPEG dưới tấn công biết phòng thủ, kèm quy trình kiểm chứng và giới hạn nêu rõ.</aside>
+</section>

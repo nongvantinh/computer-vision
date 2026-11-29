@@ -1,0 +1,33 @@
+<section id="system" data-transition="fade">
+<p class="tag">ĐẦU VÀO, ĐẦU RA VÀ KIẾN TRÚC</p>
+<h2>Hệ thống nhận ảnh, câu hỏi, từ mục tiêu và ngân sách nhiễu, rồi trả về câu trả lời và các số đo</h2>
+<div class="row" style="align-items:center;gap:16px">
+<div class="card blue" style="width:560px;height:290px;font-size:30px"><h3>ĐẦU VÀO</h3>Ảnh gốc, câu hỏi<br>Từ mục tiêu<br>Ngân sách nhiễu<br>Cấu hình phòng thủ</div>
+<x-shape kind="arrow-right" style="width:50px;height:40px;background:#334155"></x-shape>
+<div class="card" style="width:440px;height:290px;font-size:30px"><h3 style="color:#1D4ED8">XỬ LÝ</h3>Tạo ảnh đối kháng<br>Qua phòng thủ<br>Chạy VLM, chấm</div>
+<x-shape kind="arrow-right" style="width:50px;height:40px;background:#334155"></x-shape>
+<div class="card green" style="width:540px;height:290px;font-size:30px"><h3 style="color:#166534">ĐẦU RA</h3>Câu trả lời của VLM<br>Thành công hay thất bại<br>Độ chính xác ảnh sạch, thống kê</div>
+</div>
+<div class="row fragment" style="align-items:center;gap:12px">
+<div class="card center" style="width:200px;height:210px;font-size:28px">200 ảnh</div>
+<x-shape kind="arrow-right" style="width:36px;height:34px;background:#334155"></x-shape>
+<div class="card blue center" style="width:290px;height:210px;font-size:28px"><h3 style="font-size:30px">Tạo tấn công</h3>PGD, lưu mảng</div>
+<x-shape kind="arrow-right" style="width:36px;height:34px;background:#334155"></x-shape>
+<div class="col" style="width:520px;gap:10px"><div class="card center" style="font-size:26px;padding:10px 16px">Không phòng thủ</div><div class="card amber center" style="font-size:26px;padding:10px 16px">JPEG 50</div><div class="card blue center" style="font-size:26px;padding:10px 16px">Dangerzone</div></div>
+<x-shape kind="arrow-right" style="width:36px;height:34px;background:#334155"></x-shape>
+<div class="card solid center" style="width:210px;height:210px;font-size:30px;font-weight:600">LLaVA</div>
+<x-shape kind="arrow-right" style="width:36px;height:34px;background:#334155"></x-shape>
+<div class="card green center" style="width:240px;height:210px;font-size:28px"><h3 style="font-size:30px">Chấm điểm</h3>thống kê</div>
+</div>
+<p class="src">Cấp mô hình: ảnh + câu hỏi → VLM → câu trả lời. Cấp thí nghiệm: toàn bộ sơ đồ. Ảnh tấn công được lưu rồi dùng lại cho cả ba nhánh.</p>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 1 phút 20 giây
+
+CẦN HIỂU: Hai cấp độ: cấp mô hình (ảnh + câu hỏi → câu trả lời) và cấp hệ thống thí nghiệm (ảnh gốc, câu hỏi cố định, từ mục tiêu, epsilon 8 hoặc 16/255, cấu hình phòng thủ → câu trả lời, thành công/thất bại, độ chính xác ảnh sạch, thống kê). Mảng ảnh tấn công lưu không mất dữ liệu; mỗi công việc ghi kết quả riêng nên Colab ngắt chỉ mất tối đa một công việc.
+
+LỜI THOẠI: Đây là hệ thống. Ở cấp mô hình, VLM nhận một ảnh và một câu hỏi và trả về một câu trả lời. Ở cấp cả hệ thống thí nghiệm, đầu vào gồm ảnh gốc, câu hỏi cố định, từ mục tiêu của kẻ tấn công, ngân sách nhiễu và cấu hình phòng thủ. Hệ thống tạo ảnh đối kháng, đưa ảnh qua phòng thủ, chạy mô hình, rồi chấm kết quả. Đầu ra gồm câu trả lời, việc tấn công thành công hay thất bại, độ chính xác trên ảnh sạch và các so sánh thống kê. Cần phân biệt: câu trả lời là đầu ra của mô hình, còn tỷ lệ thành công là đầu ra của cả hệ thống. [Bấm] Về kiến trúc, mỗi ảnh được tấn công một lần, mảng ảnh được lưu không mất dữ liệu, rồi dùng lại cho cả ba nhánh: không phòng thủ, JPEG và Dangerzone. Nhờ đó thêm một phòng thủ không phải tạo lại tấn công.
+
+CHUYỂN: Hai nhánh phòng thủ này khác nhau thế nào? Mình giải thích ngay.
+
+Q&A: Input và output cụ thể là gì? Input: ảnh, câu hỏi cố định, từ mục tiêu, epsilon, một phòng thủ. Output: câu trả lời, thành công hay không (so khớp chính xác), cùng tỷ lệ và kiểm định trên 200 ảnh.</aside>
+</section>

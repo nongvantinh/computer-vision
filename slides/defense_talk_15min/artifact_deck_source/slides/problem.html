@@ -1,0 +1,30 @@
+<section id="problem" data-transition="fade">
+<p class="tag">BỐI CẢNH VÀ VẤN ĐỀ</p>
+<h2>Một ảnh bị đổi rất nhẹ có thể làm mô hình trả lời sai; chưa rõ bước làm sạch ảnh có ngăn được điều đó</h2>
+<div class="row" style="gap:48px;margin-top:4px">
+<div class="col" style="width:960px;gap:18px">
+<div class="row" style="align-items:center;gap:16px"><div class="card center" style="width:300px;font-size:30px;padding:14px 20px">Ảnh + câu hỏi</div><x-shape kind="arrow-right" style="width:56px;height:40px;background:#334155"></x-shape><div class="card solid center" style="width:240px;font-size:30px;padding:14px 20px">LLaVA [1]</div><x-shape kind="arrow-right" style="width:56px;height:40px;background:#334155"></x-shape><div class="card center" style="width:260px;font-size:30px;padding:14px 20px">Câu trả lời</div></div>
+<div class="row" style="align-items:center;gap:30px">
+<div class="col" style="align-items:center;width:420px"><img class="pic" src="/_blob/72e8348249a25761abdd6202400e50b8" alt="Ảnh gốc con cá tench" style="width:380px;height:380px"><p class="note" style="font-weight:600;color:#111827;text-align:center">Ảnh gốc: mô hình nói “fish”</p></div>
+<x-shape kind="arrow-right" style="width:60px;height:44px;background:#334155"></x-shape>
+<div class="col fragment" style="align-items:center;width:420px"><img class="pic" src="/_blob/f52ca017095e39c3a4084b438c09387b" alt="Ảnh đã đổi pixel rất nhẹ" style="width:380px;height:380px"><p class="note" style="font-weight:600;color:#111827;text-align:center">Đổi pixel rất nhẹ: mô hình nói “Shih-Tzu”</p></div>
+</div>
+</div>
+<div class="col" style="width:656px;gap:22px">
+<p class="txt" style="font-size:32px">Hệ thống thường nén hoặc dựng lại ảnh trước khi đưa vào mô hình.</p>
+<p class="txt" style="font-size:32px">Chưa rõ bước đó còn hiệu quả khi kẻ tấn công biết nó.</p>
+<div class="card solid fragment" style="font-size:32px"><h3 style="font-size:30px">Câu hỏi nghiên cứu</h3>Làm sạch nội dung có ngăn được thao túng đối kháng nhằm vào mô hình thị giác-ngôn ngữ một cách đáng tin cậy không?</div>
+</div>
+</div>
+<p class="src">Ví dụ thật, epsilon = 16/255, chọn theo quy tắc cố định: minh họa cách tấn công, không cho biết tần suất.</p>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 1 phút
+
+CẦN HIỂU: Ví dụ thật, chọn theo quy tắc cố định. Epsilon 16/255: mỗi kênh màu đổi tối đa 16 trên 255 mức. Phạm vi: ép một từ vô hại, không kiểm tra nội dung có hại hay mọi prompt injection.
+
+LỜI THOẠI: Mô hình thị giác-ngôn ngữ nhận một bức ảnh và một câu hỏi, rồi trả lời bằng chữ. Với ảnh bên trái, mô hình trả lời là fish. [Bấm] Ảnh bên phải đã bị đổi rất nhẹ ở từng pixel, mắt người gần như không thấy khác, nhưng mô hình giờ trả lời Shih-Tzu, đúng từ kẻ tấn công chọn trước. Vì câu trả lời phụ thuộc vào ảnh, ai kiểm soát được ảnh có thể ảnh hưởng điều mô hình nói. Các hệ thống thực tế thường xử lý ảnh trước, ví dụ nén lại hoặc dựng lại tệp, và hy vọng bước đó làm yếu những thay đổi này. Nhưng ta chưa thể mặc nhiên cho rằng nó chặn được kẻ tấn công biết chính bước đó. [Bấm] Câu hỏi của mình là: làm sạch nội dung có ngăn được thao túng đối kháng nhằm vào mô hình thị giác-ngôn ngữ một cách đáng tin cậy không?
+
+CHUYỂN: Từ câu hỏi đó, mình đặt ra mục tiêu và xem nghiên cứu trước đã làm gì.
+
+Q&A: Đây có phải prompt injection không? Chỉ theo nghĩa hẹp: đổi pixel để ép một đáp án đã chọn. Vì sao chọn LLaVA? Mã nguồn mở, tính được gradient, chạy vừa T4 ở 4-bit; hạn chế: chỉ một mô hình.</aside>
+</section>
