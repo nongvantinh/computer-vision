@@ -1,0 +1,29 @@
+<section id="threat" data-transition="fade">
+<p class="tag">MÔ HÌNH ĐE DỌA</p>
+<h2>Hai kẻ tấn công: một không biết cơ chế phòng thủ, một đưa nó vào quá trình tối ưu</h2>
+<div class="row" style="gap:56px;margin-top:4px">
+<div class="col" style="width:800px;gap:16px">
+<h3>Không biết phòng thủ</h3>
+<div class="card" style="padding:18px 28px;font-size:32px">Tạo tấn công chỉ dựa trên mô hình</div>
+<div class="card white" style="padding:18px 28px;font-size:32px">Phòng thủ làm sạch ảnh</div>
+<div class="card white" style="padding:18px 28px;font-size:32px">Mô hình trả lời</div>
+<div class="card red fragment" style="padding:18px 28px;font-size:32px;font-weight:600">Phần lớn thay đổi bị xóa</div>
+</div>
+<div class="col" style="width:800px;gap:16px">
+<h3>Biết phòng thủ</h3>
+<div class="card blue" style="padding:18px 28px;font-size:32px">Tạo tấn công xuyên qua phòng thủ</div>
+<div class="card white" style="padding:18px 28px;font-size:32px">Phòng thủ làm sạch ảnh</div>
+<div class="card white" style="padding:18px 28px;font-size:32px">Mô hình trả lời</div>
+<div class="card green fragment" style="padding:18px 28px;font-size:32px;font-weight:600">Thay đổi được thiết kế để sống sót</div>
+</div>
+</div>
+<p class="src">Cả hai đều có trọng số mô hình (white-box). Giống sao chìa khóa khi ổ khóa đã đổi, so với thử chìa khóa trên đúng ổ khóa mới.</p>
+<div class="pg"></div>
+<aside>CẦN HIỂU: Không biết phòng thủ (oblivious): tạo ảnh chỉ dựa trên mô hình, rồi ảnh bị làm sạch, thường mất tác dụng. Biết phòng thủ (adaptive): đưa phòng thủ vào vòng tối ưu, tìm ảnh vẫn thành công sau khi bị làm sạch. Cả hai là white-box.
+
+LỜI THOẠI: Đây là slide giúp hiểu toàn bộ nghiên cứu. Có hai loại kẻ tấn công. Loại thứ nhất không biết cơ chế phòng thủ. Nó tạo ảnh tấn công chỉ dựa trên mô hình, rồi ảnh mới bị làm sạch. [Bấm] Phần lớn thay đổi bị xóa. Hãy nghĩ đến việc sao một chiếc chìa khóa mà không biết ổ khóa đã được thay. Loại thứ hai biết cơ chế phòng thủ. Nó đưa bước làm sạch vào quá trình tối ưu, nên tìm được ảnh vẫn có tác dụng sau khi bị làm sạch. [Bấm] Thay đổi được thiết kế để sống sót. Giống như thử chìa khóa trên đúng ổ khóa mới. Một phòng thủ chỉ chặn được loại thứ nhất thì chưa được chứng minh là an toàn.
+
+CHUYỂN: Vậy kẻ tấn công biết phòng thủ cụ thể làm thế nào? Mình giải thích phương pháp tấn công.
+
+HỎI ĐÁP: Vì sao kẻ tấn công biết phòng thủ mạnh hơn? Bộ tối ưu nhìn thấy phòng thủ làm gì và chỉ giữ những thay đổi sống sót. Kẻ tấn công có thực tế không? Đây là white-box, cách kiểm tra chuẩn; black-box khó hơn và mình chưa kiểm tra.</aside>
+</section>

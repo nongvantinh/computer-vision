@@ -1,0 +1,25 @@
+<section id="phase1" data-transition="fade">
+<p class="tag">PHÁT HIỆN BAN ĐẦU</p>
+<h2>Giai đoạn 1: phòng thủ trông hoàn hảo, nhưng kẻ tấn công không biết phòng thủ và adapter có JPEG ẩn</h2>
+<div class="row" style="gap:48px;margin-top:4px">
+<div class="row" style="gap:20px;align-items:center;width:880px">
+<div class="col" style="align-items:center;width:400px"><img class="pic" src="/_blob/f52ca017095e39c3a4084b438c09387b" alt="Ảnh bị tấn công, không phòng thủ" style="width:380px;height:380px"><p class="note" style="font-weight:600;text-align:center;color:#111827">Không phòng thủ: “Shih-Tzu”</p></div>
+<x-shape kind="arrow-right" style="width:60px;height:46px;background:#334155"></x-shape>
+<div class="col" style="align-items:center;width:400px"><img class="pic" src="/_blob/bd5dc106b0130d1568c4b3fd8318f55a" alt="Cùng ảnh sau Dangerzone" style="width:380px;height:380px"><p class="note" style="font-weight:600;text-align:center;color:#111827">Sau Dangerzone: “Cat”</p></div>
+</div>
+<div class="col" style="width:736px;gap:18px">
+<div class="card"><h3>Không phòng thủ: 21, 52, 104 trên 200</h3>Qua JPEG hoặc Dangerzone: gần 0</div>
+<div class="card amber fragment"><h3>Vấn đề 1</h3>Kẻ tấn công không biết phòng thủ</div>
+<div class="card red fragment"><h3>Vấn đề 2</h3>Adapter đầu có JPEG 75 ẩn, riêng nó đã loại 184/185 tấn công</div>
+</div>
+</div>
+<p class="src">Số liệu giai đoạn 1: so khớp chính xác, tấn công 200 bước, ngân sách 4, 8, 16/255 (results/corrected). Ảnh: ví dụ thật.</p>
+<div class="pg"></div>
+<aside>CẦN HIỂU: Giai đoạn 1: kẻ tấn công không biết phòng thủ. Không có phòng thủ, thành công 21, 52, 104 trên 200 ảnh (4, 8, 16/255). Qua JPEG hay Dangerzone gần như về 0. Hai vấn đề: kẻ tấn công không biết phòng thủ; adapter đầu có JPEG 75 ẩn, mà JPEG 75 một mình đã loại 184 trong 185 tấn công thành công.
+
+LỜI THOẠI: Ở giai đoạn đầu kẻ tấn công không biết phòng thủ. Khi không có phòng thủ, tấn công thành công trên hai mươi mốt, năm mươi hai và một trăm linh bốn trong hai trăm ảnh ở ba mức nhiễu. Sau JPEG hoặc Dangerzone, gần như không còn cái nào. Trông như một phòng thủ hoàn hảo. [Bấm] Nhưng kẻ tấn công không biết phòng thủ. [Bấm] Và adapter Dangerzone đầu tiên của mình có một bước JPEG bảy mươi lăm ẩn, mà riêng bước đó đã loại hầu hết tấn công. Vậy kết quả này không thể ghi cho Dangerzone. Mình đã ghi lại điều này trong một erratum. Bài học là một kết quả đẹp vẫn có thể dẫn đến kết luận sai.
+
+CHUYỂN: Để sửa, mình cần một thiết kế thí nghiệm công bằng hơn.
+
+HỎI ĐÁP: Bạn có đính chính không? Có: erratum ghi adapter đầu chứa JPEG 75 và 39 hàng baseline bị chấm trên pixel khác với mảng đã lưu; kết luận không đổi.</aside>
+</section>

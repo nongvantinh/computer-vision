@@ -1,0 +1,17 @@
+<section id="impl" data-transition="fade">
+<p class="tag">TRIỂN KHAI VÀ ĐÓNG GÓP</p>
+<h2>Tôi dựng hệ thống thí nghiệm và quy trình kiểm chứng; các thuật toán nền là công cụ có sẵn</h2>
+<div class="row" style="gap:28px;margin-top:4px">
+<div class="card" style="width:560px;height:560px;font-size:34px"><h3>Có sẵn</h3>LLaVA-1.5-7B<br>ImageNet<br>Dangerzone, JPEG (Pillow)<br>Thuật toán PGD và BPDA</div>
+<div class="card blue fragment" style="width:1076px;height:560px;font-size:34px"><h3>Do tôi thực hiện trong dự án</h3>Pipeline thí nghiệm chạy lại được, lưu theo công việc<br>Bộ bọc LLaVA khả vi, adapter phòng thủ không nén<br>Tích hợp PGD + BPDA, surrogate đã kiểm tra<br>Chạy và tiếp tục thí nghiệm trên Colab<br>Chấm điểm, thống kê, biểu đồ<br>Phát hiện và sửa yếu tố gây nhiễu; kiểm tra tái lập</div>
+</div>
+<p class="src">Đã kiểm chứng từ code: src/, scripts/, tests/ (186 kiểm thử). Không có thuật toán nào do tôi phát minh.</p>
+<div class="pg"></div>
+<aside>CẦN HIỂU: Tách rõ công cụ có sẵn (LLaVA-1.5-7B, ImageNet, Dangerzone, JPEG/Pillow, thuật toán PGD và BPDA) với phần mình làm: pipeline thí nghiệm chạy lại được, bộ bọc LLaVA khả vi, adapter phòng thủ, tích hợp tấn công thích ứng, fit và kiểm tra surrogate, điều phối Colab, thống kê, phát hiện và sửa các yếu tố gây nhiễu, kiểm tra tái lập.
+
+LỜI THOẠI: Mình muốn nói rõ phần nào có sẵn và phần nào mình làm. Những thứ có sẵn gồm mô hình LLaVA, tập ảnh ImageNet, công cụ Dangerzone, JPEG của Pillow, và các thuật toán PGD và BPDA. Mình không phát minh ra chúng. [Bấm] Phần mình làm trong dự án gồm: một pipeline thí nghiệm có thể chạy lại, với kết quả lưu theo từng công việc; bộ bọc LLaVA để tính gradient ở chế độ 4-bit; các adapter phòng thủ, kể cả adapter không nén cho Dangerzone; việc tích hợp tấn công biết phòng thủ; fit và kiểm tra surrogate; hệ thống chạy và tiếp tục thí nghiệm trên Colab; đánh giá qua phòng thủ thật; phần thống kê; và việc phát hiện rồi sửa các yếu tố gây nhiễu như bước JPEG ẩn và so sánh hai trăm với năm trăm bước. Mình cũng kiểm tra tái lập bằng checksum và một trăm tám mươi sáu bài kiểm thử tự động.
+
+CHUYỂN: Với hệ thống đó, đây là cách mình thiết kế thí nghiệm.
+
+HỎI ĐÁP: Bạn tự triển khai những phần nào? Pipeline và lưu trữ, bộ bọc LLaVA khả vi, adapter phòng thủ, tích hợp PGD với BPDA, surrogate, điều phối Colab, đánh giá và thống kê, kiểm tra tái lập. Nghiên cứu có mới không? Không có thuật toán mới; phần mới là đánh giá có kiểm soát (cùng 500 bước, tách JPEG ẩn, chấm qua phòng thủ thật).</aside>
+</section>

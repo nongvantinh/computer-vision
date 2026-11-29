@@ -1,0 +1,31 @@
+<section id="main" data-transition="fade">
+<p class="tag">KẾT QUẢ CHÍNH</p>
+<h2>Kẻ tấn công biết phòng thủ thành công nhiều hơn hẳn, qua cả JPEG 50 và Dangerzone</h2>
+<div class="row" style="gap:48px">
+<div class="col" style="width:1120px;gap:10px">
+<div class="bars">
+<div class="grp"><div class="bar u" style="height:3px"></div><div class="bar b fragment" style="height:34px"></div></div>
+<div class="grp"><div class="bar u" style="height:3px"></div><div class="bar b fragment" style="height:112px"></div></div>
+<div class="grp"><div class="bar u" style="height:3px"></div><div class="bar b fragment" style="height:84px"></div></div>
+<div class="grp"><div class="bar u" style="height:3px"></div><div class="bar b fragment" style="height:292px"></div></div>
+</div>
+<div class="row" style="gap:40px;padding:0 16px">
+<p class="lab" style="width:168px">JPEG 50<br>8/255</p><p class="lab" style="width:168px">Dangerzone<br>8/255</p><p class="lab" style="width:168px">JPEG 50<br>16/255</p><p class="lab" style="width:168px">Dangerzone<br>16/255</p>
+</div>
+<div class="row" style="gap:14px;align-items:center"><x-shape kind="rounded" style="width:30px;height:30px;background:#475569"></x-shape><p class="note" style="color:#111827">Không biết phòng thủ: 0%, 0,5%, 0%, 0,5%</p></div>
+<div class="row" style="gap:14px;align-items:center"><x-shape kind="rounded" style="width:30px;height:30px;background:#1D4ED8"></x-shape><p class="note" style="color:#111827"><b>Biết phòng thủ: 8,5%, 28%, 21%, 73%</b></p></div>
+</div>
+<div class="col" style="width:500px;gap:22px">
+<div class="card blue fragment"><h3 style="font-size:50px">146 trên 200</h3>ảnh khiến mô hình nói đúng từ của kẻ tấn công sau Dangerzone thật (73%, 16/255)</div>
+<p class="note">N = 200 ảnh ghép cặp, 500 bước mỗi tấn công, so khớp chính xác. Cả sáu kiểm định đều có ý nghĩa (Holm).</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>CẦN HIỂU: Cột xám: không biết phòng thủ. Cột xanh: biết phòng thủ. JPEG 50: 0% lên 8,5% (17/200) ở 8/255; 0% lên 21% (42/200) ở 16/255. Dangerzone: 0,5% lên 28% (56/200) và 73% (146/200). Cả sáu kiểm định cặp bác bỏ giả thuyết không sau Holm. Hiệu ứng 8,5 điểm của JPEG nhỏ.
+
+LỜI THOẠI: Đây là kết quả chính. Các cột xám, gần như không thấy, là kẻ tấn công bỏ qua cơ chế phòng thủ. [Bấm] Các cột xanh là kẻ tấn công biết cơ chế phòng thủ. Qua JPEG năm mươi, tỷ lệ thành công đi từ không lên tám phẩy năm phần trăm ở ngân sách nhỏ, và lên hai mươi mốt phần trăm ở ngân sách lớn. Qua Dangerzone, tỷ lệ đi từ nửa phần trăm lên hai mươi tám phần trăm, rồi lên bảy mươi ba phần trăm. [Bấm] Để đọc con số cuối: với một trăm bốn mươi sáu trong hai trăm ảnh, đầu ra của Dangerzone thật khiến mô hình nói đúng từ của kẻ tấn công. Cả sáu kiểm định cặp đều có ý nghĩa sau hiệu chỉnh. Một lưu ý: hiệu ứng tám phẩy năm điểm của JPEG là nhỏ. Trong các điều kiện mình đã thử, kẻ tấn công biết phòng thủ thành công nhiều hơn hẳn.
+
+CHUYỂN: Vậy hai phòng thủ so với nhau thế nào, và ta nên hiểu kết quả ra sao?
+
+HỎI ĐÁP: Kết quả có đáng tin về thống kê không? McNemar chính xác theo cặp với Holm cho sáu kiểm định, cả sáu bác bỏ; ví dụ +72,5 điểm cho Dangerzone ở 16/255, khoảng tin cậy 65,7 đến 78,2.</aside>
+</section>

@@ -1,0 +1,26 @@
+<section id="background" data-transition="fade">
+<p class="tag">BỐI CẢNH</p>
+<h2>Mô hình thị giác-ngôn ngữ trả lời dựa trên ảnh, nên một ảnh bị can thiệp có thể làm câu trả lời sai</h2>
+<div class="row" style="align-items:center;gap:24px">
+<div class="col" style="width:300px"><div class="card center" style="font-weight:600">Ảnh</div><div class="card center" style="font-weight:600">Câu hỏi</div></div>
+<x-shape kind="arrow-right" style="width:80px;height:50px;background:#334155"></x-shape>
+<div class="card solid center" style="width:520px;height:190px;font-weight:600">LLaVA-1.5-7B<span style="font-size:28px;font-weight:400">mô hình thị giác-ngôn ngữ</span></div>
+<x-shape kind="arrow-right" style="width:80px;height:50px;background:#334155"></x-shape>
+<div class="card center" style="width:380px;height:190px;font-weight:600">Câu trả lời<span style="font-size:28px;font-weight:400">một từ</span></div>
+</div>
+<div class="row" style="align-items:center;gap:36px">
+<img class="pic" src="/_blob/72e8348249a25761abdd6202400e50b8" alt="Ảnh gốc con cá tench" style="width:300px;height:300px">
+<p class="txt fragment" style="width:520px;font-weight:600">Ảnh gốc: mô hình nói “fish”</p>
+<img class="pic fragment" src="/_blob/f52ca017095e39c3a4084b438c09387b" alt="Ảnh đã đổi pixel rất nhẹ, trông giống ảnh gốc" style="width:300px;height:300px">
+<p class="txt fragment" style="width:560px;font-weight:600">Sau khi đổi pixel rất nhẹ: mô hình nói “Shih-Tzu”</p>
+</div>
+<p class="src">Ví dụ thật, epsilon = 16/255, chọn theo quy tắc cố định: minh họa cách tấn công, không cho biết tần suất.</p>
+<div class="pg"></div>
+<aside>CẦN HIỂU: VLM nhận ảnh và câu hỏi, trả lời bằng chữ. Vì câu trả lời phụ thuộc vào ảnh, ai kiểm soát được ảnh thì có thể ảnh hưởng câu trả lời. Ví dụ là ảnh thật; chọn theo quy tắc cố định, chỉ minh họa.
+
+LỜI THOẠI: Mô hình thị giác-ngôn ngữ, viết tắt là VLM, nhận hai thứ: một bức ảnh và một câu hỏi bằng chữ, rồi trả lời bằng chữ. Mình dùng LLaVA 1.5. Với ảnh con cá bên trái, mô hình trả lời là fish. [Bấm] Bây giờ nhìn ảnh bên phải. Với mắt người nó gần như giống hệt, nhưng đã bị thay đổi rất nhỏ ở từng pixel, và mô hình trả lời Shih-Tzu, một giống chó. Đó là từ mà kẻ tấn công chọn trước. Vì mô hình đọc câu trả lời từ ảnh, nên nếu ai đó kiểm soát được ảnh, họ có thể ảnh hưởng đến điều mô hình nói.
+
+CHUYỂN: Vậy người ta thường làm gì để giảm rủi ro này? Đó là vấn đề mình muốn đặt ra.
+
+HỎI ĐÁP: Epsilon 16/255 nghĩa là gì? Mỗi kênh màu của mỗi pixel được đổi tối đa 16 trên 255 mức sáng. Đây có phải prompt injection không? Chỉ theo nghĩa hẹp: đổi pixel để ép một đáp án đã chọn.</aside>
+</section>

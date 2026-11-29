@@ -1,0 +1,18 @@
+<section id="defenses" data-transition="fade">
+<p class="tag">CƠ CHẾ PHÒNG THỦ</p>
+<h2>Hai phòng thủ khác bản chất: JPEG nén mất dữ liệu, Dangerzone dựng lại tệp từ ảnh điểm</h2>
+<div class="row" style="gap:28px;margin-top:8px">
+<div class="card amber" style="width:530px;height:470px"><h3>JPEG 50</h3>Nén mất dữ liệu<br>Bỏ chi tiết tần số cao<br>Dùng Pillow, chất lượng 50</div>
+<div class="card blue" style="width:570px;height:470px"><h3>Dangerzone (CDR)</h3>Mở tệp trong sandbox<br>Chuyển thành ảnh điểm<br>Dựng lại tệp sạch<br>Không phải mô hình học máy</div>
+<div class="card" style="width:530px;height:470px"><h3>Adapter không nén</h3>Dangerzone cần PDF<br>Adapter đầu ngầm nén JPEG 75<br>Adapter mới nhúng pixel nguyên vẹn</div>
+</div>
+<div class="card solid fragment" style="font-weight:600">Mọi số liệu Dangerzone trong bài dùng adapter không nén.</div>
+<div class="pg"></div>
+<aside>CẦN HIỂU: JPEG: nén mất dữ liệu, chất lượng 50. Dangerzone: công cụ CDR, mở tệp trong sandbox, chuyển thành ảnh điểm rồi dựng lại; KHÔNG phải mô hình học máy. Adapter lossless: Dangerzone cần PDF; bộ ghi PDF mặc định của Pillow ngầm nén JPEG 75; adapter lossless nhúng pixel không nén.
+
+LỜI THOẠI: Có hai cơ chế phòng thủ. JPEG là nén mất dữ liệu: nó loại bỏ chi tiết tần số cao, và mình dùng chất lượng năm mươi. Dangerzone là một công cụ vô hiệu hóa và tái tạo nội dung, viết tắt là CDR. Nó không phải mô hình học máy. Nó mở tệp trong một sandbox, chuyển thành ảnh điểm thuần, rồi dựng lại tệp mới. Để đưa ảnh vào Dangerzone ta cần đóng gói ảnh vào PDF. Bộ ghi PDF mặc định ngầm nén ảnh thành JPEG bảy mươi lăm, nên mình viết một adapter không nén. [Bấm] Nhờ vậy điều kiện Dangerzone không còn chứa một bước JPEG ẩn.
+
+CHUYỂN: Giờ ta đã có hai phòng thủ. Câu hỏi là kẻ tấn công nào sẽ thử chúng.
+
+HỎI ĐÁP: Vì sao chọn Dangerzone và so với JPEG? Dangerzone là công cụ CDR thật mình chạy được; JPEG là baseline đơn giản nhất, cho biết CDR thêm giá trị gì so với nén thông thường. Dangerzone có thiết kế để chống ảnh đối kháng không? Không, nó chống mã độc trong tệp; mình kiểm tra một tác dụng phụ.</aside>
+</section>

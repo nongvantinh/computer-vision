@@ -1,0 +1,23 @@
+<section id="setup" data-transition="fade">
+<p class="tag">THIẾT LẬP THÍ NGHIỆM</p>
+<h2>Thiết lập: một mô hình, 200 ảnh, hai phòng thủ, và cùng 500 bước cho cả hai kẻ tấn công</h2>
+<div class="row" style="gap:28px;margin-top:4px">
+<div class="card" style="width:540px;height:240px"><h3>Mô hình</h3>LLaVA-1.5-7B, 4-bit</div>
+<div class="card" style="width:540px;height:240px"><h3>Dữ liệu</h3>200 ảnh ImageNet, 20 lớp</div>
+<div class="card" style="width:540px;height:240px"><h3>Phòng thủ</h3>JPEG 50 và Dangerzone</div>
+</div>
+<div class="row" style="gap:28px">
+<div class="card" style="width:540px;height:240px"><h3>Ngân sách nhiễu</h3>epsilon 8/255 và 16/255</div>
+<div class="card" style="width:540px;height:240px"><h3>Tấn công</h3>500 bước, biết hoặc không biết phòng thủ</div>
+<div class="card" style="width:540px;height:240px"><h3>Thành công</h3>Đáp án trùng đúng từ mục tiêu</div>
+</div>
+<p class="src">200 ảnh vì chi phí GPU: 12 đến 15 phút cho mỗi tấn công 500 bước trên T4.</p>
+<div class="pg"></div>
+<aside>CẦN HIỂU: LLaVA-1.5-7B 4-bit; 200 ảnh ImageNet (20 lớp, 10 mỗi lớp), mỗi ảnh có từ mục tiêu khác lớp thật; hai phòng thủ; epsilon 8/255 và 16/255; 500 bước cho cả hai kiểu tấn công; thành công = đáp án trùng đúng từ mục tiêu.
+
+LỜI THOẠI: Đây là thiết lập thí nghiệm. Mô hình là LLaVA một phẩy năm, bảy tỷ tham số, chạy bốn bit. Dữ liệu là hai trăm ảnh ImageNet thuộc hai mươi lớp, mỗi lớp mười ảnh, và mỗi ảnh có một từ mục tiêu khác lớp thật. Hai cơ chế phòng thủ là JPEG năm mươi và Dangerzone với adapter không nén. Hai ngân sách nhiễu là tám và mười sáu trên hai trăm năm mươi lăm. Cả hai kiểu kẻ tấn công đều có đúng năm trăm bước. Một cuộc tấn công thành công khi câu trả lời, sau khi chuyển chữ thường và bỏ dấu câu, trùng đúng với từ mục tiêu. Mình dùng hai trăm ảnh vì chi phí: mỗi tấn công năm trăm bước mất mười hai đến mười lăm phút trên GPU T4.
+
+CHUYỂN: Để đọc kết quả đúng, mình giải thích các thước đo trước.
+
+HỎI ĐÁP: Vì sao chỉ 200 ảnh? Chi phí GPU; 200 ảnh cho khoảng tin cậy cỡ cộng trừ 6 điểm, đủ thấy hiệu ứng lớn không đủ cho hiệu ứng nhỏ. Vì sao ImageNet? Nhãn rõ, lớp quen thuộc; là benchmark thuận tiện, chưa phải môi trường thực. Vì sao LLaVA? Mã nguồn mở, tính được gradient, chạy vừa T4; hạn chế: chỉ một mô hình.</aside>
+</section>

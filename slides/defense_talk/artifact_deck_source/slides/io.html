@@ -1,0 +1,23 @@
+<section id="io" data-transition="fade">
+<p class="tag">ĐẦU VÀO VÀ ĐẦU RA</p>
+<h2>Hệ thống nhận ảnh, câu hỏi, từ mục tiêu và ngân sách nhiễu, rồi trả về câu trả lời và các số đo</h2>
+<div class="row" style="align-items:center;gap:20px">
+<div class="card blue" style="width:520px;height:400px;font-size:32px"><h3>ĐẦU VÀO</h3>Ảnh gốc<br>Câu hỏi cố định<br>Từ mục tiêu<br>Ngân sách nhiễu (epsilon)<br>Cấu hình phòng thủ</div>
+<x-shape kind="arrow-right" style="width:70px;height:50px;background:#334155"></x-shape>
+<div class="card" style="width:520px;height:400px;font-size:32px"><h3 style="color:#1D4ED8">XỬ LÝ</h3>1. Tạo ảnh đối kháng<br>2. Đưa ảnh qua phòng thủ<br>3. Chạy VLM<br>4. Chấm kết quả</div>
+<x-shape kind="arrow-right" style="width:70px;height:50px;background:#334155"></x-shape>
+<div class="card green" style="width:480px;height:400px;font-size:32px"><h3 style="color:#166534">ĐẦU RA</h3>Câu trả lời của VLM<br>Thành công hay thất bại<br>Độ chính xác ảnh sạch<br>So sánh thống kê</div>
+</div>
+<div class="row fragment">
+<div class="card" style="width:818px;font-size:30px"><h3>Cấp mô hình</h3>Ảnh + câu hỏi → VLM → câu trả lời</div>
+<div class="card" style="width:818px;font-size:30px"><h3>Cấp thí nghiệm</h3>Cả bốn bước ở trên, cho 200 ảnh</div>
+</div>
+<div class="pg"></div>
+<aside>CẦN HIỂU: Có hai cấp độ input/output. Cấp mô hình: VLM nhận ảnh và câu hỏi, trả về câu trả lời. Cấp hệ thống thí nghiệm: nhận ảnh gốc, câu hỏi, từ mục tiêu, ngân sách nhiễu, cấu hình phòng thủ; trả về câu trả lời, thành công/thất bại, độ chính xác ảnh sạch, kết quả thống kê.
+
+LỜI THOẠI: Đây là slide quan trọng để hiểu hệ thống, và có hai cấp độ. Ở cấp mô hình, VLM nhận một ảnh và một câu hỏi, và trả về một câu trả lời. Ở cấp hệ thống thí nghiệm, đầu vào gồm năm thứ: ảnh gốc, câu hỏi, từ mục tiêu của kẻ tấn công, giới hạn thay đổi pixel và cấu hình phòng thủ. Hệ thống xử lý bốn bước: tạo ảnh đối kháng, đưa ảnh qua phòng thủ, chạy mô hình, rồi chấm kết quả. Đầu ra gồm câu trả lời của mô hình, việc tấn công thành công hay thất bại, độ chính xác trên ảnh sạch, và các so sánh thống kê. [Bấm] Cần phân biệt: câu trả lời là đầu ra của mô hình, còn tỷ lệ thành công là đầu ra của cả hệ thống thí nghiệm.
+
+CHUYỂN: Tiếp theo là sơ đồ kiến trúc: các khối này nối với nhau như thế nào trong code.
+
+HỎI ĐÁP: Input và output cụ thể là gì? Input: một ảnh, câu hỏi cố định, từ mục tiêu, epsilon (8/255 hoặc 16/255), một phòng thủ. Output: câu trả lời, thành công hay không (so khớp chính xác), cùng tỷ lệ và kiểm định trên 200 ảnh.</aside>
+</section>

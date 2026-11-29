@@ -1,0 +1,15 @@
+<section id="a3" data-transition="fade">
+<p class="tag">PHỤ LỤC A3</p>
+<h2>Phụ lục: độ chính xác trên ảnh sạch không đổi, nhưng 6 đến 8% đáp án sạch bị đổi</h2>
+<table style="font-size:30px;margin-top:8px">
+<tr><th style="width:28%">Điều kiện</th><th style="width:26%">Chính xác (tập chấp nhận)</th><th style="width:24%">Chính xác (đúng tên lớp)</th><th style="width:22%">Giữ nguyên đáp án</th></tr>
+<tr><td>Không phòng thủ</td><td>68,5%</td><td>12,5%</td><td>100,0%</td></tr>
+<tr><td>JPEG 50</td><td>68,5%</td><td>14,0%</td><td>92,0%</td></tr>
+<tr><td>Dangerzone (không nén)</td><td>68,5%</td><td>13,5%</td><td>93,5%</td></tr>
+</table>
+<p class="txt">Tập đáp án chấp nhận được viết sau khi xem câu trả lời của mô hình (đã công bố), nên có thể có lợi cho mô hình.</p>
+<p class="src">Nguồn: results/corrected/clean_task.json, lần chạy conf_dz_ll_e16, N = 200.</p>
+<aside>CẦN HIỂU: Ảnh sạch: độ chính xác theo tập đáp án chấp nhận 68,5% cho cả ba điều kiện; theo đúng tên lớp 12,5% đến 14%; giữ nguyên đáp án 92% (JPEG 50) và 93,5% (Dangerzone). Tập đáp án viết sau khi xem câu trả lời.
+
+LỜI THOẠI: Đây là slide phụ về ảnh sạch. Độ chính xác theo tập đáp án chấp nhận là sáu mươi tám phẩy năm phần trăm với cả ba điều kiện. Theo đúng tên lớp thì thấp hơn vì mô hình trả lời dog cho hầu hết các giống chó. JPEG năm mươi giữ nguyên chín mươi hai phần trăm đáp án sạch, Dangerzone chín mươi ba phẩy năm. Mình nhắc lại hạn chế: tập đáp án chấp nhận được viết sau khi xem câu trả lời.</aside>
+</section>
