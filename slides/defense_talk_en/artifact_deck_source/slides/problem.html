@@ -1,0 +1,27 @@
+<section id="problem" data-transition="fade">
+<p class="tag">BACKGROUND &amp; RESEARCH PROBLEM</p>
+<h2>Small image perturbations can change a VLM's answer. Does sanitizing the image stop them?</h2>
+<div class="row" style="gap:48px;margin-top:4px">
+<div class="col" style="width:940px;gap:22px">
+<div class="row" style="align-items:center;gap:18px"><div class="card center" style="width:330px;font-size:30px">Image + question</div><x-shape kind="arrow-right" style="width:56px;height:40px;background:#334155"></x-shape><div class="card solid center" style="width:240px;font-size:30px">LLaVA [1]</div><x-shape kind="arrow-right" style="width:56px;height:40px;background:#334155"></x-shape><div class="card center" style="width:200px;font-size:30px">Answer</div></div>
+<div class="row" style="gap:36px;align-items:flex-start">
+<div class="col" style="width:440px;gap:12px"><img class="pic" src="/_blob/72e8348249a25761abdd6202400e50b8" alt="Original image of a tench" style="width:380px;height:380px"><p class="note" style="font-weight:600;color:#111827">Original: the model answers “fish”</p></div>
+<div class="col fragment" style="width:440px;gap:12px"><img class="pic" src="/_blob/f52ca017095e39c3a4084b438c09387b" alt="Perturbed image that looks the same" style="width:380px;height:380px"><p class="note" style="font-weight:600;color:#111827">Perturbed: the model answers “Shih-Tzu”</p></div>
+</div>
+</div>
+<div class="col" style="width:636px;gap:22px">
+<p class="txt" style="font-size:32px">Systems often compress or rebuild images before the model sees them.</p>
+<p class="txt" style="font-size:32px">It is unclear whether this still works when the attacker knows the defense.</p>
+<div class="card solid fragment" style="font-size:32px"><h3 style="font-size:30px">Research question</h3>Can content sanitization reliably prevent adversarial manipulation of vision-language models?</div>
+</div>
+</div>
+<p class="src">Real example, ε = 16/255, picked by a fixed rule. It illustrates the attack and says nothing about how often it succeeds.</p>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 1 phút
+
+CẦN HIỂU: Ví dụ thật, chọn theo quy tắc cố định. Epsilon 16/255: mỗi kênh màu đổi tối đa 16 trên 255 mức. Phạm vi: ép một từ vô hại, không kiểm tra nội dung có hại hay mọi prompt injection.
+
+LỜI THOẠI: Mô hình thị giác-ngôn ngữ nhận một bức ảnh và một câu hỏi, rồi trả lời bằng chữ. Với ảnh bên trái, mô hình trả lời là fish. [Bấm] Ảnh bên phải đã bị đổi rất nhẹ ở từng pixel, mắt người gần như không thấy khác, nhưng mô hình giờ trả lời Shih-Tzu, đúng từ kẻ tấn công chọn trước. Vì câu trả lời phụ thuộc vào ảnh, ai kiểm soát được ảnh có thể ảnh hưởng điều mô hình nói. Các hệ thống thực tế thường xử lý ảnh trước, ví dụ nén lại hoặc dựng lại tệp, và hy vọng bước đó làm yếu những thay đổi này. Nhưng ta chưa thể mặc nhiên cho rằng nó chặn được kẻ tấn công biết chính bước đó. [Bấm] Câu hỏi của mình là: làm sạch nội dung có ngăn được thao túng đối kháng nhằm vào mô hình thị giác-ngôn ngữ một cách đáng tin cậy không?
+
+CHUYỂN: Từ câu hỏi đó, mình đặt ra mục tiêu và xem nghiên cứu trước đã làm gì.</aside>
+</section>

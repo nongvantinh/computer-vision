@@ -1,0 +1,28 @@
+<section id="attack" data-transition="fade">
+<p class="tag">PHƯƠNG PHÁP TẤN CÔNG</p>
+<h2>Tấn công là một vòng lặp 500 lần; BPDA giúp vòng lặp chạy xuyên qua phòng thủ</h2>
+<div class="row" style="gap:48px;margin-top:4px">
+<div class="col" style="width:880px;gap:12px">
+<div class="card" style="padding:14px 28px;font-size:30px">1. Ảnh → mô hình</div>
+<div class="card white fragment" style="padding:14px 28px;font-size:30px">2. Đo khoảng cách tới từ mục tiêu (loss)</div>
+<div class="card fragment" style="padding:14px 28px;font-size:30px">3. Tìm hướng đổi pixel làm loss giảm (gradient)</div>
+<div class="card white fragment" style="padding:14px 28px;font-size:30px">4. Đổi mỗi pixel 1/255</div>
+<div class="card fragment" style="padding:14px 28px;font-size:30px">5. Giữ trong ngân sách, lặp lại</div>
+<div class="card blue" style="padding:14px 28px;font-size:30px">x ← clip( x − α · dấu(∇ loss) ),  α = 1/255</div>
+</div>
+<div class="col" style="width:736px;gap:20px">
+<p class="txt" style="font-weight:600">Phòng thủ chặn gradient. BPDA vượt qua:</p>
+<div class="card amber" style="font-size:30px"><h3>Chiều xuôi</h3>qua JPEG thật, hoặc mô hình thay thế đã fit cho Dangerzone</div>
+<div class="card" style="font-size:30px"><h3>Chiều ngược</h3>qua một xấp xỉ trơn của phòng thủ</div>
+<p class="note" style="font-weight:600;color:#111827">Mô hình thay thế chỉ dẫn đường. Kết quả cuối chấm qua Dangerzone thật.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>CẦN HIỂU: PGD: đưa ảnh vào mô hình, đo loss, tính gradient (hướng đổi pixel làm loss giảm nhanh nhất), đổi mỗi pixel 1/255, kẹp trong epsilon, lặp 500 lần. Công thức: x là ảnh, α = 1/255 là bước, ∇loss là gradient của loss theo pixel, dấu(·) lấy dấu từng thành phần, clip giữ trong epsilon. Phòng thủ chặn gradient nên dùng BPDA: chiều xuôi qua phòng thủ thật (JPEG) hoặc surrogate tuyến tính (Dangerzone), chiều ngược qua xấp xỉ khả vi. Surrogate chỉ dẫn đường; kết quả cuối chấm qua Dangerzone thật.
+
+LỜI THOẠI: Cuộc tấn công là một vòng lặp năm trăm lần. Đưa ảnh vào mô hình. [Bấm] Đo xem câu trả lời còn cách từ mục tiêu bao xa, đó là loss. [Bấm] Tính gradient, tức hướng đổi pixel làm khoảng cách giảm nhanh nhất. [Bấm] Đổi mỗi pixel một phần nhỏ, một trên hai trăm năm mươi lăm. [Bấm] Giữ trong ngân sách và lặp lại. Phương pháp này gọi là PGD. Khó khăn là JPEG và Dangerzone chặn mất gradient, nên kẻ tấn công dùng một xấp xỉ ở bước ngược, gọi là BPDA. Với JPEG, chiều xuôi dùng bộ nén thật. Với Dangerzone, mình fit một mô hình thay thế tuyến tính từ cặp ảnh vào và ra của công cụ thật. Mô hình thay thế này chỉ dẫn đường cho tối ưu. Mọi kết quả cuối cùng đều chấm qua Dangerzone thật.
+
+CHUYỂN: Bây giờ mình nói rõ phần nào là công cụ có sẵn và phần nào mình đã tự xây dựng.
+
+HỎI ĐÁP: PGD hoạt động thế nào? Lặp: tính gradient, đổi mỗi pixel một bước nhỏ theo dấu gradient, kẹp trong epsilon. BPDA là gì? Chạy phòng thủ thật ở chiều xuôi, dùng xấp xỉ trơn ở chiều ngược. Surrogate đủ tốt chưa? 48,9 dB trên ảnh giữ lại, cosine hướng 0,993 và 0,977; giới hạn: đây là các hướng tấn công đã dùng, không phải gradient cục bộ.</aside>
+</section>

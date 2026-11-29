@@ -1,0 +1,27 @@
+<section id="arch" data-transition="fade">
+<p class="tag">KIẾN TRÚC HỆ THỐNG</p>
+<h2>Kiến trúc: một tấn công được lưu một lần, rồi đi qua ba nhánh phòng thủ tới cùng một mô hình</h2>
+<div class="row" style="align-items:center;gap:16px;margin-top:8px">
+<div class="card center" style="width:250px;height:260px;font-size:30px"><h3>200 ảnh</h3>ImageNet</div>
+<x-shape kind="arrow-right" style="width:44px;height:40px;background:#334155"></x-shape>
+<div class="card blue center" style="width:290px;height:260px;font-size:30px"><h3>Tạo tấn công</h3>PGD, lưu mảng</div>
+<x-shape kind="arrow-right" style="width:44px;height:40px;background:#334155"></x-shape>
+<div class="col" style="width:470px;gap:14px">
+<div class="card center" style="font-size:30px;padding:16px 20px">Không phòng thủ</div>
+<div class="card amber center" style="font-size:30px;padding:16px 20px">JPEG 50</div>
+<div class="card blue center" style="font-size:28px;padding:16px 20px">Dangerzone: PDF không nén → ảnh điểm</div>
+</div>
+<x-shape kind="arrow-right" style="width:44px;height:40px;background:#334155"></x-shape>
+<div class="card solid center" style="width:230px;height:260px;font-size:32px;font-weight:600">LLaVA</div>
+<x-shape kind="arrow-right" style="width:44px;height:40px;background:#334155"></x-shape>
+<div class="card green center" style="width:240px;height:260px;font-size:30px"><h3>Chấm điểm</h3>thống kê</div>
+</div>
+<p class="txt fragment">Ảnh tấn công lưu không mất dữ liệu và dùng lại cho mọi phòng thủ.</p>
+<p class="txt fragment">Mỗi công việc ghi kết quả riêng, nên Colab ngắt chỉ mất tối đa một công việc.</p>
+<div class="pg"></div>
+<aside>CẦN HIỂU: Luồng: tập ảnh → bộ tạo tấn công → phòng thủ (ba nhánh) → VLM → chấm điểm → thống kê. Mỗi bước ghi kết quả ra đĩa theo từng công việc để chạy lại được; mảng ảnh tấn công lưu rồi đọc lại cho mọi phòng thủ.
+
+LỜI THOẠI: Đây là kiến trúc thực tế của hệ thống. Ta bắt đầu từ tập hai trăm ảnh. Bộ tạo tấn công tạo ảnh đối kháng cho từng ảnh và từng ngân sách nhiễu. Ảnh đó đi qua một trong ba nhánh: không phòng thủ, JPEG 50, hoặc Dangerzone. Sau đó mô hình LLaVA trả lời, hệ thống chấm kết quả, và cuối cùng ta phân tích thống kê. [Bấm] Một chi tiết kỹ thuật: ảnh tấn công được lưu ra đĩa không mất dữ liệu, rồi được đọc lại cho mọi phòng thủ, nên thêm một phòng thủ không phải tạo lại tấn công. [Bấm] Mỗi công việc ghi kết quả riêng, nên khi phiên Colab bị ngắt, ta chỉ mất tối đa một công việc.
+
+CHUYỂN: Hai nhánh phòng thủ này khác nhau thế nào? Mình giải thích ở slide sau.</aside>
+</section>

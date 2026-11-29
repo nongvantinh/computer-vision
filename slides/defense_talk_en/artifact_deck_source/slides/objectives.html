@@ -1,0 +1,21 @@
+<section id="objectives" data-transition="fade">
+<p class="tag">OBJECTIVES &amp; RESEARCH GAP</p>
+<h2>Objective: measure how well JPEG and Dangerzone resist defense-aware attacks, a gap in the papers I read</h2>
+<div class="row" style="gap:32px;margin-top:4px">
+<div class="card blue" style="width:900px;font-size:32px"><h3>Research questions</h3><p>1. Does sanitization reduce attack success?</p><p>2. Is Dangerzone better than JPEG?</p><p>3. What changes when the attacker knows the defense?</p><p>4. Does the result depend on the optimization budget?</p></div>
+<div class="col" style="width:732px;gap:16px">
+<div class="card" style="font-size:30px;padding:16px 28px"><h3 style="font-size:32px">Adaptive evaluation [4]</h3>attacks designed against the defense</div>
+<div class="card" style="font-size:30px;padding:16px 28px"><h3 style="font-size:32px">JPEG as a defense [5]</h3>proposed and evaluated before</div>
+<div class="card" style="font-size:30px;padding:16px 28px"><h3 style="font-size:32px">Image CDR [6]</h3>image-rebuilding systems already exist</div>
+</div>
+</div>
+<div class="card solid fragment" style="font-size:32px;font-weight:600">Gap: in the papers I read, none evaluates a deployed CDR tool under a defense-aware attack on a VLM.</div>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 1 phút
+
+CẦN HIỂU: Carlini 2019 và Tramèr 2020 [4] khuyến nghị đánh giá bằng tấn công thích ứng; Das 2018 [5] đề xuất JPEG làm phòng thủ; Belkind 2023 [6] là hệ CDR cho ảnh. Trong notes: Räber 2025 (arXiv 2508.05489) và Zhang 2026 (arXiv 2601.21531). Khoảng trống chỉ trong phạm vi các bài đã đọc, không phải "chưa ai làm".
+
+LỜI THOẠI: Mục tiêu chính là đo xem JPEG và Dangerzone còn bảo vệ được bao nhiêu khi kẻ tấn công biết chúng. Mình đặt bốn câu hỏi: làm sạch có giảm tần suất tấn công thành công không; Dangerzone có tốt hơn nén JPEG thông thường không; chuyện gì xảy ra khi kẻ tấn công biết phòng thủ; và kết quả có phụ thuộc vào thời gian tối ưu không. Về nghiên cứu liên quan, tài liệu về đánh giá phòng thủ khuyến nghị thử bằng tấn công thích ứng, tức tấn công được thiết kế cho chính phòng thủ đó. JPEG đã được đề xuất làm phòng thủ, và đã có hệ thống CDR cho ảnh. [Bấm] Nhưng trong các bài mình đã đọc, mình chưa thấy bài nào đánh giá một công cụ CDR đã triển khai dưới tấn công biết phòng thủ trên một mô hình thị giác-ngôn ngữ. Đó là khoảng trống mình kiểm tra, trong phạm vi mô hình, tác vụ và hai trăm ảnh này.
+
+CHUYỂN: Để làm điều đó, trước hết hệ thống phải rõ nhận vào gì và trả về gì.</aside>
+</section>

@@ -1,0 +1,23 @@
+<section id="setup" data-transition="fade">
+<p class="tag">EXPERIMENTAL SETUP</p>
+<h2>Setup: one VLM, 200 images, two defenses, and a 500-step budget for both attackers</h2>
+<div class="row" style="gap:28px;margin-top:4px;align-items:stretch">
+<div class="card" style="width:540px"><h3>Model</h3>LLaVA-1.5-7B [1], 4-bit</div>
+<div class="card" style="width:540px"><h3>Data</h3>200 ImageNet images, 20 classes</div>
+<div class="card" style="width:540px"><h3>Defenses</h3>JPEG 50 and Dangerzone</div>
+</div>
+<div class="row" style="gap:28px;align-items:stretch">
+<div class="card" style="width:540px"><h3>Budget</h3>ε = 8/255 and 16/255; 500 steps</div>
+<div class="card" style="width:540px"><h3>Success</h3>Exact match with the target word</div>
+<div class="card" style="width:540px"><h3>Other metrics</h3>Clean accuracy, paired comparison, 95% CIs</div>
+</div>
+<p class="src">200 images because of GPU cost: 12 to 15 minutes per 500-step attack on a T4.</p>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 1 phút
+
+CẦN HIỂU: 200 ảnh ImageNet (20 lớp, 10 mỗi lớp), mỗi ảnh một từ mục tiêu khác lớp thật; bước 1/255, khởi tạo ngẫu nhiên, seed 1234. 200 ảnh cho khoảng tin cậy cỡ ±6 điểm. Thành công: đáp án sau chuẩn hóa chữ thường và dấu câu bằng đúng từ mục tiêu (luật substring ban đầu tính thừa khoảng 10 trên 271 ca; chuyển sang so khớp chính xác là thay đổi sau khi thấy dữ liệu, ghi là post hoc). Ảnh sạch: độ chính xác theo tập đáp án chấp nhận (viết sau khi xem câu trả lời, đã công bố) và theo đúng tên lớp; giữ nguyên đáp án. Thống kê: McNemar chính xác ghép cặp, khoảng tin cậy Newcombe, Holm trên sáu kiểm định đăng ký.
+
+LỜI THOẠI: Đây là thiết lập. Mô hình là LLaVA một phẩy năm chạy bốn bit. Dữ liệu là hai trăm ảnh ImageNet thuộc hai mươi lớp, mỗi ảnh có một từ mục tiêu khác lớp thật. Hai phòng thủ là JPEG năm mươi và Dangerzone. Hai ngân sách nhiễu là tám và mười sáu trên hai trăm năm mươi lăm. Quan trọng là cả hai kiểu tấn công đều có đúng năm trăm bước. Mình dùng hai trăm ảnh vì chi phí: mỗi tấn công mất mười hai đến mười lăm phút trên GPU miễn phí. Một tấn công thành công khi câu trả lời, sau khi chuẩn hóa, trùng đúng với từ mục tiêu. Ngoài tỷ lệ thành công, mình đo độ chính xác trên ảnh sạch, để biết phòng thủ có làm hỏng việc dùng bình thường không, và so sánh ghép cặp: mỗi ảnh được dùng với cả hai kẻ tấn công nên tự làm đối chứng.
+
+CHUYỂN: Với thiết lập này, đây là những gì mình thấy đầu tiên, và vì sao nó gây hiểu lầm.</aside>
+</section>

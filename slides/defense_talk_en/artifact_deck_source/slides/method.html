@@ -1,0 +1,25 @@
+<section id="method" data-transition="fade">
+<p class="tag">THREAT MODEL &amp; ATTACK METHODOLOGY</p>
+<h2>A defense-aware attacker optimizes through the defense, using PGD with BPDA</h2>
+<div class="row" style="gap:28px;margin-top:4px;align-items:stretch">
+<div class="card" style="width:818px;font-size:30px"><h3>Defense-unaware</h3>Crafts the image against the model only<br>Defense removes most of the perturbation</div>
+<div class="card blue" style="width:818px;font-size:30px"><h3>Defense-aware</h3>Optimizes through the defense<br>Perturbation is built to survive it</div>
+</div>
+<p class="txt" style="font-weight:600;font-size:34px">PGD [2], 500 iterations:</p>
+<div class="row fragment" style="gap:14px">
+<div class="card center" style="width:316px;font-size:28px;padding:16px 18px">Image → model</div>
+<div class="card white center" style="width:316px;font-size:28px;padding:16px 18px">Compute loss</div>
+<div class="card center" style="width:316px;font-size:28px;padding:16px 18px">Compute gradient</div>
+<div class="card white center" style="width:316px;font-size:28px;padding:16px 18px">Update pixels (1/255)</div>
+<div class="card center" style="width:316px;font-size:28px;padding:16px 18px">Project to budget</div>
+</div>
+<div class="card amber fragment" style="font-size:30px"><h3 style="font-size:32px">BPDA [3]: defenses block gradients</h3>Forward: real JPEG, or a fitted surrogate for Dangerzone. Backward: a smooth approximation. Final results use the real Dangerzone.</div>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 1 phút 30 giây
+
+CẦN HIỂU: Cả hai white-box. PGD: x ← clip(x − α·dấu(∇loss)), α = 1/255 (x ảnh, ∇loss gradient của loss theo pixel, clip giữ trong epsilon). BPDA: chiều xuôi qua phòng thủ thật (JPEG, Pillow) hoặc surrogate tuyến tính (Dangerzone), chiều ngược qua xấp xỉ khả vi (JPEG: hàm đồng nhất). Surrogate: 48,9 dB (sạch), 48,1 dB (đối kháng) trên ảnh giữ lại; cosine hướng 0,993 (16/255), 0,977 (8/255) so với 0,78 baseline đồng nhất. Giới hạn: kiểm tra các hướng tấn công đã dùng, không phải gradient cục bộ.
+
+LỜI THOẠI: Có hai loại kẻ tấn công, và cả hai đều có trọng số mô hình. Loại thứ nhất không biết cơ chế phòng thủ. Nó tạo ảnh chỉ dựa trên mô hình, rồi ảnh mới bị làm sạch, và phần lớn thay đổi bị xóa. Hãy nghĩ đến việc sao một chiếc chìa khóa mà không biết ổ khóa đã được thay. Loại thứ hai biết phòng thủ và đưa nó vào quá trình tối ưu, giống như thử chìa khóa trên đúng ổ khóa mới. [Bấm] Cả hai dùng cùng một thuật toán, PGD: lặp năm trăm lần, đưa ảnh vào mô hình, đo xem câu trả lời còn cách từ mục tiêu bao xa, tính hướng đổi pixel làm khoảng cách giảm, đổi mỗi pixel một trên hai trăm năm mươi lăm, và giữ trong ngân sách. [Bấm] Khó khăn là JPEG và Dangerzone chặn mất gradient. Vì vậy kẻ tấn công biết phòng thủ dùng BPDA: chiều xuôi qua phòng thủ thật, chiều ngược qua một xấp xỉ trơn. Với Dangerzone, mình fit một mô hình thay thế tuyến tính để dẫn đường. Mọi kết quả cuối đều được chấm qua Dangerzone thật.
+
+CHUYỂN: Vậy phần nào của hệ thống này là công cụ có sẵn, và phần nào mình đã làm?</aside>
+</section>

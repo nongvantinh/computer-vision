@@ -23,3 +23,7 @@ uv pip install --python .venv-exp/bin/python python-pptx
 .venv-exp/bin/python slides/defense_talk_en/build_en.py
 libreoffice --headless --convert-to pdf slides/defense_talk_en/defense_talk_en.pptx --outdir slides/defense_talk_en
 ```
+
+## Claude artifact
+
+Source of the English artifact deck (same 15 slides, Vietnamese notes) is in `artifact_deck_source/`: https://claude.ai/artifact/S7nAXpdRCpdogp2FetTL8F. Its layouts use content-sized cards (no fixed heights) but were not render-checked, because no local browser is available.

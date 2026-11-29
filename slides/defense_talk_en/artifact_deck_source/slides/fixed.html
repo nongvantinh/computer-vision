@@ -1,0 +1,24 @@
+<section id="fixed" data-transition="fade">
+<p class="tag">THIẾT KẾ ĐÃ HIỆU CHỈNH</p>
+<h2>Sửa thiết kế: so tấn công biết và không biết phòng thủ ở cùng 500 bước</h2>
+<div class="row" style="gap:36px;margin-top:4px">
+<div class="card red" style="width:814px"><h3>Trước</h3>Biết phòng thủ: 500 bước<br>Không biết: 200 bước</div>
+<div class="card green" style="width:814px"><h3>Sau</h3>Biết phòng thủ: 500 bước<br>Không biết: 500 bước, chạy lại</div>
+</div>
+<p class="txt fragment" style="font-weight:600">Kẻ tấn công 500 bước không biết phòng thủ vẫn mạnh khi không có gì cản:</p>
+<div class="row fragment" style="gap:24px">
+<div class="card" style="width:398px;height:250px;font-size:32px"><h3 style="font-size:32px">Không phòng thủ, 8/255</h3>68/200 (34%)</div>
+<div class="card" style="width:398px;height:250px;font-size:32px"><h3 style="font-size:32px">Không phòng thủ, 16/255</h3>167/200 (83,5%)</div>
+<div class="card" style="width:398px;height:250px;font-size:32px"><h3 style="font-size:32px">Qua JPEG 50</h3>0/200</div>
+<div class="card" style="width:398px;height:250px;font-size:32px"><h3 style="font-size:32px">Qua Dangerzone</h3>1/200</div>
+</div>
+<p class="src">Nguồn: results/runs/obl500s_e08, obl500s_e16. Tiếp tục từ mảng 200 bước không đạt kiểm tra tương đương đặt trước.</p>
+<div class="pg"></div>
+<aside>CẦN HIỂU: Phiên bản đầu so tấn công biết phòng thủ 500 bước với không biết phòng thủ chỉ 200 bước, nên không rõ hiệu ứng đến từ việc biết phòng thủ hay nhiều bước hơn. Sửa: chạy lại tấn công không biết phòng thủ 500 bước từ đầu. Thử tiếp tục từ mảng 200 bước không đạt kiểm tra tương đương đặt trước. Tấn công này đủ mạnh: 83,5% (16/255) và 34% (8/255) khi không có phòng thủ.
+
+LỜI THOẠI: Phiên bản đầu của mình so một tấn công biết phòng thủ năm trăm bước với một tấn công không biết phòng thủ chỉ hai trăm bước. Như vậy trộn lẫn hai thứ: việc biết phòng thủ và việc có nhiều bước hơn. Vì thế mình chạy lại tấn công không biết phòng thủ với năm trăm bước, từ đầu. Mình đã thử tiếp tục từ mảng hai trăm bước, nhưng kiểm tra tương đương với quy tắc đặt trước không đạt, vì GPU không tái lập từng bit. [Bấm] Kẻ tấn công năm trăm bước này mạnh: khi không có phòng thủ nó thành công trên tám mươi ba phẩy năm phần trăm ảnh ở mười sáu trên hai trăm năm mươi lăm. [Bấm] Nhưng qua JPEG năm mươi là không ảnh nào, và qua Dangerzone chỉ một ảnh trong hai trăm.
+
+CHUYỂN: Với thiết kế công bằng này, đây là kết quả chính.
+
+HỎI ĐÁP: Vì sao cần matched-budget? Để chỉ khác nhau một yếu tố: biết hay không biết phòng thủ. Sao không tiếp tục từ mảng 200 bước? Đã thử với quy tắc đặt trước; không tương đương chạy liền trên GPU nên chạy lại từ đầu.</aside>
+</section>

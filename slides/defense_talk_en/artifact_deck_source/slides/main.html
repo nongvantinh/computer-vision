@@ -1,0 +1,31 @@
+<section id="main" data-transition="fade">
+<p class="tag">MAIN EXPERIMENTAL RESULTS</p>
+<h2>Defense-aware attacks achieve substantially higher success than defense-unaware attacks</h2>
+<div class="row" style="gap:48px">
+<div class="col" style="width:1120px;gap:10px">
+<div class="bars">
+<div class="grp"><div class="bar u" style="height:3px"></div><div class="bar b fragment" style="height:34px"></div></div>
+<div class="grp"><div class="bar u" style="height:3px"></div><div class="bar b fragment" style="height:112px"></div></div>
+<div class="grp"><div class="bar u" style="height:3px"></div><div class="bar b fragment" style="height:84px"></div></div>
+<div class="grp"><div class="bar u" style="height:3px"></div><div class="bar b fragment" style="height:292px"></div></div>
+</div>
+<div class="row" style="gap:40px;padding:0 16px">
+<p class="lab" style="width:168px">JPEG 50<br>8/255</p><p class="lab" style="width:168px">Dangerzone<br>8/255</p><p class="lab" style="width:168px">JPEG 50<br>16/255</p><p class="lab" style="width:168px">Dangerzone<br>16/255</p>
+</div>
+<div class="row" style="gap:14px;align-items:center"><x-shape kind="rounded" style="width:30px;height:30px;background:#475569"></x-shape><p class="note" style="color:#111827">Defense-unaware: 0%, 0.5%, 0%, 0.5%</p></div>
+<div class="row" style="gap:14px;align-items:center"><x-shape kind="rounded" style="width:30px;height:30px;background:#1D4ED8"></x-shape><p class="note" style="color:#111827"><b>Defense-aware: 8.5%, 28%, 21%, 73%</b></p></div>
+</div>
+<div class="col" style="width:500px;gap:22px">
+<div class="card blue fragment"><h3 style="font-size:50px">146 of 200</h3>images: the model outputs the attacker's target after real Dangerzone (73%, ε = 16/255)</div>
+<p class="note">Both attackers: 500 steps, 200 paired images, exact match. All six paired tests significant (Holm). The JPEG effect at 8/255 (+8.5 points) is small.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>THỜI LƯỢNG: 2 phút
+
+CẦN HIỂU: JPEG 50: 0% lên 8,5% (17/200) ở 8/255; 0% lên 21% (42/200) ở 16/255. Dangerzone: 0,5% lên 28% (56/200) và 73% (146/200). Sáu kiểm định đăng ký (McNemar chính xác ghép cặp, Holm) đều bác bỏ giả thuyết không. Chênh lệch biết so với không biết: JPEG +8,5 (khoảng tin cậy 95% 4,9 đến 13,2; p Holm 1,5e-05) và +21,0 (15,6 đến 27,2; 1,4e-12); Dangerzone +27,5 (21,5 đến 34,1; 2,2e-16) và +72,5 (65,7 đến 78,2; 2,7e-43). Dangerzone so với JPEG 50: +19,5 (13,6 đến 25,7; 1,7e-09) và +52,0 (44,1 đến 58,7; 1,7e-27). Hiệu ứng 8,5 điểm của JPEG nhỏ: khoảng tin cậy dưới ngưỡng 15 điểm đặt trước.
+
+LỜI THOẠI: Đây là kết quả chính. Cột xám là kẻ tấn công không biết phòng thủ, gần như không thấy. [Bấm] Cột xanh là kẻ tấn công biết phòng thủ, đều năm trăm bước, hai trăm ảnh. Qua JPEG năm mươi, tỷ lệ thành công đi từ không lên tám phẩy năm phần trăm ở ngân sách nhỏ, và lên hai mươi mốt phần trăm ở ngân sách lớn. Qua Dangerzone, tỷ lệ đi từ nửa phần trăm lên hai mươi tám phần trăm, rồi lên bảy mươi ba phần trăm. [Bấm] Để đọc con số cuối cùng: với một trăm bốn mươi sáu trong hai trăm ảnh, đầu ra của Dangerzone thật khiến mô hình nói đúng từ của kẻ tấn công. Lý do là kẻ tấn công biết phòng thủ nhìn thấy phòng thủ làm gì và chỉ giữ những thay đổi sống sót qua nó, còn kẻ không biết lãng phí một phần ngân sách vào những thay đổi bị xóa. Cả sáu kiểm định ghép cặp đều có ý nghĩa sau hiệu chỉnh, nhưng hiệu ứng tám phẩy năm điểm của JPEG là nhỏ. Trong các điều kiện mình đã thử, kẻ tấn công biết phòng thủ thành công nhiều hơn hẳn.
+
+CHUYỂN: Vậy ta nên hiểu các con số này thế nào, và chúng giới hạn ở đâu?</aside>
+</section>

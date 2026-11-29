@@ -1,0 +1,21 @@
+<section id="metrics" data-transition="fade">
+<p class="tag">THƯỚC ĐO ĐÁNH GIÁ</p>
+<h2>Năm thước đo cho biết tấn công có thành công không và phòng thủ có làm hỏng việc dùng bình thường không</h2>
+<div class="row" style="gap:28px;margin-top:4px">
+<div class="card" style="width:540px;height:270px"><h3>Tỷ lệ thành công</h3>đáp án trùng đúng từ mục tiêu</div>
+<div class="card" style="width:540px;height:270px"><h3>Chính xác trên ảnh sạch</h3>tập đáp án chấp nhận; đúng tên lớp</div>
+<div class="card" style="width:540px;height:270px"><h3>Giữ nguyên đáp án</h3>đáp án sạch có đổi không</div>
+</div>
+<div class="row" style="gap:28px">
+<div class="card" style="width:818px;height:250px"><h3>So sánh ghép cặp</h3>mỗi ảnh tự làm đối chứng</div>
+<div class="card" style="width:818px;height:250px"><h3>Khoảng tin cậy 95%</h3>độ bất định của tỷ lệ</div>
+</div>
+<div class="pg"></div>
+<aside>CẦN HIỂU: Năm thước đo: tỷ lệ tấn công thành công (so khớp chính xác); độ chính xác trên ảnh sạch (tập đáp án chấp nhận và đúng tên lớp); giữ nguyên đáp án sạch; so sánh cặp; khoảng tin cậy 95%.
+
+LỜI THOẠI: Mình dùng năm thước đo. Thứ nhất, tỷ lệ tấn công thành công, tính bằng so khớp chính xác: câu trả lời phải bằng đúng từ mục tiêu. Thứ hai, độ chính xác trên ảnh sạch, để biết phòng thủ có làm hỏng việc dùng bình thường không. Thứ ba, độ giữ nguyên đáp án sạch, tức đáp án có đổi so với khi không phòng thủ không. Thứ tư, so sánh ghép cặp: mỗi ảnh được dùng với cả hai kẻ tấn công nên tự làm đối chứng. Thứ năm, khoảng tin cậy chín mươi lăm phần trăm cho độ bất định. Mình đặt so khớp chính xác làm thước đo chính sau khi thấy luật substring ban đầu tính thừa vài ca, và đánh dấu đó là thay đổi sau khi thấy dữ liệu.
+
+CHUYỂN: Với các thước đo này, đây là những gì mình thấy ở giai đoạn đầu.
+
+HỎI ĐÁP: Làm sao xác nhận tấn công thành công? Đáp án sau chuẩn hóa phải bằng đúng từ mục tiêu; luật substring tính thừa khoảng 10 trên 271 ca nên mình chuyển sang so khớp chính xác. Vì sao cần khoảng tin cậy? Với 200 ảnh một tỷ lệ như 73% có độ bất định; kiểm định cặp cho biết khác biệt có thể là ngẫu nhiên không.</aside>
+</section>

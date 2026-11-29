@@ -1,0 +1,29 @@
+<section id="converge" data-transition="fade">
+<p class="tag">ẢNH HƯỞNG CỦA SỐ BƯỚC</p>
+<h2>Nếu kẻ tấn công tối ưu lâu hơn, tỷ lệ thành công qua JPEG 50 tăng từ 21% lên 37%</h2>
+<div class="row" style="gap:48px">
+<div class="col" style="width:1060px;gap:10px">
+<div class="bars" style="justify-content:space-around;height:400px">
+<div class="grp"><div class="bar j" style="height:126px"></div><div class="bar g" style="height:126px"></div></div>
+<div class="grp"><div class="bar j fragment" style="height:162px"></div><div class="bar g fragment" style="height:210px"></div></div>
+<div class="grp"><div class="bar j fragment" style="height:222px"></div><div class="bar g fragment" style="height:276px"></div></div>
+</div>
+<div class="row" style="justify-content:space-around"><p class="lab" style="width:320px">500 bước<br>21% · 21%</p><p class="lab" style="width:320px">1000 bước<br>27% · 35%</p><p class="lab" style="width:320px">2000 bước<br>37% · 46%</p></div>
+<div class="row" style="gap:40px"><div class="row" style="gap:12px;align-items:center"><x-shape kind="rounded" style="width:28px;height:28px;background:#B45309"></x-shape><p class="note" style="color:#111827">Ảnh cuối vòng lặp</p></div><div class="row" style="gap:12px;align-items:center"><x-shape kind="rounded" style="width:28px;height:28px;background:#475569"></x-shape><p class="note" style="color:#111827">Tốt nhất từng đạt</p></div></div>
+</div>
+<div class="col" style="width:556px;gap:20px">
+<div class="card amber fragment" style="font-size:30px"><h3>Quy tắc đặt trước</h3>Tăng hơn 15 điểm nghĩa là 500 bước chưa đủ. Kết quả: +16.</div>
+<div class="card fragment" style="font-size:32px"><h3>500 bước là một ngân sách</h3>không phải giới hạn</div>
+<p class="note">100 ảnh, 16/255. Nhánh Dangerzone vẫn đang chạy.</p>
+</div>
+</div>
+<p class="src">Nguồn: results/convergence/success_by_step.csv. Hai nhánh 1000 và 2000 bước là tiếp tục từ mảng 500 bước đã lưu.</p>
+<div class="pg"></div>
+<aside>CẦN HIỂU: Trên 100 ảnh, 16/255, tấn công qua JPEG 50: ảnh cuối vòng lặp 21% ở 500 bước, 27% ở 1000, 37% ở 2000; tốt nhất từng đạt 21%, 35%, 46%. Quy tắc đặt trước: tăng hơn 15 điểm thì 500 bước không đủ để kết luận xếp hạng; ở đây tăng 16 nên quy tắc kích hoạt. 500 bước là ngân sách, không phải giới hạn. Nhánh Dangerzone vẫn đang chạy.
+
+LỜI THOẠI: Trên một tập con một trăm ảnh, qua JPEG năm mươi ở mười sáu trên hai trăm năm mươi lăm, tỷ lệ thành công là hai mươi mốt phần trăm sau năm trăm bước, [Bấm] hai mươi bảy sau một nghìn bước, [Bấm] và ba mươi bảy sau hai nghìn bước. Cột xám đếm một ảnh nếu nó từng thành công ở bất kỳ checkpoint nào, nên cao hơn, và khoảng cách cho thấy có ảnh thành công rồi mất. [Bấm] Mình đã đặt trước một quy tắc: nếu hai nghìn bước vượt năm trăm bước hơn mười lăm điểm thì ngân sách năm trăm bước không đủ để kết luận về xếp hạng. Mức tăng là mười sáu điểm nên quy tắc được kích hoạt. Năm trăm bước là một ngân sách, không phải một giới hạn. Nhánh Dangerzone của thí nghiệm này vẫn đang chạy.
+
+CHUYỂN: Từ những kết quả này, ta thảo luận xem chúng chứng minh được gì và chưa chứng minh được gì.
+
+HỎI ĐÁP: Vì sao 500 bước và vì sao chưa hội tụ? Chọn trước vì chi phí GPU; nghiên cứu hội tụ cho thấy thành công qua JPEG 50 vẫn tăng ở 2000 bước nên mình báo cáo tỷ lệ ở ngân sách này, không khẳng định gì về giới hạn.</aside>
+</section>
