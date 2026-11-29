@@ -1,17 +1,21 @@
 <section id="future" data-transition="fade">
 <p class="tag">FUTURE WORK</p>
-<h2>Future work: finish the running experiments, then broaden models, defenses and attacks</h2>
+<h2>Future work: stronger attacks, other models, an ablation of the CDR pipeline, and broader evaluation</h2>
 <div class="row" style="gap:28px;margin-top:4px;align-items:stretch">
-<div class="card green" style="width:530px"><h3>Done</h3>500-step matched comparison<br>Surrogate validation<br>JPEG 50 convergence study</div>
-<div class="card amber fragment" style="width:530px"><h3>Running</h3>Dangerzone convergence (30 of 100 images)<br>Checkpoint scoring<br>Restarts, optimizer variants</div>
-<div class="card fragment" style="width:540px;font-size:30px"><h3>Planned (no results yet)</h3>Stronger adaptive attacks and convergence<br>Additional VLMs, e.g. Qwen2-VL-2B<br>Isolate Dangerzone from PDF wrapping<br>More datasets, CDR tools, attack types</div>
+<div class="card amber" style="width:790px"><h3>Stronger adaptive attacks</h3>Longer budgets, restarts, other optimizers; finish the Dangerzone convergence study</div>
+<div class="card blue fragment" style="width:790px"><h3>Cross-model validation</h3>Repeat on another VLM, e.g. Qwen2-VL-2B</div>
 </div>
+<div class="row" style="gap:28px;align-items:stretch">
+<div class="card fragment" style="width:790px"><h3>CDR pipeline ablation</h3>Separate Dangerzone from PDF wrapping and rasterization</div>
+<div class="card green fragment" style="width:790px"><h3 style="color:#166534">Broader security evaluation</h3>More datasets, CDR tools and visual attack types</div>
+</div>
+<p class="src">Convergence for Dangerzone has only the 500-step point so far, so no ranking conclusion is drawn.</p>
 <div class="pg"></div>
 <aside>THỜI LƯỢNG: 40 giây
 
-CẦN HIỂU: Đã xong: so sánh 500 so với 500, kiểm tra surrogate, hội tụ JPEG 50. Đang chạy: hội tụ Dangerzone (30/100 ảnh), chấm checkpoint, khởi tạo lại và biến thể tối ưu. Dự kiến (chưa có kết quả): tấn công thích ứng mạnh hơn và hội tụ, VLM khác (Qwen2-VL-2B), tách đóng góp Dangerzone khỏi bước đóng gói PDF và rasterization, thêm tập dữ liệu, công cụ CDR và kiểu tấn công (ví dụ chữ trong ảnh).
+CẦN HIỂU: Bốn hướng, không đưa số ảnh đang chạy lên slide. Trạng thái (kiểm tra 29/11/2026): results/convergence có JPEG 50 ở 500/1000/2000 bước (21/27/37%); Dangerzone mới có mốc 500 bước (75/100 ảnh ở 16/255), chưa có 1000 và 2000 nên chưa kết luận hội tụ. docs/PROGRESS.md có thể còn ghi 30/100. Chưa hướng nào có kết quả.
 
-LỜI THOẠI: Về hướng phát triển, mình chia theo trạng thái. Đã xong là so sánh năm trăm với năm trăm bước và nghiên cứu hội tụ cho JPEG. [Bấm] Đang chạy là nhánh hội tụ cho Dangerzone, mới có ba mươi trên một trăm ảnh, cùng các thử nghiệm khởi tạo lại. [Bấm] Còn dự kiến, và chưa có kết quả, là tấn công mạnh hơn, lặp lại trên mô hình khác như Qwen2-VL-2B, tách đóng góp của riêng Dangerzone khỏi bước đóng gói PDF, và mở rộng sang thêm dữ liệu, công cụ CDR và kiểu tấn công. Cảm ơn thầy cô và các bạn. Mình sẵn sàng trả lời câu hỏi.
+LỜI THOẠI: Về hướng phát triển, mình có bốn hướng. Một là tấn công thích ứng mạnh hơn, với ngân sách dài hơn, khởi tạo lại và biến thể tối ưu, kể cả hoàn tất nghiên cứu hội tụ cho Dangerzone, hiện mới có mốc năm trăm bước. [Bấm] Hai là lặp lại trên mô hình khác như Qwen2-VL-2B. [Bấm] Ba là tách đóng góp của Dangerzone khỏi bước đóng gói PDF và rasterization. [Bấm] Bốn là đánh giá rộng hơn: thêm dữ liệu, công cụ CDR và kiểu tấn công. Chưa hướng nào có kết quả. Cảm ơn thầy cô và các bạn. Mình sẵn sàng trả lời câu hỏi.
 
 CHUYỂN: Phần tài liệu tham khảo nằm ở slide cuối.</aside>
 </section>

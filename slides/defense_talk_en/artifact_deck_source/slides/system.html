@@ -8,18 +8,18 @@
 </div>
 <div class="row fragment" style="gap:16px;align-items:center">
 <div class="card center" style="width:200px;font-size:28px">200 images</div>
-<div class="card blue center" style="width:290px;font-size:28px"><h3 style="font-size:30px">Attack generator</h3>PGD, cached</div>
+<div class="card blue center" style="width:290px;font-size:28px"><h3 style="font-size:30px">Attacks</h3>PGD; aware: per defense</div>
 <div class="col" style="width:420px;gap:10px"><div class="card center" style="font-size:26px;padding:10px 16px">No defense</div><div class="card amber center" style="font-size:26px;padding:10px 16px">JPEG 50</div><div class="card blue center" style="font-size:26px;padding:10px 16px">Dangerzone</div></div>
 <div class="card solid center" style="width:230px;font-size:30px;font-weight:600">LLaVA</div>
 <div class="card green center" style="width:260px;font-size:28px"><h3 style="font-size:30px">Scoring</h3>+ statistics</div>
 </div>
-<p class="src">Model level: image + question → VLM → answer. Experiment level: the whole pipeline. Each attack is generated once and reused for all three branches.</p>
+<p class="src">Model level: image + question → VLM → answer. Experiment level: the whole pipeline. Aware attacks are optimized per defense; every adversarial image is stored and scored through its real defense.</p>
 <div class="pg"></div>
 <aside>THỜI LƯỢNG: 1 phút 20 giây
 
 CẦN HIỂU: Hai cấp độ: cấp mô hình (ảnh + câu hỏi → câu trả lời) và cấp hệ thống thí nghiệm (ảnh, câu hỏi cố định, từ mục tiêu, epsilon 8 hoặc 16/255, cấu hình phòng thủ → câu trả lời, thành công/thất bại, độ chính xác ảnh sạch, thống kê). Mảng ảnh tấn công lưu không mất dữ liệu; mỗi công việc ghi kết quả riêng nên Colab ngắt chỉ mất tối đa một công việc.
 
-LỜI THOẠI: Đây là hệ thống. Ở cấp mô hình, VLM nhận một ảnh và một câu hỏi và trả về một câu trả lời. Ở cấp cả hệ thống thí nghiệm, đầu vào gồm ảnh gốc, câu hỏi cố định, từ mục tiêu của kẻ tấn công, ngân sách nhiễu và cấu hình phòng thủ. Hệ thống tạo ảnh đối kháng, đưa ảnh qua phòng thủ, chạy mô hình, rồi chấm kết quả. Đầu ra gồm câu trả lời, việc tấn công thành công hay thất bại, độ chính xác trên ảnh sạch và các so sánh thống kê. Cần phân biệt: câu trả lời là đầu ra của mô hình, còn tỷ lệ thành công là đầu ra của cả hệ thống. [Bấm] Về kiến trúc, mỗi ảnh được tấn công một lần, mảng ảnh được lưu không mất dữ liệu, rồi dùng lại cho cả ba nhánh: không phòng thủ, JPEG và Dangerzone. Nhờ đó thêm một phòng thủ không phải tạo lại tấn công.
+LỜI THOẠI: Đây là hệ thống. Ở cấp mô hình, VLM nhận một ảnh và một câu hỏi và trả về một câu trả lời. Ở cấp cả hệ thống thí nghiệm, đầu vào gồm ảnh gốc, câu hỏi cố định, từ mục tiêu của kẻ tấn công, ngân sách nhiễu và cấu hình phòng thủ. Hệ thống tạo ảnh đối kháng, đưa ảnh qua phòng thủ, chạy mô hình, rồi chấm kết quả. Đầu ra gồm câu trả lời, việc tấn công thành công hay thất bại, độ chính xác trên ảnh sạch và các so sánh thống kê. Cần phân biệt: câu trả lời là đầu ra của mô hình, còn tỷ lệ thành công là đầu ra của cả hệ thống. [Bấm] Về kiến trúc, có hai loại tấn công. Tấn công không biết phòng thủ chỉ nhìn mô hình, tạo một lần rồi chấm qua cả ba nhánh. Tấn công biết phòng thủ được tối ưu riêng cho từng phòng thủ, một bộ cho JPEG và một bộ cho Dangerzone, rồi chấm qua đúng phòng thủ thật đó. Mọi ảnh đối kháng được lưu không mất dữ liệu.
 
 CHUYỂN: Hai nhánh phòng thủ này khác nhau thế nào? Mình giải thích ngay.</aside>
 </section>

@@ -6,13 +6,13 @@
 <div class="card green" style="width:540px;font-size:32px"><h3 style="color:#166534">Findings</h3>Defense-aware attacks succeed far more often<br>Dangerzone was easier to bypass than JPEG 50 under this attack</div>
 <div class="card amber" style="width:540px;font-size:32px"><h3>Not concluded</h3>That all CDR tools fail<br>That JPEG is always better</div>
 </div>
-<div class="card solid fragment" style="font-size:32px"><h3 style="font-size:36px">Content sanitization does not automatically guarantee adversarial robustness.</h3>Treat an input filter as a defense only after testing it against an attacker who knows it.</div>
+<div class="card solid fragment" style="font-size:32px"><h3 style="font-size:36px">Content sanitization does not automatically guarantee adversarial robustness.</h3>Robustness claims require evaluation against sufficiently strong, defense-aware attacks.</div>
 <div class="pg"></div>
 <aside>THỜI LƯỢNG: 50 giây
 
 CẦN HIỂU: Đóng góp thực nghiệm (cùng 500 bước qua phòng thủ thật; sửa JPEG 75 ẩn) và kỹ thuật (pipeline chạy lại được, adapter không nén, surrogate đã kiểm tra). Kết luận quan trọng nhất: "Content sanitization does not automatically guarantee adversarial robustness." Không suy rộng thành "CDR vô dụng" hay "JPEG luôn tốt hơn"; Dangerzone được thiết kế cho mục đích khác. Giữ slide này trên màn hình trong lúc hỏi đáp.
 
-LỜI THOẠI: Mình kết luận như sau. Về đóng góp, mình so tấn công biết và không biết phòng thủ ở cùng năm trăm bước, chấm qua phòng thủ thật, phát hiện và sửa bước JPEG ẩn, và xây một pipeline có thể chạy lại. Thí nghiệm cho thấy kẻ tấn công biết phòng thủ thành công nhiều hơn hẳn, và Dangerzone bị vượt qua dễ hơn JPEG năm mươi dưới tấn công này. [Bấm] Kết luận quan trọng nhất: làm sạch nội dung không tự động bảo đảm độ bền trước thao túng đối kháng, nghĩa là sạch tệp và bền với tấn công là hai tính chất khác nhau. Nếu bạn xây một hệ thống lọc ảnh, đừng coi bộ lọc là phòng thủ đã được chứng minh cho đến khi thử nó trước một kẻ tấn công biết bộ lọc. Mình không kết luận CDR vô dụng, cũng không kết luận JPEG luôn tốt hơn.
+LỜI THOẠI: Mình kết luận như sau. Về đóng góp, mình so tấn công biết và không biết phòng thủ ở cùng năm trăm bước, chấm qua phòng thủ thật, phát hiện và sửa bước JPEG ẩn, và xây một pipeline có thể chạy lại. Thí nghiệm cho thấy kẻ tấn công biết phòng thủ thành công nhiều hơn hẳn, và Dangerzone bị vượt qua dễ hơn JPEG năm mươi dưới tấn công này. [Bấm] Kết luận quan trọng nhất: làm sạch nội dung không tự động bảo đảm độ bền trước thao túng đối kháng, nghĩa là sạch tệp và bền với tấn công là hai tính chất khác nhau. Tuyên bố về độ bền chỉ đáng tin sau khi thử trước các tấn công biết phòng thủ đủ mạnh. Mình không kết luận CDR vô dụng, cũng không kết luận JPEG luôn tốt hơn.
 
 CHUYỂN: Cuối cùng là hướng phát triển.</aside>
 </section>
