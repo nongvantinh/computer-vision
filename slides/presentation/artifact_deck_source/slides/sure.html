@@ -1,0 +1,18 @@
+<section id="sure" data-transition="fade">
+<p class="kick">STATISTICS IN PLAIN WORDS</p>
+<h2>How sure are we? Paired tests, intervals, and their limits</h2>
+<div class="row" style="margin-top:8px">
+<div class="box" style="width:520px;height:330px;font-size:30px"><h3>Paired test</h3>Each image is used with both attackers, so it is its own control. Exact McNemar counts only images where the two results differ.</div>
+<div class="box" style="width:520px;height:330px;font-size:30px"><h3>Interval</h3>Dangerzone, aware attacker, 16/255: 146 of 200 = 73%. The 95% interval runs from 66% to 79%.</div>
+<div class="box" style="width:520px;height:330px;font-size:30px"><h3>Six tests</h3>Holm correction keeps a lucky result from counting as significant.</div>
+</div>
+<div class="box warn fragment" style="font-weight:600;font-size:32px;margin-top:8px">Significant means: unlikely to be chance on these 200 images.<br><span style="font-weight:400">It does not mean large, and it does not mean it holds for other models or tasks.</span></div>
+<div class="pg"></div>
+<aside>VI: (1) Kiểm định cặp: mỗi ảnh dùng hai lần (kẻ tấn công biết và không biết defense), ảnh là đối chứng của chính nó; McNemar chính xác chỉ đếm ảnh mà hai điều kiện cho kết quả khác nhau. (2) Khoảng tin cậy 95%: 146/200 = 73%, khoảng 66% đến 79%. (3) Holm: chạy sáu kiểm định nên phải siết ngưỡng để không có ý nghĩa do tình cờ. Có ý nghĩa thống kê chỉ nói hiệu ứng khó là ngẫu nhiên trên 200 ảnh này, không nói hiệu ứng lớn, không nói đúng cho mô hình khác. Ví dụ 8,5 điểm của JPEG 50 ở 8/255 có ý nghĩa nhưng nhỏ.
+
+EN: A quick word on how sure we are. The tests are paired. Each image is used twice, once with each attacker, so every image is its own control. The exact McNemar test only looks at images where the two attackers gave different results. Next, intervals. For Dangerzone at the larger budget, success is seventy-three percent, and the ninety-five percent interval runs from about sixty-six to seventy-nine. Because I ran six tests, I used Holm correction so that a lucky result is less likely to count. [Click] But significance has limits. It says the effect is unlikely to be chance on these two hundred images. It does not say the effect is large, and it does not say it holds for other models.
+
+Hướng dẫn: Giữ giọng đơn giản. Có thể rút gọn slide này nếu thiếu thời gian.
+
+Hỏi đáp: Why confidence intervals and tests? With 200 images a rate like 73% has uncertainty. The interval shows its size and the paired test shows whether a difference could be chance. Neither proves the result holds for other models.</aside>
+</section>

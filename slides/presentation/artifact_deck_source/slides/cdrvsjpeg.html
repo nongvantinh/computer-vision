@@ -1,0 +1,27 @@
+<section id="cdrvsjpeg" data-transition="fade">
+<p class="kick">DANGERZONE VERSUS JPEG</p>
+<h2>Against the aware attacker, Dangerzone was easier to get past than JPEG 50</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="width:820px;gap:12px">
+<div class="bars" style="justify-content:space-around">
+<div class="grp"><div class="bar j" style="height:34px"></div><div class="bar d" style="height:112px"></div></div>
+<div class="grp"><div class="bar j" style="height:84px"></div><div class="bar d fragment" style="height:292px"></div></div>
+</div>
+<div class="row" style="justify-content:space-around"><p class="lab" style="width:300px">8/255<br>JPEG 8.5% · Dangerzone 28%</p><p class="lab" style="width:300px">16/255<br>JPEG 21% · Dangerzone 73%</p></div>
+<div class="row" style="gap:40px;margin-top:6px"><div class="row" style="gap:10px;align-items:center"><x-shape kind="rounded" style="width:28px;height:28px;background:#E08E0B"></x-shape><p class="small">JPEG 50</p></div><div class="row" style="gap:10px;align-items:center"><x-shape kind="rounded" style="width:28px;height:28px;background:#2F5FB3"></x-shape><p class="small">Dangerzone (lossless adapter)</p></div></div>
+</div>
+<div class="col" style="width:780px;gap:20px">
+<div class="box fragment"><h3 style="font-size:42px">+19.5 points at 8/255</h3>95% interval 13.6 to 25.7</div>
+<div class="box fragment"><h3 style="font-size:42px">+52.0 points at 16/255</h3>95% interval 44.1 to 58.7</div>
+<div class="box warn fragment" style="font-size:28px"><b>Not shown:</b> that JPEG is always better. The two defenses are attacked with different approximations, and the JPEG attack has not converged.</div>
+</div>
+</div>
+<div class="pg"></div>
+<aside>VI: Dangerzone có tốt hơn JPEG không? Trong thí nghiệm này, ngược lại. Với kẻ tấn công biết defense, tỷ lệ thành công qua Dangerzone cao hơn qua JPEG 50 là 19,5 điểm ở 8/255 (28% so với 8,5%) và 52 điểm ở 16/255 (73% so với 21%). Cả hai có ý nghĩa sau hiệu chỉnh. Nhưng không được kết luận JPEG luôn tốt hơn CDR: hai defense được tấn công bằng hai xấp xỉ gradient khác nhau (Pillow thật cộng straight-through cho JPEG, surrogate tuyến tính cho Dangerzone) và tấn công vào JPEG chưa hội tụ (slide sau). Kết luận đúng: với kẻ tấn công 500 bước đã thử, Dangerzone lossless bị vượt qua dễ hơn JPEG 50.
+
+EN: Does Dangerzone beat JPEG? In this experiment, the answer is no. Against the attacker who knows the defense, success through Dangerzone is higher than through JPEG 50 by nineteen and a half points at the smaller budget, [Click] and by fifty-two points at the larger one. [Click] Both differences are significant. But I cannot say that JPEG is always better than CDR. The two defenses are attacked with different approximations, and the attack on JPEG has not converged, as you will see next. The honest statement is narrower. With this attacker, and this budget, Dangerzone is easier to get past than JPEG 50.
+
+Hướng dẫn: Nói chậm câu cuối. Đây là câu dễ bị hỏi vặn nhất, nói đúng phạm vi.
+
+Hỏi đáp: Can you claim JPEG is more robust? Only for the tested attack: 500 steps, this surrogate, this model and task. The JPEG attack is still improving with more steps, so I cannot claim an ordering for stronger attackers.</aside>
+</section>

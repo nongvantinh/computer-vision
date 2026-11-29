@@ -1,0 +1,26 @@
+<section id="cdr" data-transition="fade">
+<p class="kick">BACKGROUND</p>
+<h2>Content Disarm and Reconstruction rebuilds a file instead of inspecting it</h2>
+<div class="flow" style="margin-top:16px">
+<div class="step" style="width:360px;height:130px">Untrusted file</div>
+<x-shape kind="arrow-right" style="width:60px;height:44px;background:#4A5568"></x-shape>
+<div class="step" style="width:360px;height:130px">Open in a sandbox</div>
+<x-shape kind="arrow-right" style="width:60px;height:44px;background:#4A5568"></x-shape>
+<div class="step" style="width:360px;height:130px">Render to plain pixels</div>
+<x-shape kind="arrow-right" style="width:60px;height:44px;background:#4A5568"></x-shape>
+<div class="step blue" style="width:360px;height:130px">Build a new, clean file</div>
+</div>
+<div class="row" style="margin-top:24px">
+<div class="box good fragment" style="width:810px;height:200px;font-weight:600;align-items:center;text-align:center">Designed to remove<span style="font-weight:400">dangerous file content</span></div>
+<div class="box warn fragment" style="width:810px;height:200px;font-weight:600;align-items:center;text-align:center">Not designed to remove<span style="font-weight:400">small pixel changes that fool an AI model</span></div>
+</div>
+<p class="src">Tool used: Dangerzone. We test whether its side effects (re-rendering) also weaken pixel attacks.</p>
+<div class="pg"></div>
+<aside>VI: CDR: thay vì cố phát hiện mã độc trong tệp, bỏ cấu trúc gốc và dựng lại tệp mới từ nội dung hiển thị. Dangerzone làm vậy: mở tệp trong sandbox, chuyển thành ảnh điểm, tạo lại tệp sạch. Quan trọng: CDR sinh ra để loại mã độc trong tệp, không phải để chống nhiễu pixel đối kháng. Nghiên cứu chỉ hỏi liệu hiệu ứng phụ có tình cờ giúp được không. Đừng nói Dangerzone sinh ra để chống adversarial.
+
+EN: Content Disarm and Reconstruction, or CDR, is a security idea for untrusted files. Instead of trying to detect what is dangerous, the tool throws away the original file structure and builds a new, clean file from what you can see. Dangerzone does this by opening the file in a sandbox, turning it into plain pixels, and rebuilding it. [Click] Notice what it is designed for. It removes dangerous file content. [Click] It is not designed to remove small pixel changes that fool an AI model. So our question is whether its side effects might help anyway.
+
+Hướng dẫn: Hai lần bấm hiện hai ô cuối. Nhấn mạnh not designed for, đây là điểm công bằng với Dangerzone.
+
+Hỏi đáp: Is Dangerzone designed to stop adversarial images? No. It neutralizes malicious file content. I test a side effect, which is a different question.</aside>
+</section>

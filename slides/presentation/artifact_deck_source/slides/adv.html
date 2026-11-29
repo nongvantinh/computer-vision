@@ -1,0 +1,18 @@
+<section id="adv" data-transition="fade">
+<p class="kick">ADVERSARIAL IMAGE</p>
+<h2>A small change to the pixels can make the model say a different word</h2>
+<div class="row" style="justify-content:space-between;margin-top:8px">
+<div class="col" style="align-items:center;width:460px"><img class="pic" src="/_blob/3b798553f96cd22378fc4e26dd72d308" alt="Original photo of a tench, a fish" style="width:420px;height:420px"><p class="cap">Original</p><p class="chip" style="background:#DDEEE3">Model says: “Fish”</p></div>
+<div class="col fragment" style="align-items:center;width:460px"><img class="pic" src="/_blob/463d329da029541e17757d1d8eeeaa5f" alt="The added pixel change, magnified eight times" style="width:420px;height:420px"><p class="cap">Added change, magnified 8 times</p></div>
+<div class="col fragment" style="align-items:center;width:460px"><img class="pic" src="/_blob/dcdda5ee94903261b2cf2ec3f769aa5b" alt="The attacked photo, which looks the same" style="width:420px;height:420px"><p class="cap">Attacked image</p><p class="chip" style="background:#F6D9D5">Model says: “Shih-Tzu”</p></div>
+</div>
+<p class="src">Real example, epsilon = 16/255 (each color channel moves at most 16 of 255 levels). Picked by a fixed rule: it shows how the attack works, not how often.</p>
+<div class="pg"></div>
+<aside>VI: Ảnh đối kháng là ảnh bị đổi rất nhỏ, người nhìn gần như không thấy nhưng mô hình trả lời khác. Đây là ảnh thật: con cá tench. Ảnh gốc mô hình trả lời Fish. Sau khi thêm nhiễu thì trả lời Shih-Tzu, đúng từ kẻ tấn công chọn. Ảnh giữa là nhiễu phóng đại 8 lần. Mỗi kênh màu đổi tối đa 16/255 (epsilon, chuẩn L-vô-cùng). Ví dụ chọn theo quy tắc cố định, chỉ minh họa cách tấn công, không đại diện cho tỷ lệ thành công.
+
+EN: This is a real example from the experiments. On the left is the original image of a tench, a fish. The model answers fish. [Click] In the middle is the change we add, magnified eight times so you can see it. [Click] On the right is the attacked image. It looks almost the same to us, but the model now answers Shih-Tzu, the word the attacker chose. Each color channel moves by at most sixteen out of two hundred fifty-five levels. This example was picked by a fixed rule, so it shows how the attack works, not how often it works.
+
+Hướng dẫn: Hai lần bấm để hiện ảnh giữa và ảnh phải. Dừng 2 giây cho khán giả nhìn.
+
+Hỏi đáp: What does epsilon 16/255 mean? Each pixel channel may change by at most sixteen of the 255 brightness levels. It is the attacker's budget.</aside>
+</section>

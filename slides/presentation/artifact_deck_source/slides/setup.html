@@ -1,0 +1,22 @@
+<section id="setup" data-transition="fade">
+<p class="kick">EXPERIMENT</p>
+<h2>Setup: one model, 200 images, two defenses, matched attack budgets</h2>
+<div class="row" style="margin-top:12px">
+<div class="box" style="width:520px;height:250px"><h3>Model</h3>LLaVA-1.5-7B, 4-bit</div>
+<div class="box" style="width:520px;height:250px"><h3>Data</h3>200 ImageNet images, 20 classes, 10 per class</div>
+<div class="box" style="width:520px;height:250px"><h3>Defenses</h3>JPEG 50 and Dangerzone (lossless adapter)</div>
+</div>
+<div class="row">
+<div class="box" style="width:520px;height:290px"><h3>Budget</h3>epsilon 8/255 and 16/255</div>
+<div class="box" style="width:520px;height:290px"><h3>Attack</h3>500 steps, defense-aware or defense-unaware</div>
+<div class="box" style="width:520px;height:290px"><h3>Success</h3>Answer equals the target word exactly, scored through the real defense</div>
+</div>
+<div class="pg"></div>
+<aside>VI: Mô hình LLaVA-1.5-7B 4-bit. Dữ liệu 200 ảnh ImageNet, 20 lớp, mỗi lớp 10 ảnh, mỗi ảnh có một nhãn mục tiêu khác lớp thật. Hai defense: JPEG 50 và Dangerzone adapter lossless. Hai ngân sách nhiễu 8/255 và 16/255. Cả hai kiểu tấn công đúng 500 bước. Thành công = đáp án (sau chuẩn hóa chữ thường, dấu câu) bằng đúng từ mục tiêu, chấm qua defense thật. Dùng 200 ảnh vì chi phí GPU: một tấn công 500 bước mất 12 đến 15 phút mỗi ảnh trên T4.
+
+EN: Here is the setup. The model is LLaVA 1.5. I used two hundred ImageNet images from twenty classes, ten per class. Each image has a target word that differs from its true class. The defenses are JPEG 50 and Dangerzone with the lossless adapter. I tested two budgets, eight and sixteen out of two hundred fifty-five. Both attackers get exactly five hundred optimization steps. An attack counts as successful only if the model's answer matches the target word exactly, after lowercasing and removing punctuation. Everything is scored through the real defense.
+
+Hướng dẫn: Đọc nhanh từng thẻ. Nhấn exactly five hundred và exactly matches.
+
+Hỏi đáp: Why only 200 images? Each 500-step attack takes 12 to 15 minutes per image on a free T4. Two hundred images give intervals of about plus or minus six points, enough for large effects, not small ones. Why ImageNet? Clean labels and common classes, so I can check clean answers. It is a convenient benchmark, not a deployment, which is a limitation.</aside>
+</section>

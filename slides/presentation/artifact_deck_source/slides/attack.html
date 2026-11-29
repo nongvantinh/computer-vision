@@ -1,0 +1,27 @@
+<section id="attack" data-transition="fade">
+<p class="kick">METHOD</p>
+<h2>How the attack works: repeat a small step 500 times</h2>
+<div class="row" style="gap:56px;margin-top:8px">
+<div class="col" style="width:780px;gap:14px">
+<div class="box" style="font-size:30px;padding:18px 28px">1. Show the image to the model</div>
+<div class="box fragment" style="font-size:30px;padding:18px 28px">2. Measure the distance to the target word</div>
+<div class="box fragment" style="font-size:30px;padding:18px 28px">3. Find the pixel change that reduces it</div>
+<div class="box fragment" style="font-size:30px;padding:18px 28px">4. Change each pixel by 1/255</div>
+<div class="box fragment" style="font-size:30px;padding:18px 28px">5. Stay inside the budget, repeat</div>
+</div>
+<div class="col" style="width:830px;gap:20px">
+<p class="lead" style="font-weight:600;color:#1B2430">The defense blocks the gradient. BPDA works around it.</p>
+<div class="box warn"><h3>Forward pass</h3>Through the real JPEG, or a fitted stand-in for Dangerzone</div>
+<div class="box"><h3>Backward pass</h3>Through a smooth approximation of the defense</div>
+</div>
+</div>
+<p class="src">The surrogate only guides the optimization. Every result is scored through the real Dangerzone. Surrogate check: 48.9 dB held out; direction cosine 0.993 (16/255) and 0.977 (8/255).</p>
+<div class="pg"></div>
+<aside>VI: PGD là vòng lặp: đưa ảnh vào mô hình, đo loss (còn cách từ mục tiêu bao xa), tính gradient (hướng đổi pixel làm loss giảm nhanh nhất), đổi mỗi pixel 1/255, kẹp trong epsilon, lặp 500 lần. Vấn đề: JPEG và Dangerzone không tính gradient được. BPDA: đi xuôi qua defense thật hoặc gần thật, đi ngược qua xấp xỉ khả vi. JPEG: xuôi bằng Pillow thật, ngược coi như đồng nhất. Dangerzone: surrogate tuyến tính fit từ cặp ảnh vào/ra của công cụ thật. Surrogate chỉ để tối ưu, KHÔNG phải Dangerzone, kết quả cuối luôn chấm qua Dangerzone thật. Kiểm tra: 48,9 dB trên ảnh giữ lại, cosine hướng 0,993 và 0,977.
+
+EN: Now, how does the attack work? We repeat a loop five hundred times. [Click] Show the image to the model. Measure how far the answer is from the target word. [Click] Work out which direction of pixel changes would reduce that distance. [Click] Change every pixel a tiny bit in that direction. [Click] And stay inside the budget. That method is called PGD. The difficulty is that JPEG and Dangerzone block the gradient. So the attacker uses an approximation for the backward step, called BPDA. For JPEG, the forward pass uses the real codec. For Dangerzone, I fitted a simple linear surrogate. The surrogate only guides the optimization. Every final result is scored through the real Dangerzone.
+
+Hướng dẫn: Slide kỹ thuật nhất. Bấm từng bước. Nhấn only guides và real Dangerzone.
+
+Hỏi đáp: What is BPDA? Run the real defense forward, use a smooth stand-in backward. How do you know the surrogate is good? 48.9 dB on held-out images and median cosine 0.993 and 0.977 along the final perturbation. This checks directions the attack used, not the real tool's local gradient.</aside>
+</section>

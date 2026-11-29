@@ -1,0 +1,21 @@
+<section id="why" data-transition="fade">
+<p class="kick">WHY IT MATTERS</p>
+<h2>When an AI system sees the wrong thing, it says the wrong thing</h2>
+<div class="row" style="align-items:center">
+<div class="box" style="width:380px">Describes photos</div>
+<div class="box" style="width:380px">Reads documents</div>
+<div class="box" style="width:380px">Answers customers</div>
+<x-shape kind="arrow-right" style="width:90px;height:50px;background:#4A5568"></x-shape>
+<div class="box warn" style="width:380px;font-weight:600">An attacker changes the image to choose the answer</div>
+</div>
+<p class="body">In this study the attacker's goal is deliberately harmless: force one chosen word, for example a dog breed.</p>
+<p class="small">Scope: targeted output manipulation. Not harmful content. Not every kind of prompt injection.</p>
+<div class="pg"></div>
+<aside>VI: Các mô hình vision-language (VLM) dùng để mô tả ảnh, đọc tài liệu, hỗ trợ khách hàng. Nếu kẻ tấn công đổi ảnh một chút mà ép mô hình nói đúng điều kẻ đó chọn, câu trả lời của AI không còn đáng tin. Phạm vi: chỉ kiểm tra ép mô hình nói một từ vô hại như Shih-Tzu. Không tạo nội dung nguy hiểm và không kiểm tra mọi dạng prompt injection.
+
+EN: Vision-language models are now used to describe photos, read documents, and help customers. If an attacker can change an image slightly and make the model give a chosen answer, we cannot trust what the model says. In this study, the attacker's goal is deliberately harmless. We try to force the model to say one specific word, for example a dog breed, when the picture shows something else. So this is a test of targeted output manipulation. It is not a test of every kind of prompt injection, and it does not involve harmful content.
+
+Hướng dẫn: Nhấn mạnh câu cuối về phạm vi để tránh bị hỏi lan man.
+
+Hỏi đáp: Is this prompt injection? Only in a narrow sense: pixels are changed to force one chosen answer. I did not test hidden text in images.</aside>
+</section>

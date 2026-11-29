@@ -1,0 +1,21 @@
+<section id="clean" data-transition="fade">
+<p class="kick">CLEAN IMAGES</p>
+<h2>On normal images, accuracy stays the same but some answers change</h2>
+<table style="font-size:32px;margin-top:12px">
+<tr><th style="width:30%">Condition</th><th style="width:25%">Accuracy, accepted answers</th><th style="width:25%">Accuracy, exact class name</th><th style="width:20%">Same answer as undefended</th></tr>
+<tr><td>No defense</td><td>68.5%</td><td>12.5%</td><td>100.0%</td></tr>
+<tr><td>JPEG 50</td><td>68.5%</td><td>14.0%</td><td>92.0%</td></tr>
+<tr><td>Dangerzone (lossless)</td><td>68.5%</td><td>13.5%</td><td>93.5%</td></tr>
+</table>
+<p class="body">Exact class name is low because the model says “dog” for most breeds.</p>
+<p class="small">The accepted-answer set was written after seeing the model's answers. This is disclosed, and it can favor the model.</p>
+<p class="src">Source: results/corrected/clean_task.json, run conf_dz_ll_e16, N = 200.</p>
+<div class="pg"></div>
+<aside>VI: Defense tốt không được làm hỏng việc hiểu ảnh sạch. Ba cách đo, đừng lẫn: (1) độ chính xác theo tập đáp án chấp nhận: 68,5% cho cả không defense, JPEG 50 và Dangerzone; (2) độ chính xác theo đúng tên lớp: 12,5% đến 14%, thấp vì mô hình hay trả lời dog cho các giống chó; (3) giữ nguyên đáp án sạch: JPEG 50 giữ 92%, Dangerzone giữ 93,5%, nghĩa là khoảng 6 đến 8% đáp án sạch bị đổi. Hạn chế: tập đáp án chấp nhận được viết sau khi xem đáp án của mô hình, đã ghi lại trong cấu hình.
+
+EN: What about normal, clean images? A defense should not break normal use. I measure three things. First, accuracy against an accepted set of answers: sixty-eight and a half percent with no defense, and the same with JPEG 50 or Dangerzone. Second, exact class-name accuracy, which is only about thirteen percent because the model says dog for most breeds. Third, preservation: how often the clean answer stays the same. JPEG 50 keeps ninety-two percent and Dangerzone ninety-three and a half. One limitation: I wrote the accepted-answer set after seeing the model's answers, and I disclose that.
+
+Hướng dẫn: Chỉ vào bảng. Chỉ nhấn 68,5% và hạn chế cuối.
+
+Hỏi đáp: Is the accepted-answer set fair? It is useful but not neutral. I wrote it after seeing the answers, so it can favor the model. That is why I also report exact class-name accuracy.</aside>
+</section>

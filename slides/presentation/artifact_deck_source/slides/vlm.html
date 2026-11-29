@@ -1,0 +1,23 @@
+<section id="vlm" data-transition="fade">
+<p class="kick">BACKGROUND</p>
+<h2>A vision-language model reads an image and a question, then answers in text</h2>
+<div class="row" style="align-items:center;margin-top:20px">
+<div class="col" style="width:520px">
+<div class="box" style="height:150px;font-weight:600">Image</div>
+<div class="box" style="height:190px;font-size:28px">Question: “What is the main object in this image? Answer with a single lowercase word.”</div>
+</div>
+<x-shape kind="arrow-right" style="width:90px;height:50px;background:#4A5568"></x-shape>
+<div class="box blue" style="width:480px;height:360px;align-items:center;text-align:center;font-weight:600">LLaVA-1.5-7B<span style="font-size:28px;font-weight:400">4-bit, on a free T4 GPU</span></div>
+<x-shape kind="arrow-right" style="width:90px;height:50px;background:#4A5568"></x-shape>
+<div class="box" style="width:300px;height:200px;align-items:center;text-align:center;font-weight:600">Answer:<span style="font-size:44px">“fish”</span></div>
+</div>
+<p class="body">An image encoder turns the picture into tokens that the language model reads. Every pixel can influence the answer.</p>
+<div class="pg"></div>
+<aside>VI: VLM nhận hai đầu vào, ảnh và câu hỏi chữ, rồi trả lời bằng chữ. Ở đây là LLaVA-1.5-7B chạy 4-bit để vừa GPU T4 miễn phí. Câu hỏi luôn cố định. Bên trong, bộ mã hóa ảnh (CLIP) biến ảnh thành token cho phần ngôn ngữ đọc. Chỉ cần nhớ: pixel đi vào, một từ đi ra, đầu ra phụ thuộc vào từng pixel.
+
+EN: A vision-language model takes two inputs: an image and a question in text. It returns a text answer. I used LLaVA 1.5 with seven billion parameters, compressed to four bits so it fits on a free GPU. The question is always the same: what is the main object in this image, answered in one word. Inside the model, an image encoder turns the picture into tokens that the language model can read. The key point for us is simple. Every pixel can influence the answer.
+
+Hướng dẫn: Chỉ từ trái sang phải trên sơ đồ, không đi sâu kiến trúc.
+
+Hỏi đáp: Why LLaVA? It is open, differentiable end to end so I can compute gradients, and fits a free T4 in four-bit mode. The limit: results are for one model.</aside>
+</section>

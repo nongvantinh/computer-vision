@@ -1,0 +1,28 @@
+<section id="converge" data-transition="fade">
+<p class="kick">CONVERGENCE</p>
+<h2>If the attacker keeps going, success keeps rising</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="width:1040px;gap:12px">
+<div class="bars" style="justify-content:space-around;height:360px">
+<div class="grp"><div class="bar j" style="height:126px"></div><div class="bar" style="height:126px;background:#7A5A1F"></div></div>
+<div class="grp"><div class="bar j" style="height:162px"></div><div class="bar fragment" style="height:210px;background:#7A5A1F"></div></div>
+<div class="grp"><div class="bar j fragment" style="height:222px"></div><div class="bar fragment" style="height:276px;background:#7A5A1F"></div></div>
+</div>
+<div class="row" style="justify-content:space-around"><p class="lab" style="width:300px">500 steps<br>21% · 21%</p><p class="lab" style="width:300px">1000 steps<br>27% · 35%</p><p class="lab" style="width:300px">2000 steps<br>37% · 46%</p></div>
+<div class="row" style="gap:40px"><div class="row" style="gap:10px;align-items:center"><x-shape kind="rounded" style="width:28px;height:28px;background:#E08E0B"></x-shape><p class="small">Final iterate</p></div><div class="row" style="gap:10px;align-items:center"><x-shape kind="rounded" style="width:28px;height:28px;background:#7A5A1F"></x-shape><p class="small">Best so far (ever succeeded)</p></div></div>
+</div>
+<div class="col" style="width:580px;gap:20px">
+<div class="box fragment"><h3 style="font-size:44px">21% to 37%</h3>success through JPEG 50, 500 to 2000 steps</div>
+<p class="small">100 images, 16/255, JPEG 50 attack, exact match. The pre-set rule (gain above 15 points) fires: +16. So 500 steps is a budget, not a limit. The Dangerzone arm is still running.</p>
+</div>
+</div>
+<p class="src">Source: results/convergence/success_by_step.csv. The 1000 and 2000 step arms are resumed continuations of the stored 500-step arrays.</p>
+<div class="pg"></div>
+<aside>VI: Trên tập con 100 ảnh, 16/255, tấn công qua JPEG 50: final-iterate là 21% ở 500 bước, 27% ở 1000, 37% ở 2000. Best-so-far (ảnh từng thành công ở checkpoint nào) không bao giờ giảm: 21%, 35%, 46%. Khoảng cách giữa hai đường nghĩa là có ảnh thành công rồi mất. Quy tắc đặt trước: nếu 2000 bước cao hơn 500 bước hơn 15 điểm thì 500 bước không đủ để kết luận xếp hạng. Ở đây chênh 16 điểm nên quy tắc kích hoạt. Vì vậy 21% là tỷ lệ final-iterate ở ngân sách này, không phải giới hạn. Lưu ý: các đoạn 1000 và 2000 là tiếp tục từ mảng cũ; hội tụ Dangerzone và các thử nghiệm phụ vẫn đang chạy.
+
+EN: What if the attacker keeps going? On a subset of one hundred images, through JPEG 50 at sixteen out of two hundred fifty-five, success is twenty-one percent after five hundred steps, [Click] twenty-seven after one thousand, [Click] and thirty-seven after two thousand. The dark bars count an image if it ever succeeded at any checkpoint. The gap between the bars means some images succeed and are later lost. I had set a rule in advance. If success at two thousand steps beats five hundred steps by more than fifteen points, the five hundred step budget is not enough for a ranking claim. The gain is sixteen points, so the rule fires. Five hundred steps is a budget, not a limit. The Dangerzone arm of this study is still running.
+
+Hướng dẫn: Bấm từng mốc. Nhấn a budget, not a limit. Nói rõ thí nghiệm Dangerzone chưa xong.
+
+Hỏi đáp: Why 500 steps, and why is it not converged? 500 was fixed before the confirmatory runs because of GPU cost. The convergence study shows JPEG 50 success still rising at 2000 steps, so I report rates at this budget and make no claim about limits.</aside>
+</section>

@@ -1,0 +1,35 @@
+<section id="pipeline" data-transition="fade">
+<p class="kick">DEFENSE PIPELINES</p>
+<h2>Three paths an image can take before the model sees it</h2>
+<div class="col" style="gap:36px;margin-top:12px">
+<div class="flow"><p class="h3" style="width:260px;font-size:34px;font-weight:600">No defense</p>
+<div class="step gray" style="width:260px;height:110px">Image</div>
+<x-shape kind="arrow-right" style="width:50px;height:40px;background:#4A5568"></x-shape>
+<div class="step ink" style="width:260px;height:110px">LLaVA</div></div>
+<div class="flow"><p class="h3" style="width:260px;font-size:34px;font-weight:600">JPEG 50</p>
+<div class="step orange" style="width:260px;height:110px">Image</div>
+<x-shape kind="arrow-right" style="width:50px;height:40px;background:#4A5568"></x-shape>
+<div class="step orange" style="width:300px;height:110px">JPEG, quality 50</div>
+<x-shape kind="arrow-right" style="width:50px;height:40px;background:#4A5568"></x-shape>
+<div class="step ink" style="width:260px;height:110px">LLaVA</div></div>
+<div class="flow"><p class="h3" style="width:260px;font-size:34px;font-weight:600">Dangerzone</p>
+<div class="step blue" style="width:220px;height:110px">Image</div>
+<x-shape kind="arrow-right" style="width:44px;height:40px;background:#4A5568"></x-shape>
+<div class="step blue" style="width:300px;height:110px;font-size:26px">PDF, no compression</div>
+<x-shape kind="arrow-right" style="width:44px;height:40px;background:#4A5568"></x-shape>
+<div class="step blue" style="width:240px;height:110px">Dangerzone</div>
+<x-shape kind="arrow-right" style="width:44px;height:40px;background:#4A5568"></x-shape>
+<div class="step blue" style="width:240px;height:110px">Plain pixels</div>
+<x-shape kind="arrow-right" style="width:44px;height:40px;background:#4A5568"></x-shape>
+<div class="step ink" style="width:200px;height:110px">LLaVA</div></div>
+</div>
+<p class="src">The first Dangerzone adapter hid a JPEG 75 step. Every Dangerzone number in this talk uses the lossless adapter.</p>
+<div class="pg"></div>
+<aside>VI: Ba đường xử lý trước khi đến mô hình: không defense; JPEG chất lượng 50 (Pillow); Dangerzone: ảnh đóng gói vào PDF không nén (lossless adapter), Dangerzone chuyển thành ảnh điểm rồi mới đến mô hình. Lần đầu dùng adapter cũ ngầm nén ảnh thành JPEG 75 khi đóng gói PDF, nên kết quả đầu của Dangerzone thực ra là của JPEG 75. Bản lossless sửa lỗi này. Không bao giờ nói lossless adapter dùng JPEG 75.
+
+EN: Here are the three paths an image can take before the model sees it. With no defense, the image goes straight in. With JPEG 50, we compress it with quality fifty. With Dangerzone, we first wrap the image in a PDF without any compression, then Dangerzone turns it into plain pixels, and only then does the model see it. I need to be careful about one detail. My first adapter silently compressed the image as a JPEG while building the PDF. I fixed that, and every Dangerzone number in this talk uses the lossless adapter.
+
+Hướng dẫn: Chỉ lần lượt ba hàng. Nói rõ phần sửa lỗi adapter, vì nó cho thấy bạn kiểm tra kỹ.
+
+Hỏi đáp: Why JPEG 50 and Dangerzone? JPEG is the simplest common transform and 50 is a strong setting. Dangerzone is a real CDR tool I could run. JPEG shows whether CDR adds anything beyond ordinary compression.</aside>
+</section>

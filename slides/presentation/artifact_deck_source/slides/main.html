@@ -1,0 +1,33 @@
+<section id="main" data-transition="fade">
+<p class="kick">MAIN RESULT</p>
+<h2>An attacker who knows the defense succeeds far more often</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="width:1060px;gap:12px">
+<div class="bars">
+<div class="grp"><div class="bar u" style="height:2px"></div><div class="bar a fragment" style="height:34px"></div></div>
+<div class="grp"><div class="bar u" style="height:2px"></div><div class="bar a fragment" style="height:112px"></div></div>
+<div class="grp"><div class="bar u" style="height:2px"></div><div class="bar a fragment" style="height:84px"></div></div>
+<div class="grp"><div class="bar u" style="height:2px"></div><div class="bar a fragment" style="height:292px"></div></div>
+</div>
+<div class="row" style="gap:28px;padding:0 12px">
+<p class="lab" style="width:150px">JPEG 50<br>8/255</p><p class="lab" style="width:150px">Dangerzone<br>8/255</p><p class="lab" style="width:150px">JPEG 50<br>16/255</p><p class="lab" style="width:150px">Dangerzone<br>16/255</p>
+</div>
+<div class="row" style="gap:48px;align-items:center">
+<div class="row" style="gap:12px;align-items:center"><x-shape kind="rounded" style="width:30px;height:30px;background:#A9B4C0"></x-shape><p class="small">Attacker ignores the defense: 0%, 0.5%, 0%, 0.5%</p></div>
+</div>
+<div class="row" style="gap:12px;align-items:center"><x-shape kind="rounded" style="width:30px;height:30px;background:#E08E0B"></x-shape><p class="small">Attacker knows the defense: 8.5%, 28%, 21%, 73%</p></div>
+</div>
+<div class="col" style="width:560px;gap:20px">
+<div class="box fragment"><h3 style="font-size:48px">146 of 200</h3>images make the model say the attacker's word after real Dangerzone (73%, 16/255)</div>
+<p class="small">N = 200 paired images, 500 steps each, exact match. All six paired tests are significant after Holm correction. JPEG 50 at 8/255 (+8.5 points) is a small effect.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>VI: Kết quả chính (matched budget, exact match, N=200). Cột xám: kẻ tấn công không biết defense. Cột cam: biết defense. JPEG 50: 0% lên 8,5% (17/200) ở 8/255; 0% lên 21% (42/200) ở 16/255. Dangerzone: 0,5% lên 28% (56/200) ở 8/255; 0,5% lên 73% (146/200) ở 16/255. Đọc: 73% nghĩa là 146 trong 200 ảnh cho đúng từ mục tiêu sau khi đi qua Dangerzone thật. Cả sáu kiểm định cặp bác bỏ giả thuyết không sau hiệu chỉnh Holm. Lưu ý: hiệu ứng 8,5 điểm của JPEG ở 8/255 có khoảng tin cậy 4,9 đến 13,2, dưới ngưỡng 15 điểm đã đặt trước: có ý nghĩa thống kê nhưng nhỏ.
+
+EN: This is the main result. The gray bars, which are almost invisible, are the attacker who ignores the defense. [Click] The orange bars are the attacker who knows it. Through JPEG 50, success goes from zero to eight and a half percent at the smaller budget, and from zero to twenty-one percent at the larger one. Through Dangerzone, success goes from half a percent to twenty-eight percent, and to seventy-three percent. [Click] To read that last number: for one hundred forty-six of the two hundred images, the real Dangerzone output made the model say the attacker's word. All six paired tests are significant after correction. One caution: the eight-and-a-half-point effect for JPEG is small. An attack that accounts for the defense succeeds substantially more often, under the conditions I tested.
+
+Hướng dẫn: Chỉ từng cột. Đọc chậm số 73% rồi giải thích. Nói rõ under the conditions I tested. Đừng đọc p-value.
+
+Hỏi đáp: How do you know the attack succeeded? The answer, lowercased and stripped of punctuation, must equal the target word. An earlier substring rule counted about 10 of 271 extra successes, so I switched to exact match. Is it reliable? Paired exact McNemar with Holm over six tests, all reject; for example plus 72.5 points for Dangerzone at 16/255, interval 65.7 to 78.2.</aside>
+</section>
