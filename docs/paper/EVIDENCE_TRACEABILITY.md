@@ -1,0 +1,25 @@
+# Evidence traceability for paper-final.tex
+
+Status: V = value checked against the raw result file this session; D = taken from a repository document (not re-derived); S = statement about code, checked by reading the file name or script only.
+
+| Claim | Source | Script | Status |
+|---|---|---|---|
+| Matched rates (0/17/0/42, 1/56/1/146 of 200) and 95% CIs | `results/confirmatory_matched/rates.csv` | `scripts/analyze_confirmatory.py --controls obl500s_e16,obl500s_e08` | V |
+| Differences, Newcombe CIs, b/c, Holm p (six tests) | `results/confirmatory_matched/tests.json` | same | V |
+| Undefended unaware 68/200 and 167/200 | `docs/PROGRESS.md`, `docs/phase3_plan.md` section 1.3 | scoring of `obl500s_*` | D |
+| 200-step undefended 21/52/104 and exact vs substring counts | `results/corrected/exact_match_counts.csv`, `docs/phase3_plan.md` | `scripts/` corrected-metric analysis | V (csv) |
+| 53 historical successes lost under exact match | `docs/phase3_plan.md` | | D |
+| Cross-defense counts (1/0/0; 12/10/42; 12/3/17; undefended 16, 11) | `results/corrected/exact_match_counts.csv` | | V |
+| Convergence 21/27/37% final, 21/35/46% best; rule fires (+16) | `results/convergence/success_by_step.json`, `decision.json` | `scripts/analyze_convergence.py` | V |
+| 16 lost successes (8 + 8) | `results/convergence/lost_successes.json` | same | V |
+| Dangerzone only 500-step point (75/100); probes not available | `results/convergence/success_by_step.csv`, `probes.json` | same | V |
+| Continuation check failed; U1 vs U2 up to 32/255 | `docs/phase3_plan.md` 1.2, `docs/provenance/continuation_validation.json` | | D |
+| Clean accuracy 68.5% (all three), exact 12.5/14.0/13.5, preservation 92.0/93.5 | `results/corrected/clean_task.json` | | V |
+| Surrogate cosine 0.993 / 0.977, identity 0.78; PSNR 48.9 / 48.1 dB | `results/surrogate_check/*.json` (both medians read); PSNR from the old paper | `scripts/fit_dangerzone_surrogate.py` | V / D |
+| Loss statistics (17.7%, 13.6%, 7.8%, 1.9%; defended loss medians) | old `paper.tex` | `scripts/make_paper_figures.py` | D (not re-derived) |
+| G5 gate 96.8% (581/600), 39 rows, 561/561 | `docs/provenance/g5_provenance.md` via old paper | | D |
+| 186 tests, checksums for 21 runs | `docs/PROGRESS.md`, `docs/provenance/raw_checksums.json` | | D |
+| Implementation list | `src/`, `scripts/` file names | | S |
+| Power 0.89 at N=200, discordant 0.3 | `docs/phase2_preregistration.md` | `scripts/power_analysis.py` | D |
+| Compute (12 to 15 min per image, ~180 + ~80 GPU hours) | `docs/phase3_plan.md` (about 7 minutes per image per 300 steps), project notes on Colab T4 throughput | | D |
+| Example image and rule | `scripts/select_example_image.py` (run, 94 candidates) | same | V |

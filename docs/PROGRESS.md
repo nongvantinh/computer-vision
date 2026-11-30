@@ -250,3 +250,4 @@ equal-budget control comes before the second VLM.
   final-iterate). Still missing: checkpoint scoring (`conv_eval`, `ckpt_results.jsonl` is empty on Drive although
   1000 checkpoint files are stored), the Dangerzone arm (`conv_dangerzone_ll_e16_s1000` 30/100 attacked) and
   the three probe arms. Resumed-continuation caveat of plan section 2 applies.
+- Final paper drafted (2026-11-30): `docs/paper/paper-final.tex` (matched-budget, exact-match). `docs/PROGRESS.md` entry above that says Dangerzone convergence is 30/100 is stale: `results/convergence` has only the Dangerzone 500-step point (75/100).

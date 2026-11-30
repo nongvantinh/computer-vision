@@ -1,0 +1,38 @@
+# Revision summary: paper-final (2026-11-30)
+
+`paper.tex` and `paper.pdf` are unchanged. The new manuscript is `paper-final.tex` / `paper-final.pdf` (15 pages, references in `references.bib`).
+
+## What was rewritten
+- Whole manuscript restructured: Introduction with contributions, Related Work with a research gap, Problem Formulation and Threat Model (with equations), Evaluation Framework, Implementation (existing vs implemented), Experimental Setup, six experiments (question, design, observation, interpretation, limit), Issues Found, Discussion, Limitations, Future Work, Conclusion, six appendices.
+- Abstract rewritten around the matched-budget results.
+- Reference list rebuilt from verified records (see REVIEW_CHECKLIST.md).
+
+## Numbers that changed against `paper.tex`
+| Quantity | Old | New | Reason |
+|---|---|---|---|
+| Unaware budget | 200 steps | 500 steps (fresh runs `obl500s_*`) | matched-budget control |
+| Success metric | substring | exact normalized match | 53 historical successes were not exact |
+| JPEG 50 aware 8/255 | 18 (9%) | 17 (8.5%) | metric |
+| Dangerzone aware 8/255 | 58 (29%) | 56 (28%) | metric |
+| Dangerzone aware 16/255 | 153 (76.5%) | 146 (73%) | metric |
+| Dangerzone unaware 16/255 | 3 (1.5%) | 1 (0.5%) | budget and metric |
+| Undefended unaware 16/255 | 104 | 167 (83.5%) | budget |
+| Dangerzone minus JPEG 50, 16/255 | +55.5 | +52.0 | metric |
+| Limitation "no 500-step control" | present | removed (control done) | matched control |
+
+## Conclusions adjusted
+- H1 is now a matched-budget claim; its direction is unchanged.
+- The 8/255 JPEG effect (+8.5, CI 4.9 to 13.2) is stated as detected but below the 15-point effect.
+- H2 is reported as an observation about two attacks, not a ranking, and the convergence result (JPEG 50 final iterate 21% to 37% from 500 to 2000 steps) is used to explain why.
+- Clean accuracy is described as accepted-set accuracy defined post hoc.
+- Dangerzone convergence: only the 500-step point exists (75/100), so no claim is made.
+- Novelty statement limited to "we found no evaluation", with the search stated as non-exhaustive.
+
+## Limitations added or sharpened
+Incomplete Dangerzone convergence and unscored restarts; continuation arms not equivalent to uninterrupted runs; post hoc accepted-answer set; unequal attack approximations; internal registration; scope limited to the tested pipelines.
+
+## New figures and tables
+- TikZ: Fig. 1 overview, Fig. 2 defense pipelines, Fig. 3 PGD+BPDA iteration.
+- `scripts/make_paper_final_figures.py`: Fig. 4 main results, Fig. 5 paired differences, Fig. 6 convergence (data: `results/confirmatory_matched`, `results/convergence`).
+- Reused: loss curves (`scripts/make_paper_figures.py`), example image (`scripts/select_example_image.py`, assets from `slides/presentation/assets`).
+- Tables: contribution split, matched results, full six tests, reconciliation with the old draft.
