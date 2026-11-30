@@ -224,6 +224,7 @@ recomputed.
 
 \begin{figure}[t]
 \centering
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[node distance=5mm]
 \node[blk] (img) {Original\\image $x$};
 \node[blk, right=6mm of img, yshift=7mm, fill=white] (pu) {PGD against\\model only};
@@ -243,11 +244,10 @@ recomputed.
 \draw[arr] (vlm) -- (ans);
 \node[font=\scriptsize, text=unaw, above=0mm of pu] {defense-unaware: one set for all defenses};
 \node[font=\scriptsize, text=acc, below=0mm of pa] {defense-aware: one set per defense};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{Experiment overview. The defense-unaware attacker optimizes once against the model
 and its images are scored through every defense. The defense-aware attacker optimizes
-separately for each defense. In both cases the result is scored through the real defense, never
-through a surrogate.}
+separately for each defense. Both are scored through the real defense, never a surrogate.}
 \label{fig:overview}
 \end{figure}
 
@@ -541,9 +541,10 @@ continue the stored 500-step arrays.}
 \end{figure}
 
 The optimization loss agrees with this picture. The median target loss was still falling
-at 500 steps: by 17.7\% and 13.6\% over the last 100 steps for the Dangerzone runs
-($16$ and $8/255$) and by 7.8\% and 1.9\% for JPEG~50. The JPEG~50 attack ends at a loss of
-2.7 to 4.5, well above the 0.4 to 1.6 for Dangerzone (Appendix~\ref{app:loss}).
+at 500 steps. The mean of the median curve over the last 100 steps was lower than over the
+100 before by 21.9\% and 14.7\% for the Dangerzone runs ($16$ and $8/255$) and by 9.2\% and
+2.3\% for JPEG~50. The JPEG~50 attack ends at a loss of 2.7 and 4.5, well above the 0.4 and 1.6
+for Dangerzone (Appendix~\ref{app:loss}, \texttt{scripts/loss\_tail\_stats.py}).
 
 \subsection{Experiment 6: clean-task utility}
 \emph{Question.} Does the defense change what the model says about clean images?

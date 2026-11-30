@@ -15,9 +15,10 @@ Status: V = value checked against the raw result file this session; D = taken fr
 | Dangerzone only 500-step point (75/100); probes not available | `results/convergence/success_by_step.csv`, `probes.json` | same | V |
 | Continuation check failed; U1 vs U2 up to 32/255 | `docs/phase3_plan.md` 1.2, `docs/provenance/continuation_validation.json` | | D |
 | Clean accuracy 68.5% (all three), exact 12.5/14.0/13.5, preservation 92.0/93.5 | `results/corrected/clean_task.json` | | V |
-| Surrogate cosine 0.993 / 0.977, identity 0.78; PSNR 48.9 / 48.1 dB | `results/surrogate_check/*.json` (both medians read); PSNR from the old paper | `scripts/fit_dangerzone_surrogate.py` | V / D |
-| Loss statistics (17.7%, 13.6%, 7.8%, 1.9%; defended loss medians) | old `paper.tex` | `scripts/make_paper_figures.py` | D (not re-derived) |
-| G5 gate 96.8% (581/600), 39 rows, 561/561 | `docs/provenance/g5_provenance.md` via old paper | | D |
+| Surrogate cosine 0.993 / 0.977, identity 0.78; PSNR 48.9 / 48.1 dB | `results/surrogate_check/*.json` (both medians read); PSNR 48.9/48.1 dB confirmed in `docs/phase3_plan.md` | `scripts/fit_dangerzone_surrogate.py` | V / D |
+| Loss tail drops (21.9, 14.7, 9.2, 2.3%) and final loss (0.41, 1.55, 2.74, 4.53) | `results/runs/conf_*/jobs/attack/*.json` | `scripts/loss_tail_stats.py` | V (recomputed; replaces the old 17.7/13.6/7.8/1.9, whose definition could not be reproduced) |
+| Defended-loss medians (0.43 vs 5.0 etc.) | old `paper.tex` | | D (not re-derived) |
+| G5 gate 96.8% (581/600), 39 rows, 561/561 | `docs/provenance/g5_provenance.md` | | V |
 | 186 tests, checksums for 21 runs | `docs/PROGRESS.md`, `docs/provenance/raw_checksums.json` | | D |
 | Implementation list | `src/`, `scripts/` file names | | S |
 | Power 0.89 at N=200, discordant 0.3 | `docs/phase2_preregistration.md` | `scripts/power_analysis.py` | D |
