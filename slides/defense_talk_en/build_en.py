@@ -218,9 +218,9 @@ vn = lambda x, d=1: f"{x:.{d}f}"
 # ----------------------------------------------------------------------- slides (English)
 def s_title():
     s = new("", dark=True)
-    text(s, 0.9, 1.5, 11.6, 2.7, "Can Content Sanitization Defend Vision-Language Models Against Adversarial Images?", 40, True, LIGHT_ON_DARK, DARK)
-    text(s, 0.9, 4.3, 11.6, 0.9, "An empirical evaluation of Dangerzone (CDR) and JPEG under defense-aware attacks", 24, False, MUTED_ON_DARK, DARK)
-    text(s, 0.9, 5.6, 11.6, 1.0, ["Nông Văn Tình", "Advanced Computer Vision"], 24, False, LIGHT_ON_DARK, DARK)
+    text(s, 0.9, 1.5, 11.6, 2.7, "Can Content Sanitization Protect Vision-Language Models from Adversarial Images?", 40, True, LIGHT_ON_DARK, DARK)
+    text(s, 0.9, 4.3, 11.6, 0.9, "Defense-Aware Evaluation of Dangerzone and JPEG", 24, False, MUTED_ON_DARK, DARK)
+    text(s, 0.9, 5.6, 11.6, 1.0, ["Nông Văn Tình"], 24, False, LIGHT_ON_DARK, DARK)
     return s
 
 

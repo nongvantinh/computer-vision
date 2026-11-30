@@ -8,7 +8,7 @@ presentation_sources.md. Trạng thái số liệu: 2026-11-29.
 SLIDES = [
 dict(id="title", dur="20 giây",
 gt="Cả bài trả lời một câu hỏi: làm sạch ảnh có ngăn được thao túng đối kháng nhằm vào mô hình AI hiểu ảnh không, nhất là khi kẻ tấn công biết cách làm sạch. Phạm vi: chỉ hai quy trình tiền xử lý, nén JPEG 50 và Dangerzone (một công cụ CDR), không phải mọi phương pháp làm sạch. Tiêu đề bài nói là cách đặt câu hỏi; tên bài báo không nhất thiết đổi.",
-lt="Xin chào thầy cô và các bạn. Mình là Nông Văn Tình. Hôm nay mình trình bày một câu hỏi: nếu ta làm sạch một bức ảnh trước khi đưa cho mô hình AI, liệu mô hình có an toàn hơn không, kể cả khi kẻ tấn công biết ta làm sạch bằng cách nào? Mình kiểm tra hai quy trình cụ thể: nén JPEG năm mươi và công cụ Dangerzone, chứ không phải mọi phương pháp làm sạch.",
+lt="Xin chào thầy cô và các bạn. Mình là Nông Văn Tình. Hôm nay mình xin trình bày nghiên cứu có tên Defense-Aware Attacks on Content Disarm and Reconstruction and JPEG as Defenses for a Vision-Language Model. Nghiên cứu xoay quanh một câu hỏi: nếu ta làm sạch một bức ảnh trước khi đưa cho mô hình AI, liệu mô hình có an toàn hơn không, kể cả khi kẻ tấn công biết ta làm sạch bằng cách nào? Mình kiểm tra hai quy trình cụ thể: nén JPEG năm mươi và công cụ Dangerzone, chứ không phải mọi phương pháp làm sạch.",
 tr="Mình sẽ đi qua năm phần.",
 qa=[]),
 
