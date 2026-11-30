@@ -11,11 +11,5 @@
 </div>
 <div class="card solid fragment" style="font-size:32px;font-weight:600">Gap: I found no evaluation of a deployed CDR tool under a defense-aware attack on a VLM (search not exhaustive).</div>
 <div class="pg"></div>
-<aside>THỜI LƯỢNG: 1 phút
-
-CẦN HIỂU: Carlini 2019 và Tramèr 2020 [4] khuyến nghị đánh giá bằng tấn công thích ứng; Das 2018 [5] đề xuất JPEG làm phòng thủ; Belkind 2023 [6] là hệ CDR cho ảnh. Trong notes: Räber 2025 (arXiv 2508.05489) và Zhang 2026 (arXiv 2601.21531). Khoảng trống chỉ trong phạm vi các bài đã đọc, không phải "chưa ai làm".
-
-LỜI THOẠI: Mục tiêu chính là đo xem JPEG và Dangerzone còn bảo vệ được bao nhiêu khi kẻ tấn công biết chúng. Mình đặt bốn câu hỏi: làm sạch có giảm tần suất tấn công thành công không; Dangerzone có tốt hơn nén JPEG thông thường không; chuyện gì xảy ra khi kẻ tấn công biết phòng thủ; và kết quả có phụ thuộc vào thời gian tối ưu không. Về nghiên cứu liên quan, tài liệu về đánh giá phòng thủ khuyến nghị thử bằng tấn công thích ứng, tức tấn công được thiết kế cho chính phòng thủ đó. JPEG đã được đề xuất làm phòng thủ, và đã có hệ thống CDR cho ảnh. [Bấm] Nhưng trong các bài mình đã đọc, mình chưa thấy bài nào đánh giá một công cụ CDR đã triển khai dưới tấn công biết phòng thủ trên một mô hình thị giác-ngôn ngữ. Đó là khoảng trống mình kiểm tra, trong phạm vi mô hình, tác vụ và hai trăm ảnh này.
-
-CHUYỂN: Để làm điều đó, trước hết hệ thống phải rõ nhận vào gì và trả về gì.</aside>
+<aside>Từ vấn đề vừa nêu, mục tiêu của em là đánh giá hai cách tiền xử lý cụ thể, JPEG và Dangerzone, trước hai loại tấn công: loại không tính đến cơ chế phòng thủ và loại biết cơ chế phòng thủ. Em tập trung vào bốn câu hỏi. Thứ nhất, bước xử lý ảnh có làm giảm tỷ lệ tấn công thành công hay không? Thứ hai, trong điều kiện thí nghiệm, Dangerzone và JPEG cho kết quả khác nhau thế nào? Thứ ba, kết quả thay đổi ra sao khi kẻ tấn công biết cách phòng thủ hoạt động? Và cuối cùng, số bước tối ưu hóa có ảnh hưởng đến kết luận không? Về nghiên cứu liên quan, đã có nhiều công trình về tấn công thích ứng và nén JPEG, cũng như các hệ thống tái tạo nội dung ảnh. Tuy nhiên, trong phạm vi tài liệu em đã khảo sát, em chưa tìm thấy một đánh giá trực tiếp về công cụ CDR được triển khai thực tế dưới tấn công biết phòng thủ đối với VLM. Em không khẳng định đây là khoảng trống chưa từng có ai nghiên cứu; đó là vấn đề cụ thể em chọn kiểm tra. Để trả lời các câu hỏi này, trước hết em xin giới thiệu hệ thống đánh giá.</aside>
 </section>

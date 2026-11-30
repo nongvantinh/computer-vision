@@ -17,11 +17,5 @@
 </div>
 <p class="src">Real example, ε = 16/255, picked by a fixed rule. It illustrates the attack and says nothing about how often it succeeds.</p>
 <div class="pg"></div>
-<aside>THỜI LƯỢNG: 1 phút
-
-CẦN HIỂU: Ví dụ thật, chọn theo quy tắc cố định. Epsilon 16/255: mỗi kênh màu đổi tối đa 16 trên 255 mức. Phạm vi: ép một từ vô hại, không kiểm tra nội dung có hại hay mọi prompt injection.
-
-LỜI THOẠI: Mô hình thị giác-ngôn ngữ nhận một bức ảnh và một câu hỏi, rồi trả lời bằng chữ. Với ảnh bên trái, mô hình trả lời là fish. [Bấm] Ảnh bên phải đã bị đổi rất nhẹ ở từng pixel, mắt người gần như không thấy khác, nhưng mô hình giờ trả lời Shih-Tzu, đúng từ kẻ tấn công chọn trước. Vì câu trả lời phụ thuộc vào ảnh, ai kiểm soát được ảnh có thể ảnh hưởng điều mô hình nói. Các hệ thống thực tế thường xử lý ảnh trước, ví dụ nén lại hoặc dựng lại tệp, và hy vọng bước đó làm yếu những thay đổi này. Nhưng ta chưa thể mặc nhiên cho rằng nó chặn được kẻ tấn công biết chính bước đó. [Bấm] Câu hỏi của mình là: làm sạch nội dung có ngăn được thao túng đối kháng nhằm vào mô hình thị giác-ngôn ngữ một cách đáng tin cậy không?
-
-CHUYỂN: Từ câu hỏi đó, mình đặt ra mục tiêu và xem nghiên cứu trước đã làm gì.</aside>
+<aside>Trước hết, mô hình thị giác-ngôn ngữ, hay VLM, là mô hình nhận cả hình ảnh và câu hỏi, rồi tạo ra câu trả lời bằng chữ. Ví dụ, khi đưa một bức ảnh và hỏi vật thể chính trong ảnh là gì, mô hình có thể trả lời là “fish”, tức con cá. Nhưng một vấn đề của mô hình là những thay đổi rất nhỏ ở pixel, đôi khi khó nhận thấy bằng mắt thường, vẫn có thể làm câu trả lời đổi hẳn. Ở hình minh họa này, sau khi ảnh được thay đổi có chủ đích, mô hình trả lời thành “Shih-Tzu”, là từ mục tiêu mà người tấn công đã chọn. Đây là ví dụ thực tế từ thí nghiệm của em, nhưng chỉ dùng để minh họa cách tấn công, không đại diện cho tỷ lệ thành công chung. Trong các hệ thống thực tế, ảnh thường được nén lại hoặc tái tạo trước khi đưa vào AI. Những bước này có thể làm mất một phần nhiễu đối kháng. Tuy nhiên, câu hỏi của em là: nếu người tấn công biết trước cách xử lý đó, liệu bước làm sạch ảnh còn bảo vệ được mô hình hay không?</aside>
 </section>

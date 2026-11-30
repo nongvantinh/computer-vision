@@ -1,25 +1,13 @@
 <section id="phase1" data-transition="fade">
 <p class="tag">INITIAL FINDINGS &amp; CORRECTIONS</p>
-<h2>Initial results looked perfect, but the attacker was unaware and the comparison was unequal</h2>
-<div class="row" style="gap:36px;margin-top:4px;align-items:flex-start">
-<div class="col" style="width:820px;gap:16px">
-<div class="card" style="font-size:30px;padding:18px 30px"><h3 style="font-size:32px">Phase 1: defense-unaware</h3>No defense: 21, 52, 104 of 200 succeed. Through JPEG or Dangerzone: near 0.</div>
-<div class="card amber fragment" style="font-size:32px;padding:18px 30px"><h3>Issue 1</h3>Attacker unaware of the defense</div>
-<div class="card red fragment" style="font-size:32px;padding:18px 30px"><h3>Issue 2</h3>The legacy adapter hid a JPEG 75 step that alone removed 184 of 185 attacks</div>
+<h2>Two corrections made the comparison valid: hidden JPEG removed, equal 500-step budgets</h2>
+<div class="card" style="font-size:30px"><h3>Phase 1 (defense-unaware attacker)</h3>No defense: 21, 52, 104 of 200 succeed. Through JPEG or Dangerzone: near 0.</div>
+<div class="row" style="gap:28px;align-items:stretch">
+<div class="col" style="width:790px;gap:14px"><div class="card red" style="font-size:30px"><h3>Problem 1: hidden JPEG 75</h3>The legacy adapter alone removed 184 of 185 attacks</div><div class="card green fragment" style="font-size:30px"><h3 style="color:#166534">Fix 1</h3>Lossless PDF adapter</div></div>
+<div class="col" style="width:790px;gap:14px"><div class="card red" style="font-size:30px"><h3>Problem 2: unequal budgets</h3>Aware: 500 steps. Unaware: 200 steps</div><div class="card green fragment" style="font-size:30px"><h3 style="color:#166534">Fix 2</h3>Both attackers 500 steps; unaware rerun</div></div>
 </div>
-<div class="col" style="width:808px;gap:16px">
-<div class="card red fragment" style="font-size:30px;padding:16px 30px"><h3>Before</h3>Aware: 500 steps. Unaware: 200 steps</div>
-<div class="card green fragment" style="font-size:30px;padding:16px 30px"><h3>After</h3>Both 500 steps; unaware attack rerun</div>
-<div class="card fragment" style="font-size:30px;padding:16px 30px"><h3 style="font-size:32px">Unaware attacker, 500 steps</h3>No defense: 34% (8/255), 83.5% (16/255)<br>JPEG 50: 0/200. Dangerzone: 1/200</div>
-</div>
-</div>
+<div class="card fragment" style="font-size:30px"><h3>Unaware attacker, 500 steps</h3>No defense: 34% (8/255), 83.5% (16/255). JPEG 50: 0/200. Dangerzone: 1/200.</div>
 <p class="src">Source: results/corrected, results/runs/obl500s_e08 and obl500s_e16 (exact match).</p>
 <div class="pg"></div>
-<aside>THỜI LƯỢNG: 1 phút 20 giây
-
-CẦN HIỂU: Giai đoạn 1 (200 bước, so khớp chính xác): không phòng thủ 21, 52, 104 trên 200 ở 4, 8, 16/255; qua JPEG hay Dangerzone gần 0. JPEG 75 một mình loại 184/185 tấn công. Hiệu chỉnh: chạy lại không biết phòng thủ 500 bước từ đầu. Đã thử tiếp tục từ mảng 200 bước nhưng kiểm tra tương đương (quy tắc đặt trước) không đạt: hai lần chạy 500 bước cùng seed lệch tới 32/255. Kết quả 500 bước: 68/200 (8/255) và 167/200 (16/255) không phòng thủ; 0/200 qua JPEG 50; 1/200 qua Dangerzone.
-
-LỜI THOẠI: Ở giai đoạn đầu kẻ tấn công không biết phòng thủ. Khi không có phòng thủ, tấn công thành công trên hai mươi mốt, năm mươi hai và một trăm linh bốn trong hai trăm ảnh. Sau JPEG hoặc Dangerzone, gần như không còn cái nào. Trông như một phòng thủ hoàn hảo, nhưng có hai vấn đề. [Bấm] Một, kẻ tấn công chưa biết phòng thủ. [Bấm] Hai, adapter đầu tiên của mình có một bước JPEG bảy mươi lăm ẩn, mà riêng nó đã loại hầu hết tấn công, nên kết quả không thể ghi cho Dangerzone. Mình ghi lại điều này trong một erratum. Vấn đề thứ ba là so sánh: bản đầu so tấn công năm trăm bước với tấn công chỉ hai trăm bước, nên trộn lẫn hai yếu tố. [Bấm] Mình chạy lại kẻ tấn công không biết phòng thủ với năm trăm bước. Nó mạnh: khi không có phòng thủ, nó thành công trên tám mươi ba phẩy năm phần trăm ảnh. Nhưng qua JPEG là không ảnh nào, và qua Dangerzone chỉ một ảnh. Từ đây, hai kẻ tấn công chỉ khác nhau ở một điểm: biết hay không biết phòng thủ.
-
-CHUYỂN: Và đây là kết quả chính của thiết kế công bằng đó.</aside>
+<aside>Ở giai đoạn đầu, kết quả trông rất khả quan cho các bước làm sạch ảnh. Khi chưa có phòng thủ, tấn công có thể khiến mô hình trả lời sai theo mục tiêu; nhưng sau JPEG hoặc Dangerzone, số lần thành công gần như bằng không. Nếu chỉ nhìn vào đây, rất dễ kết luận rằng bộ lọc đã bảo vệ mô hình rất tốt. Tuy nhiên, khi kiểm tra lại, em thấy hai vấn đề lớn. Vấn đề thứ nhất là pipeline Dangerzone cũ có bước JPEG bảy mươi lăm ẩn. Riêng bước đó đã loại bỏ phần lớn các tấn công của thử nghiệm cũ, nên không thể ghi nhận toàn bộ hiệu quả cho Dangerzone. Em sửa bằng adapter PDF không thêm JPEG. Vấn đề thứ hai là phép so sánh ban đầu không công bằng: tấn công biết phòng thủ được chạy năm trăm bước, còn tấn công không biết phòng thủ chỉ có hai trăm bước. Vì vậy, em chạy lại nhóm đối chứng từ đầu với cùng năm trăm bước. Sau khi chạy lại, nhóm không biết phòng thủ vẫn tấn công khá mạnh nếu không có bộ lọc, nhưng gần như không thành công khi ảnh đi qua JPEG năm mươi hoặc Dangerzone. Đồng thời, em dùng tiêu chí so khớp chính xác để tránh đếm nhầm những câu trả lời chỉ chứa một phần từ mục tiêu. Những hiệu chỉnh này là cơ sở để em tin rằng phép so sánh chính phản ánh đúng điều muốn đo. Và đây là kết quả của phép so sánh đó.</aside>
 </section>

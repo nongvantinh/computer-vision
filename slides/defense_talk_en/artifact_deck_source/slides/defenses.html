@@ -1,19 +1,16 @@
 <section id="defenses" data-transition="fade">
 <p class="tag">JPEG &amp; DANGERZONE DEFENSES</p>
-<h2>JPEG discards detail; Dangerzone rebuilds the file from rasterized pixels</h2>
-<div class="row" style="gap:28px;margin-top:8px;align-items:stretch">
-<div class="card amber" style="width:530px"><h3>JPEG 50</h3>Lossy compression<br>Removes high-frequency detail<br>Pillow, quality 50</div>
-<div class="card blue" style="width:570px"><h3>Dangerzone [7]</h3>Opens the file in a sandbox<br>Rasterizes it to pixels<br>Rebuilds a clean file<br>Not a machine-learning model</div>
-<div class="card" style="width:530px"><h3>Lossless adapter</h3>Dangerzone needs a PDF<br>Legacy adapter hid a JPEG 75 step<br>New adapter: no JPEG step, still rasterizes</div>
+<h2>Removing hidden JPEG compression for a fairer Dangerzone evaluation</h2>
+<div class="row" style="gap:28px;margin-top:4px;align-items:stretch">
+<div class="card amber" style="width:520px"><h3>JPEG 50</h3>Lossy compression, Pillow, quality 50</div>
+<div class="card blue" style="width:1080px"><h3>Dangerzone [7]</h3>Sandbox, rasterize to pixels, rebuild a clean file<br>A CDR tool, not a machine-learning model</div>
 </div>
-<div class="card solid fragment" style="font-weight:600">All Dangerzone results use the lossless adapter.</div>
+<div class="row fragment" style="gap:28px;align-items:stretch">
+<div class="card red" style="width:790px"><h3>Legacy adapter</h3>Image → JPEG 75 → PDF → Dangerzone<br>Hidden lossy step; confounded evaluation</div>
+<div class="card green" style="width:790px"><h3 style="color:#166534">Lossless adapter (used)</h3>Image → lossless Flate PDF → Dangerzone<br>No extra JPEG step; cleaner evaluation</div>
+</div>
+<div class="card solid fragment" style="font-weight:600">Lossless refers to the PDF embedding, not the whole Dangerzone transformation.</div>
 <p class="src">JPEG as a defense: [5] (only its JPEG step is used here, not all of SHIELD). Image CDR: [6].</p>
 <div class="pg"></div>
-<aside>THỜI LƯỢNG: 1 phút
-
-CẦN HIỂU: JPEG 50 bỏ chi tiết tần số cao. Dangerzone là CDR, KHÔNG phải mô hình học máy; thiết kế chống mã độc trong tệp. Bộ ghi PDF mặc định của Pillow ngầm nén JPEG 75 (bit-identical với JPEG 75, đã kiểm tra), nên điều kiện đầu chứa JPEG 75. Adapter lossless nhúng pixel Flate không nén.
-
-LỜI THOẠI: Có hai cơ chế phòng thủ. JPEG là nén mất dữ liệu: nó bỏ các chi tiết tần số cao, và mình dùng chất lượng năm mươi. Dangerzone là công cụ vô hiệu hóa và tái tạo nội dung. Nó không phải mô hình học máy. Nó mở tệp trong sandbox, chuyển thành ảnh điểm thuần rồi dựng lại một tệp sạch. Nó được thiết kế để chống mã độc trong tệp, không phải để chống nhiễu pixel, nên mình chỉ kiểm tra một tác dụng phụ của nó. [Bấm] Một chi tiết rất quan trọng: để đưa ảnh vào Dangerzone ta cần đóng gói vào PDF, và bộ ghi PDF mặc định ngầm nén ảnh thành JPEG bảy mươi lăm. Vì vậy mình viết một adapter không nén. Mọi số liệu Dangerzone trong bài đều dùng adapter này.
-
-CHUYỂN: Giờ ta có hai phòng thủ. Câu hỏi là kẻ tấn công nào sẽ thử chúng.</aside>
+<aside>Hai cơ chế này khác nhau về mục đích và cách hoạt động. JPEG là phương pháp nén ảnh có mất dữ liệu. Khi nén ở mức chất lượng năm mươi, một số chi tiết ảnh, nhất là các thành phần tần số cao, bị thay đổi hoặc loại bỏ. Dangerzone thì khác: đây là công cụ Content Disarm and Reconstruction, viết tắt là CDR. Nó được thiết kế để giảm rủi ro từ nội dung nguy hiểm bên trong tệp bằng cách mở, chuyển nội dung sang dạng điểm ảnh rồi dựng lại một tệp mới. Dangerzone không phải mô hình học máy và vốn không được thiết kế chuyên để chống nhiễu đối kháng. Trong quá trình nghiên cứu, em phát hiện bộ chuyển ảnh sang PDF ban đầu tự động chèn thêm một bước nén JPEG chất lượng bảy mươi lăm. Như vậy, nếu tấn công bị loại bỏ, em không thể biết đó là do JPEG ẩn hay do phần xử lý còn lại của Dangerzone. Em đã sửa bằng một adapter nhúng ảnh vào PDF dưới dạng nén Flate không mất dữ liệu, không thêm bước JPEG đó. Tuy nhiên, “lossless” ở đây chỉ nói về bước nhúng ảnh vào PDF; toàn bộ pipeline Dangerzone vẫn có rasterization và có thể thay đổi pixel. Tất cả kết quả Dangerzone chính trong nghiên cứu dùng adapter đã sửa này. Sau khi có hai cơ chế xử lý rõ ràng, em kiểm tra cách người tấn công có thể vượt qua chúng.</aside>
 </section>
