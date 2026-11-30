@@ -289,11 +289,12 @@ def s_system():
 
 
 def s_defenses():
-    s = new("JPEG discards detail; Dangerzone rebuilds the file from rasterized pixels", "JPEG & Dangerzone Defenses")
-    card(s, 0.6, 1.95, 4.0, 3.7, "JPEG 50", ["Lossy compression", "Removes high-frequency detail", "Pillow, quality 50"], T_AMBER, INK, 22, 24)
-    card(s, 4.8, 1.95, 4.0, 3.7, "Dangerzone [7]", ["Opens the file in a sandbox", "Rasterizes it to pixels", "Rebuilds a clean file", "Not a machine-learning model"], T_BLUE, INK, 22, 24)
-    card(s, 9.0, 1.95, 3.8, 3.7, "Lossless adapter", ["Dangerzone needs a PDF", "Legacy adapter hid a JPEG 75 step", "New adapter: no JPEG step, still rasterizes"], T_GRAY, INK, 20, 24)
-    card(s, 0.6, 5.9, 12.2, 0.9, None, ["All Dangerzone results use the lossless adapter."], ACC, "FFFFFF", 22, 22, line=ACC)
+    s = new("Removing hidden JPEG compression for a fairer Dangerzone evaluation", "JPEG & Dangerzone Defenses")
+    card(s, 0.6, 1.8, 4.0, 1.95, "JPEG 50", ["Lossy compression, Pillow, quality 50"], T_AMBER, INK, 20, 24)
+    card(s, 4.8, 1.8, 8.0, 1.95, "Dangerzone [7]", ["Sandbox, rasterize to pixels, rebuild a clean file", "A CDR tool, not a machine-learning model"], T_BLUE, INK, 20, 24)
+    card(s, 0.6, 3.95, 6.0, 1.95, "Legacy adapter", ["Image → JPEG 75 → PDF → Dangerzone", "Hidden lossy step; confounded evaluation"], T_RED, INK, 20, 24)
+    card(s, 6.8, 3.95, 6.0, 1.95, "Lossless adapter (used)", ["Image → lossless Flate PDF → Dangerzone", "No extra JPEG step; cleaner evaluation"], T_GREEN, INK, 20, 24, hcolor="166534")
+    card(s, 0.6, 6.05, 12.2, 0.75, None, ["Lossless refers to the PDF embedding, not the whole Dangerzone transformation."], ACC, "FFFFFF", 20, 22, line=ACC)
     foot(s, "JPEG as a defense: [5] (only its JPEG step is used here, not all of SHIELD). Image CDR: [6].")
     return s
 
@@ -331,13 +332,13 @@ def s_setup():
 
 
 def s_phase1():
-    s = new("Initial results looked perfect, but the attacker was unaware and the comparison was unequal", "Initial Findings & Corrections")
-    card(s, 0.6, 1.9, 6.0, 1.45, "Phase 1: defense-unaware", ["No defense: 21, 52, 104 of 200 succeed. Through JPEG or Dangerzone: near 0."], T_GRAY, INK, 20, 22)
-    card(s, 0.6, 3.5, 6.0, 1.3, "Issue 1", ["Attacker unaware of the defense"], T_AMBER, INK, 22, 24)
-    card(s, 0.6, 4.95, 6.0, 1.75, "Issue 2", ["The legacy adapter hid a JPEG 75 step that alone removed 184 of 185 attacks"], T_RED, INK, 22, 24)
-    card(s, 6.9, 1.9, 5.9, 1.25, "Before", ["Aware: 500 steps. Unaware: 200 steps"], T_RED, INK, 20, 24)
-    card(s, 6.9, 3.3, 5.9, 1.25, "After", ["Both 500 steps; unaware attack rerun"], T_GREEN, INK, 20, 24)
-    card(s, 6.9, 4.7, 5.9, 2.0, "Unaware attacker, 500 steps", ["No defense: 34% (8/255), 83.5% (16/255)", "JPEG 50: 0/200. Dangerzone: 1/200"], T_GRAY, INK, 20, 22)
+    s = new("Two corrections made the comparison valid: hidden JPEG removed, equal 500-step budgets", "Initial Findings & Corrections")
+    card(s, 0.6, 1.85, 12.2, 1.05, "Phase 1 (defense-unaware attacker)", ["No defense: 21, 52, 104 of 200 succeed. Through JPEG or Dangerzone: near 0."], T_GRAY, INK, 20, 22)
+    card(s, 0.6, 3.05, 6.0, 1.3, "Problem 1: hidden JPEG 75", ["The legacy adapter alone removed 184 of 185 attacks"], T_RED, INK, 20, 22)
+    card(s, 0.6, 4.5, 6.0, 1.0, "Fix 1", ["Lossless PDF adapter"], T_GREEN, INK, 20, 22, hcolor="166534")
+    card(s, 6.8, 3.05, 6.0, 1.3, "Problem 2: unequal budgets", ["Aware: 500 steps. Unaware: 200 steps"], T_RED, INK, 20, 22)
+    card(s, 6.8, 4.5, 6.0, 1.0, "Fix 2", ["Both attackers 500 steps; unaware rerun"], T_GREEN, INK, 20, 22, hcolor="166534")
+    card(s, 0.6, 5.65, 12.2, 1.15, "Unaware attacker, 500 steps", ["No defense: 34% (8/255), 83.5% (16/255). JPEG 50: 0/200. Dangerzone: 1/200."], T_GRAY, INK, 20, 22)
     foot(s, "Source: results/corrected, results/runs/obl500s_e08 and obl500s_e16 (exact match).")
     return s
 
@@ -386,12 +387,12 @@ def s_analysis():
 
 def s_conclude():
     s = new("Sanitizing a file is not the same as making a model robust", "Conclusion")
-    cards = [("Contributions", ["Matched-budget evaluation with real defenses", "Found and fixed a hidden JPEG 75 step", "Reproducible pipeline"]),
-             ("Findings", ["Defense-aware attacks succeed far more often", "Dangerzone was easier to bypass than JPEG 50 under this attack"]),
-             ("Not concluded", ["That all CDR tools fail", "That JPEG is always better"])]
+    cards = [("Main finding", ["Defense-aware attacks achieved substantially higher success than defense-unaware attacks"]),
+             ("Not established", ["A general robustness ranking of Dangerzone and JPEG: attack strength and approximation quality may affect the comparison"]),
+             ("Implication", ["Evaluate preprocessing defenses against sufficiently strong, defense-aware attacks"])]
     for i, (h, b) in enumerate(cards):
-        card(s, 0.6 + i * 4.15, 1.95, 3.95, 2.8, h, b, [T_BLUE, T_GREEN, T_AMBER][i], INK, 20, 24)
-    card(s, 0.6, 4.95, 12.2, 1.9, "Content sanitization does not automatically guarantee adversarial robustness.", ["Robustness claims require evaluation against sufficiently strong, defense-aware attacks."], ACC, "FFFFFF", 22, 24, line=ACC)
+        card(s, 0.6 + i * 4.15, 1.85, 3.95, 3.0, h, b, [T_GREEN, T_AMBER, T_BLUE][i], INK, 20, 24)
+    card(s, 0.6, 5.05, 12.2, 1.85, "Content sanitization does not automatically guarantee adversarial robustness.", ["File sanitization and adversarial robustness are different security properties."], ACC, "FFFFFF", 22, 24, line=ACC)
     return s
 
 
