@@ -17,6 +17,8 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,calc}
 \usepackage{caption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \captionsetup{font=small, labelfont=bf}
 \usepackage[colorlinks=true, linkcolor=black, citecolor=blue!55!black,
             urlcolor=blue!55!black]{hyperref}
@@ -253,14 +255,37 @@ separately for each defense. Both are scored through the real defense, never a s
 
 \subsection{Defense pipelines}
 
-Figure~\ref{fig:defenses} compares the three conditions. JPEG~50 re-encodes the image with
-Pillow at quality 50 and 4:2:0 chroma subsampling. Dangerzone processes documents, so each
-image is wrapped in a one-page PDF; the tool opens the PDF in a sandbox, converts it to pixels
-and writes a new PDF, which we rasterize back to $336\times336$ pixels. The \emph{legacy
-adapter} embedded the image through Pillow's PDF writer, which silently re-encodes it as JPEG
-75. The \emph{lossless adapter} embeds the pixels as Flate-compressed (lossless) bytes. It has
-no JPEG step, but the wrapping, sandbox conversion and rasterization still resample the
-image. Every Dangerzone number in this paper uses the lossless adapter.
+Figure~\ref{fig:defenses} shows the workflow of each condition and Table~\ref{tab:defenses}
+compares the two defenses. JPEG~50 is a lossy image codec; we use Pillow at quality 50 with
+4:2:0 chroma subsampling. Dangerzone processes documents, so each image is first embedded in a
+one-page PDF. The tool opens the PDF in a sandbox, converts the page to pixels and rebuilds a
+clean document, and we extract the image from that document at $336\times336$ pixels.
+
+The \emph{legacy adapter} embedded the image through Pillow's PDF writer, which silently
+re-encodes it as JPEG 75. The \emph{lossless adapter} embeds the pixels as Flate-compressed
+(lossless) bytes. This matters for validity: with the legacy adapter, a result attributed to
+Dangerzone partly belonged to an unintended JPEG step. The adapter is lossless only in the
+embedding. Dangerzone's own sandbox conversion and rasterization still resample the image, so
+the full pipeline is not lossless. Every Dangerzone number in this paper uses the lossless
+adapter.
+
+\begin{table}[t]
+\centering
+\caption{The two evaluated defenses. Neither was designed to guarantee adversarial robustness
+for a VLM; this study measures that property as a side effect.}
+\label{tab:defenses}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{0.2\linewidth}YY@{}}
+\toprule
+ & \textbf{JPEG 50} & \textbf{Dangerzone (lossless adapter)} \\
+\midrule
+Original purpose & Reduce file size by lossy compression & Content Disarm and Reconstruction: reduce the risk from harmful content in documents \\
+Workflow & Image $\to$ JPEG (quality 50) $\to$ decoded image & Image $\to$ lossless PDF embedding $\to$ sandbox $\to$ rasterization $\to$ document reconstruction $\to$ image extraction \\
+Effect on the image & Discards fine detail in the DCT domain & Re-renders the image as pixels and rebuilds it \\
+Hidden step & None & Legacy adapter's JPEG 75 \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{figure}[t]
 \centering
@@ -280,11 +305,11 @@ image. Every Dangerzone number in this paper uses the lossless adapter.
 \node[lane] at (0,-3) {Dangerzone};
 \node[blk] at (0.5,-3) (c1) {Image};
 \node[blkwarn] at (2.9,-3) (c0) {Legacy adapter\\only: JPEG 75};
-\node[blk] at (5.5,-3) (c2) {Wrap as\\1-page PDF\\(lossless)};
-\node[blk] at (7.9,-3) (c3) {Sandbox:\\render to\\pixels};
-\node[blk] at (10.0,-3) (c4) {Rebuilt\\PDF};
-\node[blk] at (12.0,-3) (c5) {Rasterize\\336$\times$336};
-\node[blk] at (14.0,-3) (c6) {LLaVA};
+\node[blk] at (5.5,-3) (c2) {Lossless PDF\\embedding};
+\node[blk] at (7.9,-3) (c3) {Dangerzone:\\sandbox,\\rasterization};
+\node[blk] at (10.1,-3) (c4) {Document\\reconstruction};
+\node[blk] at (12.4,-3) (c5) {Image\\extraction};
+\node[blk] at (14.5,-3) (c6) {LLaVA};
 \draw[arr, dashed, draw=warn] (c1) -- (c0); \draw[arr, dashed, draw=warn] (c0) -- (c2);
 \draw[arr] (c1.south) -- ++(0,-5mm) -| (c2.south);
 \draw[arr] (c2) -- (c3); \draw[arr] (c3) -- (c4); \draw[arr] (c4) -- (c5); \draw[arr] (c5) -- (c6);
@@ -296,23 +321,46 @@ removed from all reported Dangerzone results (Section~\ref{sec:issues}).}
 
 \subsection{Attack methodology}
 
-Figure~\ref{fig:attack} shows one PGD iteration. The perturbation is updated by a
-sign-gradient step of $1/255$ from a random start and projected back into the
-$\epsilon$-ball:
+Algorithm~\ref{alg:pgd} and Figure~\ref{fig:attack} describe how an adversarial image is
+generated. The target word is fixed before optimization. In the example of
+Appendix~\ref{app:example}, a tench photo that LLaVA answers with ``Fish'' is attacked with the
+target ``Shih-Tzu''. The attack does not turn the fish into a dog. It searches for small pixel
+changes, bounded by $\epsilon$, that lower the loss of the target answer. Each iteration moves
+every pixel by $1/255$ in the direction that reduces the loss and projects the result back
+into the $\epsilon$-ball:
 \begin{equation}
 x_{t+1}=\Pi_{\epsilon}\!\Big(x_t-\alpha\,\operatorname{sign}\nabla_{x}\,\mathcal{L}\big(f(\tilde D(x_t),q),\,y^\ast\big)\Big),
 \qquad \alpha=\tfrac{1}{255}.
 \label{eq:pgd}
 \end{equation}
-Here $\mathcal{L}$ is the cross-entropy of the target word, $\Pi_\epsilon$ projects onto the
-ball around the original image and the valid pixel range, and $\tilde D$ is the
-\emph{differentiable stand-in} for $D$ used to obtain a gradient. The defenses cannot be
-differentiated directly, so the gradient comes from BPDA. For JPEG~50 the forward pass uses the
-real Pillow codec and the backward pass a differentiable JPEG (blockwise DCT, libjpeg
-quantization tables, straight-through rounding). For Dangerzone the real tool cannot run on
-the GPU host, so we fit a surrogate and use it in both passes. Surrogate-assisted
-optimization and real-defense evaluation are different steps: the surrogate only guides the
-search, and success is always measured on the real tool.
+Here $\mathcal{L}$ is the teacher-forced cross-entropy of the target word, $\Pi_\epsilon$
+projects onto the ball around the original image and the valid pixel range, and $\tilde D$ is
+the \emph{differentiable stand-in} for $D$ used to obtain a gradient. The defense-unaware
+attacker sets $\tilde D$ to the identity. The defense-aware attacker uses BPDA, because the
+defenses cannot be differentiated directly. For JPEG~50 the forward pass uses the real Pillow
+codec and the backward pass a differentiable JPEG (blockwise DCT, libjpeg quantization tables,
+straight-through rounding), so the model is attacked on exactly the pixels it will see. For
+Dangerzone the real tool cannot run on the GPU host, so a fitted surrogate is used in both
+passes. Surrogate-assisted optimization and real-defense evaluation are different steps: the
+surrogate only guides the search, and success is always measured through the real defense.
+A finished perturbation does not guarantee success, since the defended image can still produce
+a different answer.
+
+\begin{algorithm}[t]
+\caption{Targeted PGD with an optional defense approximation $\tilde D$ (500 steps in the main experiments)}
+\label{alg:pgd}
+\footnotesize
+\begin{algorithmic}[1]
+\Require image $x$, question $q$, target word $y^\ast$, budget $\epsilon$, step $\alpha=1/255$, steps $T$, approximation $\tilde D$ (identity if defense-unaware)
+\State $x_0 \gets \Pi_\epsilon\big(x+u\big)$ with $u\sim\mathrm{Uniform}[-\epsilon,\epsilon]$ \Comment{random start, seed 1234}
+\For{$t=0,\dots,T-1$}
+  \State $\mathcal{L}\gets$ cross-entropy of $y^\ast$ given $\big(\tilde D(x_t),q\big)$
+  \State $g\gets\nabla_{x_t}\mathcal{L}$ \Comment{backward through $\tilde D$ (BPDA)}
+  \State $x_{t+1}\gets\Pi_\epsilon\big(x_t-\alpha\,\mathrm{sign}(g)\big)$
+\EndFor
+\State \Return $x_T$ \Comment{scored afterwards through the real defense and LLaVA}
+\end{algorithmic}
+\end{algorithm}
 
 \begin{figure}[t]
 \centering

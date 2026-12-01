@@ -36,3 +36,8 @@ Incomplete Dangerzone convergence and unscored restarts; continuation arms not e
 - `scripts/make_paper_final_figures.py`: Fig. 4 main results, Fig. 5 paired differences, Fig. 6 convergence (data: `results/confirmatory_matched`, `results/convergence`).
 - Reused: loss curves (`scripts/make_paper_figures.py`), example image (`scripts/select_example_image.py`, assets from `slides/presentation/assets`).
 - Tables: contribution split, matched results, full six tests, reconciliation with the old draft.
+
+## Update 2026-12-01 (supervisor feedback)
+- Section 4.1: purposes and workflows of JPEG 50 and Dangerzone, new Table 1 (comparison), why the lossless adapter matters, and the caveat that lossless refers to the PDF embedding only. Fig. 2 relabelled (lossless PDF embedding, sandbox and rasterization, document reconstruction, image extraction).
+- Section 4.2: target-answer objective, worked fish to "Shih-Tzu" example (links to Appendix D), Algorithm 1 (targeted PGD with optional defense approximation), defense-unaware vs defense-aware, BPDA for JPEG (real forward, differentiable backward) and the fitted surrogate for Dangerzone, and the note that a finished perturbation does not guarantee success. Details checked against `src/attacks/targeted_pgd.py` (uniform random start, sign step, projection) and `src/defenses/differentiable.py` (BPDA).
+- No results, numbers or conclusions changed. Paper is now 16 pages.
