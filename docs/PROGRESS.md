@@ -251,3 +251,10 @@ equal-budget control comes before the second VLM.
   1000 checkpoint files are stored), the Dangerzone arm (`conv_dangerzone_ll_e16_s1000` 30/100 attacked) and
   the three probe arms. Resumed-continuation caveat of plan section 2 applies.
 - Final paper drafted (2026-11-30): `docs/paper/paper-final.tex` (matched-budget, exact-match). `docs/PROGRESS.md` entry above that says Dangerzone convergence is 30/100 is stale: `results/convergence` has only the Dangerzone 500-step point (75/100).
+- Colab convergence session done, results pulled 2026-12-08 (`results/convergence` regenerated). JPEG 50 grid unchanged
+  (final iterate 21/27/37%, best-so-far 21/35/46%). Probe arms now scored on the 25-image subset at 16/255 (same images:
+  confirmatory 3/25): restart seed 1235 2/25, restart seed 1236 5/25, momentum 0.9 + linear step decay 12/25 (48%). The
+  optimizer variant reaches 48% at the same 500 steps, so the constant-step sign update is far from the strongest attack.
+  Dangerzone arm: 100 attacks each at s1000 and s2000 done, but not yet scored through real Dangerzone. Local lossless
+  sanitize done (s1000: step 1000; s2000: steps 1500 and 2000; 0 failed, dz_ll dirs on Drive, file counts 302 and 402
+  equal local). Notebook set to `conv_dz`; next Colab session scores them, then rerun `analyze_convergence.py`.
