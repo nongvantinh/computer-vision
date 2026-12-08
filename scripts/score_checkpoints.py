@@ -23,6 +23,8 @@ import time
 import traceback
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.utils.resume import atomic_write_json, is_done, sanitize_id  # noqa: E402
 from src.utils.config import load_config  # noqa: E402
@@ -101,8 +103,8 @@ def main(argv=None) -> int:
     made, failed = 0, 0
     for m, eps, step, _, png in jobs:
         jp = store.ckpt_score_job_path(lay, m["image_id"], eps, step, defense_name)
-        if is_done(jp):
-            continue
+        if is_done(jp) and not json.loads(Path(jp).read_text()).get("error"):
+            continue  # error records are retried
         if deadline is not None and time.time() >= deadline:
             log.info("time budget reached")
             break

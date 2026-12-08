@@ -479,7 +479,8 @@ def _conv_rid(atk, budget):
 
 def _ckpt_jobs_scored(rid):
     try:
-        return len(list(Path(f"{LOCAL_RUNS}/{rid}/jobs/ckpt_score").glob("*.json")))
+        return sum(1 for jp in Path(f"{LOCAL_RUNS}/{rid}/jobs/ckpt_score").glob("*.json")
+                   if not json.loads(jp.read_text()).get("error"))
     except OSError:
         return 0
 
@@ -566,7 +567,7 @@ def stage_conv_dz():
                 continue
             pull_npy(rid)
             scored = sum(1 for jp in Path(f"{LOCAL_RUNS}/{rid}/jobs/ckpt_score").glob("*.json")
-                         if "dangerzone_ll" in jp.name)
+                         if "dangerzone_ll" in jp.name and not json.loads(jp.read_text()).get("error"))
             if scored >= n_expect:
                 print(f"conv_dz: {rid} Dangerzone checkpoints already scored, skipped", flush=True)
                 continue
