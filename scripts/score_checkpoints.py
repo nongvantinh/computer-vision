@@ -56,6 +56,7 @@ def main(argv=None) -> int:
 
     lay = RunLayout(Path(args.run))
     cfg = load_config(lay.config)
+    cfg = cfg.get("experiment", cfg)  # run config nests the experiment section
     manifest = Path(cfg["dataset"]["manifest"])
     manifest = manifest if manifest.exists() else lay.dataset_manifest
     prompt = json.loads(manifest.read_text())["prompt"]

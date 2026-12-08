@@ -258,3 +258,4 @@ equal-budget control comes before the second VLM.
   Dangerzone arm: 100 attacks each at s1000 and s2000 done, but not yet scored through real Dangerzone. Local lossless
   sanitize done (s1000: step 1000; s2000: steps 1500 and 2000; 0 failed, dz_ll dirs on Drive, file counts 302 and 402
   equal local). Notebook set to `conv_dz`; next Colab session scores them, then rerun `analyze_convergence.py`.
+- conv_dz Colab session (2026-12-08) crashed before scoring: `score_checkpoints.py` read `cfg["dataset"]` but the saved run config nests it under `experiment` (KeyError, both runs, nothing scored, no GPU time used). Fixed (`cfg.get("experiment", cfg)`), 186 tests pass, sid/PNG matching checked locally (100 jobs, 200 PNGs, 200 matched). Notebook still `conv_dz`; the operator runs it again with no changes.
