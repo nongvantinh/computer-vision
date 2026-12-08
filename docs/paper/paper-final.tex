@@ -72,8 +72,11 @@ defense. The defense-aware attack succeeds on 21\% and 73\%. At $8/255$ the rate
 0.5\% against 8.5\% and 28\%. All six pre-registered paired tests reject after Holm correction,
 but the 8.5-point JPEG effect at $8/255$ is below the 15-point effect we set as relevant.
 Dangerzone was easier to attack than JPEG~50 under these attacks, yet the two attacks are not
-equally strong, and on a 100-image subset the JPEG~50 success rate rose from 21\% to 37\% when
-the budget grew from 500 to 2000 steps. We therefore do not rank the defenses. The results show
+equally strong. On a 100-image subset both success rates rose between 500 and 2000 steps, JPEG~50
+from 21\% to 37\% and Dangerzone from 75\% to 91\%, while the paired gap stayed near 55 points.
+A momentum variant of the JPEG~50 attack reached 12 of 25 images against 3 of 25 for the
+constant-step update. Because every adaptive rate is still rising, we do not rank the
+defenses. The results show
 that file sanitization does not by itself guarantee adversarial robustness. They cover one
 model, one target rule, 20 ImageNet classes and one CDR tool, and they do not speak to
 Dangerzone's intended purpose of neutralizing malicious file content.
@@ -123,7 +126,7 @@ lets Dangerzone process an image without an extra JPEG step (Sections~\ref{sec:f
 paired over 200 images, with exact-match scoring, six pre-registered tests and stated effect
 sizes (Section~\ref{sec:results}).
 \item \textbf{Findings and checks that bear on interpretation}: a surrogate validation, a
-convergence study for JPEG~50, and the detection and correction of three confounds that
+convergence study for both defenses, and the detection and correction of three confounds that
 changed earlier numbers (Sections~\ref{sec:results} and \ref{sec:issues}).
 \end{enumerate}
 The study supports the statement that these two pipelines are not robust against an attacker
@@ -537,8 +540,8 @@ both intervals exclude the 15-point effect (Figure~\ref{fig:diff}).
 \emph{Interpretation.} Under these two attacks the Dangerzone pipeline was broken more often
 than JPEG~50. \emph{Limit.} This compares two attacks as well as two defenses. JPEG~50 is
 attacked through its real codec and a straight-through gradient, Dangerzone through a fitted
-linear surrogate, and Section~\ref{sec:conv} shows that the JPEG attack is far from
-converged. The result is therefore not a ranking of the defenses.
+linear surrogate, and Section~\ref{sec:conv} shows that neither attack has converged. The result is
+therefore not a ranking of the defenses.
 
 \begin{figure}[t]
 \centering
@@ -561,30 +564,65 @@ optimized for one defense each, so this says nothing about a joint attack on sev
 
 \subsection{Experiment 5: attack convergence}
 \label{sec:conv}
-\emph{Question.} Does the 500-step budget limit the conclusions? \emph{Design.} For the JPEG~50
-attack at $16/255$ on a fixed subset of 100 images, we continued the stored 500-step
-perturbations to 1000 and 2000 steps and scored checkpoints through real JPEG~50. We report the
-\emph{final-iterate} rate and the \emph{best-so-far} rate (an image counts once any checkpoint
-succeeded). The decision rule was fixed in advance: a rise of more than 15 points between 500
-and 2000 steps means the 500-step budget is not adequate for a ranking claim.
-\emph{Observation.} The final-iterate rate rises from 21\% at 500 steps to 27\% at 1000 and
-37\% at 2000, and the best-so-far rate from 21\% to 35\% and 46\% (Figure~\ref{fig:conv}). The
-rise of 16 points exceeds the rule. Sixteen successes were lost along the grid (8 between 500 and 1000
-steps and 8 between 1000 and 2000), which is why best-so-far exceeds final-iterate.
-\emph{Interpretation.} The 500-step rates are budgets and not limits, and an attack tuned
-longer would very likely give a higher JPEG~50 rate. The H2 gap cannot be assumed to survive
-equal-strength attacks. \emph{Limit.} The 1000 and 2000-step arms continue stored
-500-step arrays, which is not equivalent to an uninterrupted run (Section~\ref{sec:issues}).
-The Dangerzone arm has only its 500-step point (75 of 100 images), so we draw no conclusion
-about Dangerzone convergence. The planned random restarts and an optimizer variant have not
-been scored and are not reported.
+\emph{Question.} Does the 500-step budget limit the conclusions? \emph{Design.} For each defense
+at $16/255$ on a fixed subset of 100 images, we continued the stored 500-step perturbations of
+its own attack to 1000 and 2000 steps. JPEG~50 checkpoints at 1000 and 2000 steps were scored
+through real JPEG~50. Dangerzone checkpoints at 1000, 1500 and 2000 steps were sanitized by the
+real tool (lossless adapter) and then scored by LLaVA. We report the \emph{final-iterate} rate
+and the \emph{best-so-far} rate (an image counts once any checkpoint succeeded). The decision rule
+was fixed in advance: a rise of more than 15 points between 500 and 2000 steps means the 500-step
+budget is not adequate for a ranking claim. Two probe arms on the first 25 of these images
+(JPEG~50 attack, $16/255$, 500 steps) test restart variance and an optimizer variant.
+\emph{Observation.} Both rates rise (Table~\ref{tab:conv}, Figure~\ref{fig:conv}). The JPEG~50
+final-iterate rate goes from 21\% at 500 steps to 27\% at 1000 and 37\% at 2000, and the
+best-so-far rate from 21\% to 35\% and 46\%. The Dangerzone final-iterate rate goes from 75\% to
+84\%, 87\% and 91\%, and the best-so-far rate from 75\% to 93\%, 97\% and 98\%. Both rises are
+16 points and exceed the rule. Successes are also lost along the grid: 16 for JPEG~50 (8 between
+500 and 1000 steps, 8 between 1000 and 2000) and 23 for Dangerzone (9, 8 and 6 between
+consecutive checkpoints), which is why best-so-far exceeds final-iterate. The paired
+Dangerzone-minus-JPEG~50 difference on the same 100 images is $+54$, $+57$ and $+54$ points
+at 500, 1000 and 2000 steps, with $57$ to $59$ images succeeding only against Dangerzone and
+$2$ or $3$ only against JPEG~50 at each budget. The two restarts of the constant-step attack
+reached 2 and 5 of the 25 images, against 3 of 25 for the original run. The variant with
+momentum 0.9 and a linearly decaying step reached 12 of 25 (48\%) at the same 500 steps.
+\emph{Interpretation.} The 500-step rates are budgets and not limits. Longer attacks give higher
+rates against both defenses, and a different optimizer gives a much higher JPEG~50 rate at the
+same number of steps, so the constant-step sign update is far from the strongest attack we
+could run. Within this arm the direction and size of the Dangerzone-minus-JPEG~50 gap do not
+change with the budget, while the absolute rates of both defenses keep rising. We did not run
+the momentum variant against Dangerzone, and we did not run a longer or stronger attack on the
+full 200 images, so we cannot say whether the gap would also hold under a converged attack on
+each defense. \emph{Limit.} The 1000, 1500 and 2000-step arms continue stored 500-step arrays,
+which is not equivalent to an uninterrupted run (Section~\ref{sec:issues}). The subset has
+100 images and the probe arms 25, each probe is one run, and the restart and optimizer
+results are exploratory. The decision rule fires for both defenses, so the 500-step budget is not
+adequate for a ranking claim.
+
+\begin{table}[t]
+\centering
+\caption{Convergence arm: targeted success at $16/255$ on the same 100 images, exact match, each
+attack scored through its own real defense. $k$ counts images. Difference is Dangerzone minus
+JPEG~50 (paired, exact McNemar $p$, percentile bootstrap 95\% interval).}
+\label{tab:conv}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rcccccc}
+\toprule
+Steps & JPEG~50 (best) & Dangerzone (best) & Only DZ & Only JPEG & Difference & $p$ \\
+\midrule
+500  & 21 (21) & 75 (75) & 57 & 3 & $+54$ [$+43$, $+65$] & $6\times10^{-14}$ \\
+1000 & 27 (35) & 84 (93) & 59 & 2 & $+57$ [$+46$, $+67$] & $2\times10^{-15}$ \\
+2000 & 37 (46) & 91 (98) & 57 & 3 & $+54$ [$+43$, $+65$] & $6\times10^{-14}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/fig_convergence.pdf}
-\caption{JPEG~50 attack success against optimization steps (100 images, $16/255$, scored
-through real JPEG~50). Error bars are exact 95\% intervals for the final iterate. Later steps
-continue the stored 500-step arrays.}
+\includegraphics[width=0.66\linewidth]{figures/fig_convergence.pdf}
+\caption{Attack success against optimization steps for each defense (100 images, $16/255$,
+each attack scored through its own real defense). Solid lines are the final iterate with exact 95\%
+intervals, dashed lines best-so-far. Later steps continue the stored 500-step arrays.}
 \label{fig:conv}
 \end{figure}
 
@@ -677,15 +715,20 @@ the lossless pipeline amounts to a resampling and a re-rasterization, which are 
 close to invertible at the scale of the perturbation, whereas JPEG quantizes in the DCT domain
 and discards more information. We did not run an experiment that isolates this explanation,
 so it is a hypothesis. The comparison is also confounded by attack strength. The JPEG~50
-attack ends at a higher loss, its success rate was still rising at 2000 steps, and the two
-attacks use different gradient approximations. For these reasons we make no general claim that
+attack ends at a higher loss, both success rates were still rising at 2000 steps, and the two
+attacks use different gradient approximations. The paired gap did not shrink between 500 and
+2000 steps, but only the JPEG~50 attack was tried with a stronger optimizer. For these reasons we make no general claim that
 JPEG is more robust than CDR, and none in the other direction.
 
 \paragraph{What the convergence result changes.}
 Every adaptive rate is a rate at 500 steps and understates what a longer attack gets. A zero
 under such an attack would not have shown robustness, and the near-zero unaware rates show
-only that the unaware attack is the wrong test. The ranking of the two defenses depends on a
-budget that we capped for compute reasons.
+only that the unaware attack is the wrong test. Longer attacks raised both defenses' rates
+(JPEG~50 21\% to 37\%, Dangerzone 75\% to 91\% on 100 images), and momentum with a decaying step
+raised the JPEG~50 rate from 3 to 12 of 25 images at the same budget. The paired gap between
+the defenses stayed near 55 points over the budgets we ran, which is the one comparison in the
+study that did not move with the attack budget. It is still a comparison of two differently
+built attacks, so it is not a ranking.
 
 \paragraph{Utility.}
 A preprocessing step that protects a model but changes many answers on ordinary inputs has a
@@ -705,8 +748,9 @@ with an attack strong enough to have stopped improving.
 
 \begin{itemize}
 \item \textbf{Unconverged attacks.} All rates are lower bounds on what a stronger attack
-achieves. The Dangerzone convergence arm is incomplete, and the restarts and optimizer variant
-were not scored.
+achieves. Both convergence arms rose through 2000 steps and the rule for an inadequate budget
+fired for both. The restart and optimizer probes cover only the JPEG~50 attack on 25 images, and
+the stronger optimizer was not run against Dangerzone.
 \item \textbf{Unequal attack strength across defenses.} JPEG~50 is attacked through the real
 codec and a straight-through gradient, Dangerzone through a fitted linear surrogate. H2
 compares both defenses and attacks.
@@ -734,11 +778,12 @@ threat models.
 
 Each direction addresses a specific limit above.
 \begin{enumerate}
-\item \textbf{Finish the Dangerzone convergence arm and score the restarts.} This is
-required before any ranking, because the JPEG~50 rate was still rising and the Dangerzone
-trend is unknown.
-\item \textbf{Stronger adaptive optimization.} Longer budgets, random restarts and other
-optimizers, run uninterrupted, to estimate how far the 500-step rates are from converged.
+\item \textbf{Equal-strength attacks on both defenses.} Run the momentum and step-decay
+variant, longer budgets and random restarts against Dangerzone as well as JPEG~50, on the full
+200 images and uninterrupted, until each rate stops rising. This is required before any
+ranking, because every rate we measured was still rising.
+\item \textbf{Stronger adaptive optimization.} Other optimizers and a better gradient estimate
+for the Dangerzone surrogate, to estimate how far the 500-step rates are from converged.
 \item \textbf{Component ablations of the CDR pipeline.} Separate Dangerzone from the PDF
 wrapping and rasterization to test the resampling explanation in Section~\ref{sec:discussion}.
 \item \textbf{More VLMs, datasets and tasks.} A second model and more classes would show
@@ -758,7 +803,7 @@ ignored the defense succeeded on at most 0.5\% of images through either tool, al
 reached 83.5\% with no defense. The defense-aware attacker succeeded on 21\% and 73\% at
 $16/255$ and on 8.5\% and 28\% at $8/255$. Content sanitization does not automatically
 guarantee adversarial robustness. The data do not support a ranking of CDR against JPEG,
-because the attacks differ in strength and the JPEG~50 rate was still rising with more steps,
+because the attacks differ in strength and both success rates were still rising with more steps,
 and they do not bear on whether Dangerzone neutralizes malicious file content. The results
 cover one model, one task and one CDR tool.
 
@@ -768,7 +813,7 @@ Code, configurations, the registration and the analysis scripts are in the proje
 repository. The matched analysis is \texttt{scripts/analyze\_confirmatory.py} with
 \texttt{--controls obl500s\_e16,obl500s\_e08}, writing \texttt{results/confirmatory\_matched};
 the convergence analysis is \texttt{scripts/analyze\_convergence.py}
-(\texttt{results/convergence}); the figures come from
+(\texttt{results/convergence}) and the paired comparison is \texttt{scripts/convergence\_paired.py}; the figures come from
 \texttt{scripts/make\_paper\_final\_figures.py} and \texttt{scripts/make\_paper\_figures.py}.
 The adaptive runs are \texttt{conf\_jpeg50\_e08}, \texttt{conf\_jpeg50\_e16},
 \texttt{conf\_dz\_ll\_e08} and \texttt{conf\_dz\_ll\_e16}, the matched unaware runs

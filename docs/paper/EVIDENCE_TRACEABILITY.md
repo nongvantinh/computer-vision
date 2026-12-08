@@ -12,7 +12,10 @@ Status: V = value checked against the raw result file this session; D = taken fr
 | Cross-defense counts (1/0/0; 12/10/42; 12/3/17; undefended 16, 11) | `results/corrected/exact_match_counts.csv` | | V |
 | Convergence 21/27/37% final, 21/35/46% best; rule fires (+16) | `results/convergence/success_by_step.json`, `decision.json` | `scripts/analyze_convergence.py` | V |
 | 16 lost successes (8 + 8) | `results/convergence/lost_successes.json` | same | V |
-| Dangerzone only 500-step point (75/100); probes not available | `results/convergence/success_by_step.csv`, `probes.json` | same | V |
+| Dangerzone 75/84/87/91% final, 75/93/97/98% best at 500/1000/1500/2000; rule fires (+16) | `results/convergence/success_by_step.json`, `decision.json`, `results/runs/conv_dangerzone_ll_e16_s{1000,2000}/ckpt_results.jsonl` | `scripts/analyze_convergence.py` | V |
+| Dangerzone lost successes 9 + 8 + 6 | `results/convergence/lost_successes.json` | same | V |
+| Paired DZ minus JPEG 50: +54 / +57 / +54 points (500/1000/2000), only-DZ 57/59/57, only-JPEG 3/2/3, McNemar p 6e-14 to 2e-15 | `results/convergence/paired_dz_minus_jpeg.json` | `scripts/convergence_paired.py` | V |
+| Probes: restart 2/25 and 5/25, momentum + step decay 12/25, baseline 3/25 | `results/convergence/probes.json` | `scripts/analyze_convergence.py` | V |
 | Continuation check failed; U1 vs U2 up to 32/255 | `docs/phase3_plan.md` 1.2, `docs/provenance/continuation_validation.json` | | D |
 | Clean accuracy 68.5% (all three), exact 12.5/14.0/13.5, preservation 92.0/93.5 | `results/corrected/clean_task.json` | | V |
 | Surrogate cosine 0.993 / 0.977, identity 0.78; PSNR 48.9 / 48.1 dB | `results/surrogate_check/*.json` (both medians read); PSNR 48.9/48.1 dB confirmed in `docs/phase3_plan.md` | `scripts/fit_dangerzone_surrogate.py` | V / D |

@@ -80,23 +80,27 @@ def main():
     fig.savefig(OUT / "fig_diff_matched.pdf")
     plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(4.6, 3.0))
-    rows = [r for r in conv if r["attack"] == "jpeg50"]
-    steps = [r["step"] for r in rows]
-    fin = [100 * r["rate_final"] for r in rows]
-    best = [100 * r["rate_best"] for r in rows]
-    ci = [cp(r["k_final"], r["n"]) for r in rows]
-    ax.errorbar(steps, fin, yerr=[[f - 100 * c[0] for f, c in zip(fin, ci)], [100 * c[1] - f for f, c in zip(fin, ci)]],
-                fmt="o-", color="#b45309", capsize=3, label="final iterate (95% CI)")
-    ax.plot(steps, best, "s--", color="#374151", label="best so far")
-    for s, f, b in zip(steps, fin, best):
-        ax.annotate(f"{f:.0f}%", (s, f), textcoords="offset points", xytext=(6, -12), fontsize=8, color="#b45309")
-    ax.set_xticks(steps, [f"{s:,}" for s in steps])
+    fig, ax = plt.subplots(figsize=(5.0, 3.9))
+    style = {"jpeg50": ("#b45309", "JPEG 50"), "dangerzone_ll": ("#1d4ed8", "Dangerzone")}
+    for atk, (col, name) in style.items():
+        rows = [r for r in conv if r["attack"] == atk]
+        steps = [r["step"] for r in rows]
+        fin = [100 * r["rate_final"] for r in rows]
+        best = [100 * r["rate_best"] for r in rows]
+        ci = [cp(r["k_final"], r["n"]) for r in rows]
+        ax.errorbar(steps, fin, yerr=[[f - 100 * c[0] for f, c in zip(fin, ci)],
+                                      [100 * c[1] - f for f, c in zip(fin, ci)]],
+                    fmt="o-", color=col, capsize=3, label=f"{name} final iterate (95% CI)")
+        ax.plot(steps, best, "s--", color=col, alpha=0.55, label=f"{name} best so far")
+        for s_, f in zip(steps, fin):
+            ax.annotate(f"{f:.0f}%", (s_, f), textcoords="offset points", xytext=(6, -12),
+                        fontsize=8, color=col)
+    ax.set_xticks([500, 1000, 1500, 2000], ["500", "1,000", "1,500", "2,000"])
     ax.set_xlim(300, 2200)
     ax.set_xlabel("optimization steps")
     ax.set_ylabel("targeted success (%)")
-    ax.set_ylim(0, 70)
-    ax.legend(frameon=False, fontsize=8, loc="upper left")
+    ax.set_ylim(0, 105)
+    ax.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
     fig.tight_layout()
     fig.savefig(OUT / "fig_convergence.pdf")
     plt.close(fig)

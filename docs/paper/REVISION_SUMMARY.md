@@ -23,13 +23,13 @@
 ## Conclusions adjusted
 - H1 is now a matched-budget claim; its direction is unchanged.
 - The 8/255 JPEG effect (+8.5, CI 4.9 to 13.2) is stated as detected but below the 15-point effect.
-- H2 is reported as an observation about two attacks, not a ranking, and the convergence result (JPEG 50 final iterate 21% to 37% from 500 to 2000 steps) is used to explain why.
+- H2 is reported as an observation about two attacks, not a ranking, and the convergence result (final iterate 21% to 37% for JPEG 50 and 75% to 91% for Dangerzone from 500 to 2000 steps; paired gap +54/+57/+54 points) is used to explain why.
 - Clean accuracy is described as accepted-set accuracy defined post hoc.
-- Dangerzone convergence: only the 500-step point exists (75/100), so no claim is made.
+- Dangerzone convergence arm added (real Dangerzone scoring of the 1000/1500/2000 checkpoints), plus the three probe arms (two restarts, momentum + step decay on JPEG 50, 25 images). Table 4 and Figure 6 now cover both defenses; the text says the gap did not move with budget but remains a comparison of unequal attacks.
 - Novelty statement limited to "we found no evaluation", with the search stated as non-exhaustive.
 
 ## Limitations added or sharpened
-Incomplete Dangerzone convergence and unscored restarts; continuation arms not equivalent to uninterrupted runs; post hoc accepted-answer set; unequal attack approximations; internal registration; scope limited to the tested pipelines.
+Stronger optimizer run on JPEG 50 only (25 images, single runs), no equal-strength attacks, rates still rising for both defenses; continuation arms not equivalent to uninterrupted runs; post hoc accepted-answer set; unequal attack approximations; internal registration; scope limited to the tested pipelines.
 
 ## New figures and tables
 - TikZ: Fig. 1 overview, Fig. 2 defense pipelines, Fig. 3 PGD+BPDA iteration.

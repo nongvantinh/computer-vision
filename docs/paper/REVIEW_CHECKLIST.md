@@ -5,10 +5,10 @@ Done by the author of the revision. No independent human reviewer has read it.
 ## Scientific review
 - [x] Matched-budget numbers match `results/confirmatory_matched`.
 - [x] Statistical significance and practical significance separated (8/255 JPEG effect below the 15-point MEI).
-- [x] No ranking claim; H2 tied to unequal attack strength and the convergence result.
+- [x] No ranking claim; H2 tied to unequal attack strength and the convergence result (both defenses still rising; stronger optimizer run on JPEG 50 only).
 - [x] Novelty stated as "we found no", search non-exhaustive.
 - [x] Dangerzone's malware function stated as untested.
-- [x] Dangerzone convergence not claimed beyond 500 steps.
+- [x] Dangerzone convergence reported only as measured (75/84/87/91% final iterate at 500/1000/1500/2000, rule fires); gap to JPEG 50 stated as paired and not as a ranking; probes labelled exploratory (25 images, single runs).
 - [x] Loss tail statistics recomputed from raw attack jobs (values in the paper changed accordingly). G5 and PSNR confirmed in repository provenance documents.
 - [ ] Not re-derived: defended-loss medians and compute hours (repository documents only).
 - [ ] Not run: new experiments. The paper reports the existing results only.
