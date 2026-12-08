@@ -33,3 +33,6 @@ Done by the author of the revision. No independent human reviewer has read it.
 ## Final validation
 - Abstract, Introduction, Results and Conclusion use the same numbers.
 - `paper.tex`/`paper.pdf` are unchanged.
+- [x] References verified against primary pages on 2026-12-08 (`docs/paper/literature_verification.md`); safm49 and zhang2026tokencompression corrected, 23 verified entries added; two items still rest on secondary pages (Holm issue number, Szegedy/Goodfellow venue) and the LLaVA page range differs between Crossref and CVF.
+- [x] Related work states prior art plainly: BPDA and differentiable JPEG attacks on JPEG defenses already exist (Athalye, Shin and Song, Reich), targeted LLaVA hijacking exists (Bailey, Zhao); the contribution is scoped to a deployed sanitization tool used as a preprocessor.
+- [ ] Open (independent review): adapter-only and plain-resample controls, randomized targets, equal-strength converged attacks (registered 2b), transform-robust baseline, second VLM, noise floor, surrogate refit off the evaluation images.

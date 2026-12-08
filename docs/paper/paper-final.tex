@@ -84,7 +84,8 @@ Dangerzone's intended purpose of neutralizing malicious file content.
 \section{Introduction}
 
 A vision-language model (VLM) answers questions about an image. Small, bounded changes to the
-pixels can steer its answer, and the change can be invisible to a person~\cite{qi2024visualaaai}.
+pixels can steer its answer, and the change can be invisible to a person
+\cite{schlarmann2023adversarial,bailey2023imagehijacks,zhao2023evaluating}.
 This is the adversarial-example problem that image classifiers have had for a decade
 \cite{szegedy2014intriguing,goodfellow2015explaining}, now carried over to models that read
 images and write text.
@@ -93,8 +94,9 @@ Deployed systems rarely pass an image to the model untouched. They resize, compr
 re-encode it. Re-encoding as an adversarial defense is a long-standing idea
 \cite{guo2018countering,das2018shield,dziugaite2016study}. Security practice adds another
 candidate, Content Disarm and Reconstruction (CDR): a tool parses a file, keeps only content it
-can validate, and writes a clean file. Published guidance already recommends multimedia CDR
-against prompt injection in agent pipelines~\cite{safm49}.
+can validate, and writes a clean file. A published security guidance document already recommends multimedia
+sanitization against prompt injection in agent pipelines and rates it highly, without an
+evaluation on the page that we read~\cite{safm49}.
 
 Whether such a step protects a model against adversarial pixels depends on the attacker. A
 defense that works against an attacker who ignores it often fails once the attacker optimizes
@@ -141,7 +143,11 @@ Imperceptible perturbations can change a model's output~\cite{szegedy2014intrigu
 Projected gradient descent (PGD) repeatedly steps the input along the sign of the loss
 gradient and projects it back into a small $L_\infty$ ball~\cite{madry2018pgd}. In a
 \emph{targeted} attack the loss pushes the output toward a chosen target. For VLMs, visual
-adversarial examples have been used to jailbreak aligned models~\cite{qi2024visualaaai}.
+adversarial examples have been used to jailbreak aligned models
+\cite{qi2024visualaaai,carlini2023aligned}, to make LLaVA produce an attacker-chosen
+output~\cite{bailey2023imagehijacks}, and to craft targeted images on CLIP and BLIP that transfer to
+other VLMs~\cite{zhao2023evaluating}. Our attack is a standard targeted PGD. We evaluate
+defenses against it and do not propose a new attack.
 
 \paragraph{Adaptive attacks and defense evaluation.}
 Many defenses looked robust only because the attack could not obtain a useful gradient.
@@ -150,33 +156,61 @@ differentiable approximation in the backward pass and keeps the real step in the
 pass~\cite{athalye2018obfuscated}. Later work argues that a defense should be tested against
 attacks built for it and that the attack must be tuned until it stops improving
 \cite{tramer2020adaptive,carlini2019evaluating}. Our design follows this advice, and our
-convergence study (Section~\ref{sec:conv}) shows where we fall short of it.
+convergence study (Section~\ref{sec:conv}) shows where we fall short of it. Guidance for
+defenses that adapt at inference time builds on the same checklist~\cite{croce2022adaptive}.
+BPDA has already been used against JPEG compression and bit-depth reduction in image
+classifiers~\cite{athalye2018obfuscated}, and a differentiable approximation of JPEG inside the
+target model raised attack success on JPEG-based defenses by a large factor
+\cite{shin2017jpegresistant}; later work models JPEG more closely in a differentiable
+form~\cite{reich2024diffjpeg}. Our JPEG~50 result is therefore a replication of this approach in
+a VLM setting with a targeted output goal, not a new method.
 
 \paragraph{Input transformation defenses.}
 Re-encoding an image can remove small perturbations. JPEG compression and other input
 transformations were proposed against adversarial images
 \cite{guo2018countering,das2018shield,dziugaite2016study}. SHIELD~\cite{das2018shield}
 combines JPEG compression with randomization and with retraining the model on compressed
-images. We use only a fixed JPEG quality of 50 as a baseline, not the SHIELD system.
+images. We use only a fixed JPEG quality of 50 as a baseline, not the SHIELD system. The
+reported results for such defenses were mostly gray-box or black-box~\cite{guo2018countering},
+and adaptive attacks later reduced the accuracy of the defense of Guo et~al. to zero in the
+setting of Athalye et~al.~\cite{athalye2018obfuscated}. Preprocessing steps are also an attack
+surface themselves, as image-scaling attacks show~\cite{xiao2019camouflage,quiring2020scaling}.
 
 \paragraph{Related robustness studies.}
 Attacks on compression-based purification of classifiers show that the attack design needs
 care~\cite{raber2025keepitreal}, and recent work studies how visual token compression inside a
 VLM changes its robustness~\cite{zhang2026tokencompression}. The latter concerns compression
 inside the model, not a preprocessing step before it.
+Generative purification~\cite{samangouei2018defensegan,nie2022diffpure} was attacked with
+adaptive methods and is sensitive to attack design~\cite{lee2023robustpurification}.
+Purification and test-time defenses built for VLMs and CLIP have appeared
+\cite{fu2026diffcap,zhang2025f3,liu2026directional}, as has an adversarially fine-tuned CLIP
+encoder for VLMs~\cite{schlarmann2024robustclip}. These are designed or trained defenses. We
+evaluate a fixed, off-the-shelf sanitization tool and make no comparison with them.
+
+\paragraph{Prompt injection through images.}
+Instructions can reach a model through its inputs~\cite{greshake2023indirect}, including
+instructions encoded in image perturbations~\cite{bagdasaryan2023abusing} and typographic
+prompts that jailbreak VLMs~\cite{gong2025figstep}. Re-rendering pixels does not remove text
+that is drawn in the image, because the glyphs are the content. We study pixel perturbations
+only and do not evaluate CDR as a control for typographic or other prompt injection.
 
 \paragraph{Content Disarm and Reconstruction.}
 CDR removes active or unknown content from a file and rebuilds it from validated parts.
-Open Image CDR applies the idea to image files~\cite{belkind2023openimagecdr}. Dangerzone
-converts a potentially dangerous document to pixels inside a sandbox and rebuilds a safe
-PDF~\cite{dangerzone}. Its goal is to protect the reader from malicious file content. We use
-it as an image preprocessor and measure only one side effect.
+Open Image CDR applies the idea to image files~\cite{belkind2023openimagecdr}, and a study of
+polyglot files uses an image CDR tool~\cite{koch2024polyglot}. Dangerzone converts a
+potentially dangerous document to pixels inside a sandbox and rebuilds a safe
+PDF~\cite{dangerzone,dangerzonerepo}. Its goal is to protect the reader from malicious file
+content, and it accepts documents and images. Feeding it an image to protect a VLM from
+adversarial pixels is our adaptation, not its intended use. We measure only one side effect.
 
 \paragraph{Research gap.}
 Adaptive evaluation is an accepted practice, and both JPEG-based defenses and image CDR have
 been studied. In the papers we read, we did not find an evaluation of a deployed CDR tool
 under a defense-aware attack on a VLM. This statement is limited to the sources we opened and
-is not a claim that no such work exists. Our contribution is the empirical measurement for
+is not a claim that no such work exists. Purification and test-time defenses for VLMs have
+been evaluated~\cite{fu2026diffcap,zhang2025f3}, so the statement applies only to a deployed
+sanitization tool used as a preprocessor. Our contribution is the empirical measurement for
 this case, not a new attack or a new defense.
 
 % ======================================================================
