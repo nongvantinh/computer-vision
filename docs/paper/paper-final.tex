@@ -69,14 +69,12 @@ JPEG step of its own. We compare a defense-unaware and a defense-aware attacker 
 exact-match success rule. At $\epsilon=16/255$ the defense-unaware attack succeeds on 0\% of the
 images through JPEG~50 and 0.5\% through Dangerzone, even though it reaches 83.5\% with no
 defense. The defense-aware attack succeeds on 21\% and 73\%. At $8/255$ the rates are 0\% and
-0.5\% against 8.5\% and 28\%. All six pre-registered paired tests reject after Holm correction,
-but the 8.5-point JPEG effect at $8/255$ is below the 15-point effect we set as relevant.
-Dangerzone was easier to attack than JPEG~50 under these attacks, yet the two attacks are not
-equally strong. On a 100-image subset both success rates rose between 500 and 2000 steps, JPEG~50
-from 21\% to 37\% and Dangerzone from 75\% to 91\%, while the paired gap stayed near 55 points.
-A momentum variant of the JPEG~50 attack reached 12 of 25 images against 3 of 25 for the
-constant-step update. Because every adaptive rate is still rising, we do not rank the
-defenses. The results show
+0.5\% against 8.5\% and 28\%. Treating the images as independent, all six pre-specified
+paired tests reject after Holm correction. The images fall into 20 classes with one target each,
+so we repeat the tests with classes as the unit: five of the six differences hold, and the
+8.5-point JPEG~50 effect at $8/255$, which comes from 4 classes, does not. The two attacks are
+not equally strong. On a 100-image subset both success rates still rose between 500 and 2000
+steps (JPEG~50 21\% to 37\%, Dangerzone 75\% to 91\%), so we do not rank the defenses. The results show
 that file sanitization does not by itself guarantee adversarial robustness. They cover one
 model, one target rule, 20 ImageNet classes and one CDR tool, and they do not speak to
 Dangerzone's intended purpose of neutralizing malicious file content.
@@ -112,8 +110,9 @@ defense-unaware attacker, given the same number of optimization steps, does not?
 \item \textbf{H2.} Under defense-aware attack, does the success rate through Dangerzone differ
 from the rate through JPEG~50?
 \end{itemize}
-Both hypotheses and the analysis were registered before any adaptive result existed
-(Appendix~\ref{app:prereg}).
+The hypotheses, sample size, tests and multiplicity correction were specified in an internal
+registration before any adaptive result existed. The success metric, the step budget and the
+unaware control were amended afterwards (Appendices~\ref{app:prereg} and~\ref{app:dev}).
 
 CDR, JPEG, PGD and BPDA are existing techniques, and Dangerzone is an existing tool. We
 contribute the following.
@@ -123,8 +122,8 @@ adversarial images, and scores them through the real defense, including a lossle
 lets Dangerzone process an image without an extra JPEG step (Sections~\ref{sec:framework} and
 \ref{sec:impl}).
 \item \textbf{A matched-budget comparison} of defense-aware and defense-unaware attackers,
-paired over 200 images, with exact-match scoring, six pre-registered tests and stated effect
-sizes (Section~\ref{sec:results}).
+paired over 200 images, with exact-match scoring, six pre-specified tests, a class-level
+robustness analysis and stated effect sizes (Section~\ref{sec:results}).
 \item \textbf{Findings and checks that bear on interpretation}: a surrogate validation, a
 convergence study for both defenses, and the detection and correction of three confounds that
 changed earlier numbers (Sections~\ref{sec:results} and \ref{sec:issues}).
@@ -465,7 +464,14 @@ Newcombe intervals for paired differences~\cite{newcombe1998}, and Holm correcti
 six registered tests at $\alpha=0.05$~\cite{holm1979}. The minimum effect of interest is 15
 percentage points. With $N=200$ and a discordant rate of 0.3 the simulated power for such a
 difference is 0.89, and differences below about 10 points cannot be resolved. The analysis
-plan was registered before any adaptive result (Appendix~\ref{app:prereg}).
+plan was specified before any adaptive result; the metric and budget were amended afterwards
+(Appendix~\ref{app:prereg}). The 200 images come from 20 classes with ten images each, and each
+class has one fixed target, so images within a class are not independent and class and target
+are confounded. We therefore also report, for each of the six comparisons, a bootstrap that
+resamples classes with their images (10,000 draws, seed 1234) and an exact sign test on the
+per-class rate differences, Holm-corrected over the six. The sign test has a floor of $2/2^m$
+for $m$ classes with a nonzero difference. We call the image-level tests the pre-specified
+analysis and the class-level tests the robustness analysis.
 
 % ======================================================================
 \section{Results}
@@ -493,13 +499,21 @@ attack (Section~\ref{sec:issues}).
 defense-unaware attack is strong without a defense, 68 of 200 images (34\%) at $8/255$ and 167
 of 200 (83.5\%) at $16/255$, yet it succeeds on at most 1 of 200 images through either
 defense. The defense-aware attack succeeds on 8.5\% and 21\% of the images through JPEG~50 and on 28\% and 73\%
-through Dangerzone. All four differences are significant after Holm correction, and the
-discordant pairs run in one direction: for example 145 images flip to success through
-Dangerzone at $16/255$ and none flip the other way. \emph{Interpretation.} A defense-unaware
+through Dangerzone. At the image level all four differences are significant after Holm
+correction, and the discordant pairs run in one direction: for example 145 images flip to
+success through Dangerzone at $16/255$ and none flip the other way. With classes as the unit
+(Table~\ref{tab:cluster}) the three larger effects keep a nonzero interval and a significant
+sign test, while the JPEG~50 effect at $8/255$ is carried by 4 of 20 classes (sign test
+$p=0.12$) although its class-bootstrap interval still excludes zero. Success is also
+concentrated: JPEG~50 under the aware attack has no success in 16 of 20 classes at $8/255$
+and in 10 of 20 at $16/255$, whereas Dangerzone has successes in 15 and 20 classes. \emph{Interpretation.} A defense-unaware
 attack at the same budget does not show these defenses to be safe, because its
 near-zero rate does not come from weak optimization. \emph{Limit.} The JPEG~50 difference at
-$8/255$, +8.5 points with a 95\% interval of 4.9 to 13.2, is detected but lies below the
-15-point effect the study was powered to resolve. The other five effects exceed it.
+$8/255$, +8.5 points with a 95\% interval of 4.9 to 13.2, is detected at the image level but
+lies below the 15-point effect the study was powered to resolve, and it does not survive the
+class-level test. The other five effects exceed 15 points. Because each class has a single
+target, we cannot separate a class effect from a target effect, and randomized targets are
+needed to do so.
 
 \begin{table}[t]
 \centering
@@ -515,9 +529,32 @@ the unaware attack. $p_{\mathrm{Holm}}$ is over the six registered tests.}
 Defense & $\epsilon$ & Unaware & Aware & Diff. (pts) & $b/c$ & $p_{\mathrm{Holm}}$ \\
 \midrule
 JPEG 50    & 8/255  & 0/200 (0\%)    & 17/200 (8.5\%)   & 8.5 [4.9, 13.2]   & 17/0   & $1.5\times10^{-5}$ \\
-Dangerzone & 8/255  & 1/200 (0.5\%)  & 56/200 (28\%)    & 27.5 [21.5, 34.1] & 55/0   & $2.2\times10^{-16}$ \\
-JPEG 50    & 16/255 & 0/200 (0\%)    & 42/200 (21\%)    & 21.0 [15.6, 27.2] & 42/0   & $1.4\times10^{-12}$ \\
-Dangerzone & 16/255 & 1/200 (0.5\%)  & 146/200 (73\%)   & 72.5 [65.7, 78.2] & 145/0  & $2.7\times10^{-43}$ \\
+Dangerzone & 8/255  & 1/200 (0.5\%)  & 56/200 (28\%)    & 27.5 [21.5, 34.1] & 55/0   & $<10^{-6}$ \\
+JPEG 50    & 16/255 & 0/200 (0\%)    & 42/200 (21\%)    & 21.0 [15.6, 27.2] & 42/0   & $<10^{-6}$ \\
+Dangerzone & 16/255 & 1/200 (0.5\%)  & 146/200 (73\%)   & 72.5 [65.7, 78.2] & 145/0  & $<10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Class-level robustness analysis of the six comparisons (\texttt{results/clustered}).
+Difference in points with a bootstrap over the 20 classes (95\% interval). Classes: number of
+classes where the first condition is higher / lower / tied. $p$: exact sign test on per-class
+rate differences, Holm over the six (floor $2/2^m$ for $m$ untied classes).}
+\label{tab:cluster}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccc}
+\toprule
+Comparison & $\epsilon$ & Diff. [95\% CI] & Classes $>/</=$ & $p_{\mathrm{Holm}}$ & Classes $>0$ \\
+\midrule
+JPEG 50, aware $-$ unaware    & 8/255  & 8.5 [1.5, 17.5]   & 4 / 0 / 16  & 0.12 & 4 vs 0 \\
+Dangerzone, aware $-$ unaware & 8/255  & 27.5 [16.5, 39.5] & 15 / 0 / 5  & $2\times10^{-4}$ & 15 vs 1 \\
+Dangerzone $-$ JPEG 50 (aware) & 8/255 & 19.5 [11.0, 28.5] & 14 / 0 / 6  & $4\times10^{-4}$ & 15 vs 4 \\
+JPEG 50, aware $-$ unaware    & 16/255 & 21.0 [10.0, 33.5] & 10 / 0 / 10 & $4\times10^{-3}$ & 10 vs 0 \\
+Dangerzone, aware $-$ unaware & 16/255 & 72.5 [62.0, 82.0] & 20 / 0 / 0  & $1\times10^{-5}$ & 20 vs 1 \\
+Dangerzone $-$ JPEG 50 (aware) & 16/255 & 52.0 [41.5, 62.5] & 20 / 0 / 0  & $1\times10^{-5}$ & 20 vs 10 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -754,6 +791,15 @@ the stronger optimizer was not run against Dangerzone.
 \item \textbf{Unequal attack strength across defenses.} JPEG~50 is attacked through the real
 codec and a straight-through gradient, Dangerzone through a fitted linear surrogate. H2
 compares both defenses and attacks.
+\item \textbf{Clustered data and confounded targets.} The 200 images are 10 from each of 20
+classes, and each class has one fixed target (the next class in sorted order), so class and
+target cannot be separated. Success is concentrated in a few classes, which is why the JPEG~50
+effect at $8/255$ fails the class-level test. Randomized targets crossed with class and more
+classes would remove this.
+\item \textbf{Dangerzone as a resampler.} Our surrogate describes Dangerzone's image path as a
+chain of resamplings and a colour matrix. We did not run the adapter-only and plain-resample
+controls that separate Dangerzone itself from that path, so the results are about this tool used
+as an image preprocessor and do not support a statement about CDR as a class.
 \item \textbf{One model, one task, one CDR tool.} One 4-bit VLM, one benign targeted task, 20
 ImageNet classes. We did not run a second VLM, a typographic or prompt-injection attack, ICDR
 (its code needs a commercial library and did not build), or other CDR products. The adaptive
@@ -842,11 +888,11 @@ screen preceded the confirmatory runs and was exploratory.
 Comparison & $\epsilon$ & Diff. (pts) & 95\% CI & $b/c$ & $p_{\mathrm{Holm}}$ \\
 \midrule
 JPEG 50, aware $-$ unaware   & 8/255  & 8.5  & [4.9, 13.2]   & 17/0   & $1.5\times10^{-5}$ \\
-Dangerzone, aware $-$ unaware & 8/255  & 27.5 & [21.5, 34.1]  & 55/0   & $2.2\times10^{-16}$ \\
-Dangerzone $-$ JPEG 50 (aware) & 8/255 & 19.5 & [13.6, 25.7]  & 42/3   & $1.7\times10^{-9}$ \\
-JPEG 50, aware $-$ unaware   & 16/255 & 21.0 & [15.6, 27.2]  & 42/0   & $1.4\times10^{-12}$ \\
-Dangerzone, aware $-$ unaware & 16/255 & 72.5 & [65.7, 78.2]  & 145/0  & $2.7\times10^{-43}$ \\
-Dangerzone $-$ JPEG 50 (aware) & 16/255 & 52.0 & [44.1, 58.7] & 107/3  & $1.7\times10^{-27}$ \\
+Dangerzone, aware $-$ unaware & 8/255  & 27.5 & [21.5, 34.1]  & 55/0   & $<10^{-6}$ \\
+Dangerzone $-$ JPEG 50 (aware) & 8/255 & 19.5 & [13.6, 25.7]  & 42/3   & $<10^{-6}$ \\
+JPEG 50, aware $-$ unaware   & 16/255 & 21.0 & [15.6, 27.2]  & 42/0   & $<10^{-6}$ \\
+Dangerzone, aware $-$ unaware & 16/255 & 72.5 & [65.7, 78.2]  & 145/0  & $<10^{-6}$ \\
+Dangerzone $-$ JPEG 50 (aware) & 16/255 & 52.0 & [44.1, 58.7] & 107/3  & $<10^{-6}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -937,6 +983,12 @@ adaptive runs for compute reasons.
 conditions were chosen after the screen. The legacy adapter was not run at $N=200$.
 \item The matched-budget control was added after the first confirmatory results and replaced
 the 200-step comparison as the primary analysis. The original comparison is kept as secondary.
+\item The registered success rule was the substring match. The reported analysis uses exact
+normalized match, which was adopted after results and lowers the rates (53 historical
+successes do not survive it).
+\item The class-level robustness analysis (Table~\ref{tab:cluster}) was added after an
+independent review pointed out that the 200 images are clustered by class. It was not in the
+registration.
 \end{itemize}
 
 \printbibliography

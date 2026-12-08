@@ -27,3 +27,5 @@ Status: V = value checked against the raw result file this session; D = taken fr
 | Power 0.89 at N=200, discordant 0.3 | `docs/phase2_preregistration.md` | `scripts/power_analysis.py` | D |
 | Compute (12 to 15 min per image, ~180 + ~80 GPU hours) | `docs/phase3_plan.md` (about 7 minutes per image per 300 steps), project notes on Colab T4 throughput | | D |
 | Example image and rule | `scripts/select_example_image.py` (run, 94 candidates) | same | V |
+| Class-level analysis of the six tests: JPEG 50 at 8/255 carried by 4 of 20 classes, sign p 0.12 (Holm 0.12); the other five Holm-adjusted sign p from 4e-3 to 1e-5; class-bootstrap CIs | `results/clustered/clustered.json` | `scripts/analyze_clustered.py` | V |
+| Independent review, recomputed numbers matching the paper | `docs/paper/independent_review_2026-12.md` | reviewer agent, raw files | V |
