@@ -576,6 +576,62 @@ def stage_conv_dz():
             push(rid)
 
 
+# --- equal-strength arm (docs/phase3_plan.md section 2b, registered before any run) ----------
+# Momentum 0.9 with a linearly decaying step, 500 steps, 16/255, seed 1234, applied to both
+# defenses on the 100-image convergence subset. The 25 JPEG-50 images already exist
+# (conv_jpeg50_e16_mom); the other runs are listed here in the order they are executed
+# (the 25-image Dangerzone run first, because it settles the first question soonest).
+STRONG_RUNS = (   # (run id, defense attacked through, manifest, images)
+    ("strong_dz_ll_e16_m25", "dangerzone_ll", "configs/conv_25.json", 25),
+    ("strong_jpeg50_e16_m75", "jpeg50", "configs/conv_75.json", 75),
+    ("strong_dz_ll_e16_m75", "dangerzone_ll", "configs/conv_75.json", 75),
+)
+
+
+def stage_strong():
+    """GPU attacks of the equal-strength arm (resumable; run again until complete)."""
+    for rid, adaptive, manifest, n in STRONG_RUNS:
+        if _attack_done(rid, n=n):
+            print(f"strong: {rid} already complete, skipped", flush=True)
+            continue
+        pull_npy(rid)
+        sh(f"python scripts/run_experiment.py --run-id {rid} --runs-base {LOCAL_RUNS} "
+           f"--manifest {manifest} --adaptive-defense {adaptive} "
+           f"--epsilon {CONV_EPS} --steps {CONV_STEPS_0} --attack-seed 1234 "
+           f"--momentum 0.9 --step-decay --defenses {CONV_DEFENSES} "
+           f"--experiment-id {rid} --max-hours {SESSION_HOURS}", cwd=PROJECT)
+        push(rid)
+        if not _attack_done(rid, n=n):
+            print(f"strong: {rid} still incomplete; run the notebook again to resume",
+                  flush=True)
+            return
+
+
+def stage_strong_dz():
+    """Real-Dangerzone scoring of the equal-strength Dangerzone runs, after the local sanitize."""
+    for rid, adaptive, _, n in STRONG_RUNS:
+        if adaptive != "dangerzone_ll" or not _attack_done(rid, n=n):
+            continue
+        try:
+            scored = sum(1 for l in open(f"{DRIVE_RUNS}/{rid}/defense_results.jsonl")
+                         if '"defense": "dangerzone_ll"' in l and '"error": null' in l)
+        except OSError:
+            scored = 0
+        if scored >= n:
+            print(f"strong_dz: {rid} already scored through real Dangerzone, skipped", flush=True)
+            continue
+        n_pngs = len(list(Path(f"{DRIVE_RUNS}/{rid}/dz_ll").glob("*__adv.png"))) \
+            if os.path.isdir(f"{DRIVE_RUNS}/{rid}/dz_ll") else 0
+        if n_pngs < n:
+            print(f"strong_dz: {rid} has {n_pngs} sanitized images on Drive, expects {n}; "
+                  f"skipped (agent runs the local sanitize first)", flush=True)
+            continue
+        pull(rid)
+        sh(f"python scripts/dangerzone_finalize.py --run {LOCAL_RUNS}/{rid} "
+           f"--variant lossless --dz-dir {DRIVE_RUNS}/{rid}/dz_ll", cwd=PROJECT)
+        push(rid)
+
+
 def stage_analysis():
     pull(RUN_ID)
     sh(f"python scripts/run_analysis.py --run {LOCAL_RUNS}/{RUN_ID}", cwd=PROJECT)
@@ -589,7 +645,8 @@ STAGES = {"controls": stage_controls, "dz_answers": stage_dz_answers, "pilot": s
           "conf": stage_conf, "conf_eval": stage_conf_eval, "conf_dz": stage_conf_dz,
           "cont_validate": stage_cont_validate, "obl": stage_obl, "obl_scratch": stage_obl_scratch,
           "obl_dz": stage_obl_dz, "conv": stage_conv, "conv_eval": stage_conv_eval,
-          "conv_probe": stage_conv_probe, "conv_dz": stage_conv_dz}
+          "conv_probe": stage_conv_probe, "conv_dz": stage_conv_dz,
+          "strong": stage_strong, "strong_dz": stage_strong_dz}
 
 todo = [s.strip() for s in STAGE.split(",") if s.strip()]
 bad = [s for s in todo if s not in STAGES]

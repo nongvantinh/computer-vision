@@ -28,8 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "results/runs/conf_jpeg50_e16/dataset_manifest.json"
 OUT100 = ROOT / "configs/conv_100.json"
 OUT25 = ROOT / "configs/conv_25.json"
+OUT75 = ROOT / "configs/conv_75.json"
 RULE_100 = ("5 per class: for each class in sorted wnid order, permute the class's 10 "
             "samples with default_rng(4321) and take the first 5")
+RULE_75 = ("the 75 images of conv_100 that are not in conv_25, in conv_100 order (added 2026-12-08 for the equal-strength arm, phase3_plan.md 2b)")
 RULE_25 = ("continue the same rng, permute the 100 selected ids and take the first 25")
 
 
@@ -46,6 +48,11 @@ def build(src: dict) -> tuple[list, list]:
     perm = rng.permutation(len(picked))[:25]
     probe = [picked[i] for i in perm]
     return picked, probe
+
+
+def rest(picked: list, probe: list) -> list:
+    have = {s["image_id"] for s in probe}
+    return [s for s in picked if s["image_id"] not in have]
 
 
 def wrap(src: dict, samples: list, n: int, rule: str) -> dict:
@@ -70,7 +77,8 @@ def main() -> int:
 
     if args.check:
         ok = True
-        for path, samples, rule in ((OUT100, picked, RULE_100), (OUT25, probe, RULE_25)):
+        for path, samples, rule in ((OUT100, picked, RULE_100), (OUT25, probe, RULE_25),
+                                    (OUT75, rest(picked, probe), RULE_75)):
             have = json.loads(path.read_text())
             want = wrap(src, samples, len(samples), rule)
             if have != want:
@@ -81,6 +89,7 @@ def main() -> int:
 
     OUT100.write_text(json.dumps(wrap(src, picked, 100, RULE_100), indent=1))
     OUT25.write_text(json.dumps(wrap(src, probe, 25, RULE_25), indent=1))
+    OUT75.write_text(json.dumps(wrap(src, rest(picked, probe), 75, RULE_75), indent=1))
     print(f"wrote {OUT100.relative_to(ROOT)} ({len(picked)} samples) and "
           f"{OUT25.relative_to(ROOT)} ({len(probe)} samples)")
     return 0

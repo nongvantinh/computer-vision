@@ -166,6 +166,48 @@ continuations are about 127 GPU hours, checkpoint scoring about 7, the probe arm
 seen so far (about 4.5 usable hours), the campaign is several weeks of operator sessions;
 it was chosen over the 50-image descope on 2026-11-21.
 
+## 2b. Equal-strength arm (registered 2026-12-08, before any run of it)
+
+Motivation. The convergence arm (section 2) showed that both adaptive attacks are still
+improving at 2000 steps and that the constant-step sign update is not the strongest optimizer
+(momentum 0.9 with a linearly decaying step reached 12 of 25 images through JPEG 50 against 3
+of 25 for the constant step, same 500 steps and seed). The paired Dangerzone-minus-JPEG 50
+difference (+54, +57, +54 points at 500, 1000, 2000 steps) compares two attacks that are
+tuned differently. This arm applies the same stronger optimizer to both defenses.
+
+Design. Fixed, on the 100-image convergence subset, 16/255 only: momentum 0.9, step size
+1/255 decaying linearly to zero, 500 steps, random start, seed 1234, adaptive through each
+defense exactly as in the confirmatory runs (JPEG 50 through the real codec with the
+straight-through backward, Dangerzone through the fitted linear surrogate in both passes).
+The JPEG 50 result on the first 25 images already exists (`conv_jpeg50_e16_mom`) and is
+reused unchanged; the other 75 images (`configs/conv_75.json`, the rest of conv_100) are new
+runs `strong_jpeg50_e16_m75`. Dangerzone is run on the same 25 (`strong_dz_ll_e16_m25`)
+and on the 75 (`strong_dz_ll_e16_m75`). Final-iterate images are scored through the real
+defense (real JPEG 50; real Dangerzone with the lossless adapter after a local sanitize).
+Metric: exact normalized match.
+
+Primary estimand: the paired difference in final-iterate success, Dangerzone minus JPEG 50,
+on the 100 images (exact McNemar, percentile bootstrap 95% interval, 10,000 resamples,
+seed 1234). Secondary: each defense's rate and its change from the constant-step 500-step
+confirmatory rate on the same images (paired), and the 25-image Dangerzone result alone,
+reported first because it finishes first.
+
+Decision rules, fixed now, no outcome preferred. (a) If the interval excludes zero and the
+absolute difference is at least the 15-point minimum effect, the paper states that under
+the stronger optimizer applied to both, Dangerzone was broken more often (or less often,
+by sign) than JPEG 50 on these 100 images, in addition to the confirmatory result, and
+keeps the caveat that the two attacks still use different gradient approximations.
+(b) If the difference lies inside plus or minus 15 points, or its interval includes zero,
+the paper reports no ordering for this arm. (c) A sign reversal against the confirmatory
+direction is reported as found and the abstract and conclusion are rewritten around it.
+No other optimizer settings are tried after seeing results; any later variant is a new,
+separately registered arm. Stopping: all four runs complete; a partial result (for example
+only the 25-image Dangerzone run) is reported as partial and not combined.
+
+Cost (12.5 GPU minutes per image per 500 steps, measured): 25 + 75 + 75 = 175 attacks,
+about 36 GPU hours, about 8 sessions at the 4.5 usable hours seen so far. Local sanitize of
+100 Dangerzone final images is about 15 minutes.
+
 ## 3. What does Dangerzone itself contribute (after 2)
 
 Conditions on the same images and budgets, adaptive through each, scored on real output pixels:
