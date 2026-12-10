@@ -607,6 +607,31 @@ def stage_strong():
             return
 
 
+ADAPTER_RUNS = (   # (run id, manifest, images): docs/phase3_plan.md section 3b
+    ("strong_ao_ll_e16_m25", "configs/conv_25.json", 25),
+    ("strong_ao_ll_e16_m75", "configs/conv_75.json", 75),
+)
+
+
+def stage_adapter():
+    """Equal-strength attack through the adapter without Dangerzone (scored by the real adapter)."""
+    for rid, manifest, n in ADAPTER_RUNS:
+        if _attack_done(rid, n=n):
+            print(f"adapter: {rid} already complete, skipped", flush=True)
+            continue
+        pull_npy(rid)
+        sh(f"python scripts/run_experiment.py --run-id {rid} --runs-base {LOCAL_RUNS} "
+           f"--manifest {manifest} --adaptive-defense adapter_only_ll "
+           f"--epsilon {CONV_EPS} --steps {CONV_STEPS_0} --attack-seed 1234 "
+           f"--momentum 0.9 --step-decay --defenses D0,adapter_only_ll,jpeg50 "
+           f"--experiment-id {rid} --max-hours {SESSION_HOURS}", cwd=PROJECT)
+        push(rid)
+        if not _attack_done(rid, n=n):
+            print(f"adapter: {rid} still incomplete; run the notebook again to resume",
+                  flush=True)
+            return
+
+
 def stage_strong_dz():
     """Real-Dangerzone scoring of the equal-strength Dangerzone runs, after the local sanitize."""
     for rid, adaptive, _, n in STRONG_RUNS:
@@ -646,7 +671,8 @@ STAGES = {"controls": stage_controls, "dz_answers": stage_dz_answers, "pilot": s
           "cont_validate": stage_cont_validate, "obl": stage_obl, "obl_scratch": stage_obl_scratch,
           "obl_dz": stage_obl_dz, "conv": stage_conv, "conv_eval": stage_conv_eval,
           "conv_probe": stage_conv_probe, "conv_dz": stage_conv_dz,
-          "strong": stage_strong, "strong_dz": stage_strong_dz}
+          "strong": stage_strong, "strong_dz": stage_strong_dz,
+          "adapter": stage_adapter}
 
 todo = [s.strip() for s in STAGE.split(",") if s.strip()]
 bad = [s for s in todo if s not in STAGES]

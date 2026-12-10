@@ -32,14 +32,14 @@ from src.experiment.store import load_adv_image  # noqa: E402
 from src.utils.resume import sanitize_id  # noqa: E402
 
 
-def load_pairs(lay: RunLayout, variant: str):
+def load_pairs(lay: RunLayout, variant: str, pairs_dir=None):
     """[(kind, image_id, eps, input_to_R, real_output)] as float32 HxWx3 in [0,1].
 
     `input_to_R` is what enters the resampling stage: the 8-bit image for the lossless
     adapter, or its JPEG-75 round trip for the legacy adapter (the JPEG is handled by
     the JPEG surrogate, not fitted here).
     """
-    dz = lay.root / ("dz" if variant == "jpeg" else "dz_ll")
+    dz = Path(pairs_dir) if pairs_dir else lay.root / ("dz" if variant == "jpeg" else "dz_ll")
     pairs = []
     jpeg = JpegDefense(75)
 
@@ -131,9 +131,11 @@ def main() -> int:
     ap.add_argument("--steps", type=int, default=3000)
     ap.add_argument("--seed", type=int, default=1234)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--pairs-dir", default=None,
+                    help="directory of real (clean/adv) outputs, e.g. from make_adapter_pairs.py")
     args = ap.parse_args()
     lay = RunLayout(Path(args.run))
-    pairs = load_pairs(lay, args.variant)
+    pairs = load_pairs(lay, args.variant, args.pairs_dir)
     print(f"{len(pairs)} (input, real-Dangerzone-output) pairs, variant={args.variant}")
     B, C, b, tr, te, forward = fit(pairs, args.band, args.steps, args.seed)
     rep = {"variant": args.variant, "band": args.band, "steps": args.steps,

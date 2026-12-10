@@ -219,6 +219,28 @@ images cannot resolve (power calculation before running). Question: does Dangerz
 measurable benefit beyond the transformations its pipeline needs? A zero or negative answer is a
 result.
 
+## 3b. Adapter-only arm (registered 2026-12-10, before any run of it)
+
+Question: does Dangerzone give any measurable benefit beyond the transformations its adapter
+needs (PDF wrap, 150 dpi raster, Lanczos resize)? Design: the equal-strength attack of section 2b
+(momentum 0.9, step 1/255 decaying linearly to zero, 500 steps, 16/255, seed 1234) run through
+`adapter_only_ll`, on the same 100 images (conv_25 + conv_75), scored through the real adapter
+(`pdftoppm` pipeline, lossless embed) and through the other in-repo defenses. The adaptive
+gradient uses a banded linear surrogate fitted to real adapter outputs the same way as the
+Dangerzone one (held-out PSNR gate 40 dB). If the gate fails, the arm is not run and the failure
+is reported. Primary estimand: paired Dangerzone minus adapter-only success on the 100 images
+(Dangerzone from `strong_dz_ll_e16_m25/75`; exact McNemar, bootstrap 10,000 resamples, seed 1234).
+Rules fixed in advance: (a) interval above 0 and difference at least 15 points: Dangerzone adds
+a measurable benefit beyond the adapter on this subset. (b) interval includes 0 or |difference|
+below 15 points: no measurable benefit beyond the adapter is shown (not a proof of equivalence;
+Dangerzone is at 98%, so the arm can only resolve a benefit if the adapter-only rate is clearly
+lower). (c) adapter-only above Dangerzone by 15 points or more with the interval below 0: reported
+as found. Partial runs are flagged and not combined. The attack uses the surrogate for the
+adapter, which is a different build from the real-codec JPEG attack; the comparison of interest is
+adapter-only against Dangerzone, both through fitted linear surrogates. Cost about 21 GPU hours.
+Deferred (not registered here): plain-resample control, randomized targets, EOT baseline, second
+VLM; each gets its own registration before it runs.
+
 ## 4. Surrogate validation (partly done)
 
 Three separate properties. Forward fidelity: held-out PSNR 48.9 dB clean and 48.1 dB adversarial.

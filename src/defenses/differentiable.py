@@ -241,6 +241,7 @@ def build_adaptive_defense(name: str, surrogate_dir: Path | None = None):
     jpegQ          real Pillow forward + differentiable JPEG backward (BPDA)
     dangerzone_ll  fitted resampling surrogate (lossless adapter)
     dangerzone     JPEG 75 (real forward, BPDA) followed by the fitted surrogate
+    adapter_only_ll  fitted resampling surrogate of the adapter without Dangerzone (control)
     """
     d = Path(surrogate_dir) if surrogate_dir else SURROGATE_DIR
     n = name.lower()
@@ -251,6 +252,10 @@ def build_adaptive_defense(name: str, surrogate_dir: Path | None = None):
     if n == "dangerzone_ll":
         s = FittedLinearSurrogate(d / "dangerzone_lossless.npz")
         s.name = "dangerzone_ll"
+        return s
+    if n == "adapter_only_ll":
+        s = FittedLinearSurrogate(d / "adapter_only_lossless.npz")
+        s.name = "adapter_only_ll"
         return s
     if n == "dangerzone":
         c = ChainedDefense(DifferentiableJpeg(75),
