@@ -59,7 +59,7 @@ def main() -> int:
                          "(e.g. configs/screen_50.json)")
     ap.add_argument("--adaptive-defense", default=None,
                     help="defense-aware attack: PGD optimizes through this defense "
-                         "(jpeg50, jpeg90, dangerzone, dangerzone_ll, adapter_only_ll)")
+                         "(jpeg50, jpeg90, dangerzone, dangerzone_ll, adapter_only_ll, resample_only)")
     ap.add_argument("--experiment-id", default=None,
                     help="label stored in config.json meta (e.g. controls_v1)")
     ap.add_argument("--defenses", default=None,

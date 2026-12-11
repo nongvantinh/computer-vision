@@ -27,10 +27,12 @@ def main() -> int:
     ap.add_argument("--run", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--defense", default="adapter_only_ll",
+                    help="real in-repo defense whose outputs are the fit targets")
     a = ap.parse_args()
     lay, out = RunLayout(Path(a.run)), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    d = build_defense("adapter_only_ll")
+    d = build_defense(a.defense)
     rows = [json.loads(l) for l in lay.attack_results.open() if l.strip()]
     if a.limit:
         rows = rows[: a.limit]

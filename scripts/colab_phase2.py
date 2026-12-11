@@ -632,6 +632,23 @@ def stage_adapter():
             return
 
 
+def stage_resample():
+    """Full-strength attack through the plain Lanczos resample (docs/phase3_plan.md section 3c)."""
+    rid = "strong_rs_e16"
+    if _attack_done(rid, n=100):
+        print(f"resample: {rid} already complete, skipped", flush=True)
+        return
+    pull_npy(rid)
+    sh(f"python scripts/run_experiment.py --run-id {rid} --runs-base {LOCAL_RUNS} "
+       f"--manifest configs/conv_100.json --adaptive-defense resample_only "
+       f"--epsilon {CONV_EPS} --steps {CONV_STEPS_0} --attack-seed 1234 "
+       f"--momentum 0.9 --step-decay --defenses D0,resample_only,adapter_only_ll,jpeg50 "
+       f"--experiment-id {rid} --max-hours {SESSION_HOURS}", cwd=PROJECT)
+    push(rid)
+    if not _attack_done(rid, n=100):
+        print(f"resample: {rid} still incomplete; run the notebook again to resume", flush=True)
+
+
 def stage_strong_dz():
     """Real-Dangerzone scoring of the equal-strength Dangerzone runs, after the local sanitize."""
     for rid, adaptive, _, n in STRONG_RUNS:
@@ -672,7 +689,7 @@ STAGES = {"controls": stage_controls, "dz_answers": stage_dz_answers, "pilot": s
           "obl_dz": stage_obl_dz, "conv": stage_conv, "conv_eval": stage_conv_eval,
           "conv_probe": stage_conv_probe, "conv_dz": stage_conv_dz,
           "strong": stage_strong, "strong_dz": stage_strong_dz,
-          "adapter": stage_adapter}
+          "adapter": stage_adapter, "resample": stage_resample}
 
 todo = [s.strip() for s in STAGE.split(",") if s.strip()]
 bad = [s for s in todo if s not in STAGES]

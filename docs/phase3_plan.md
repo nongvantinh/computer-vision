@@ -241,6 +241,27 @@ adapter-only against Dangerzone, both through fitted linear surrogates. Cost abo
 Deferred (not registered here): plain-resample control, randomized targets, EOT baseline, second
 VLM; each gets its own registration before it runs.
 
+## 3c. Plain-resample arm (registered 2026-12-11, before any run of it)
+
+Question: is the Dangerzone-to-JPEG 50 gap carried by the resampling step alone, or by the PDF
+wrap and rasterization of the adapter? Design: the full-strength attack of section 2b (momentum
+0.9, step 1/255 decaying linearly to zero, 500 steps, 16/255, seed 1234), unchanged, run through
+`resample_only` (Lanczos up by the adapter scale and back, no PDF) on the same 100 images
+(`configs/conv_100.json`), scored through the real `resample_only` and the other in-repo
+defenses. The gradient uses a banded linear surrogate fitted to real `resample_only` outputs
+the same way as the other surrogates (pairs from `full_200`, held-out PSNR gate 40 dB; if the
+gate fails the arm is not run and the failure is reported). The attack is not weakened in any
+way, so the arm can only show the attack reaching the same ceiling or not. Primary estimands,
+paired on the 100 images (exact McNemar, bootstrap 10,000, seed 1234): resample-only minus
+adapter-only (adapter-only from `strong_ao_ll_e16_m25/75`) and resample-only minus JPEG 50.
+Rules fixed in advance: (a) resample-only minus adapter-only interval above 0 and at least 15
+points, or below 0 and at most -15: the PDF wrap and rasterization change the attack rate and
+the direction is reported; (b) interval includes 0 or |difference| below 15: the resampling step
+alone reproduces the adapter result on this attack (ceiling caveat: the adapter is at 98%).
+(c) The same rule is applied to resample-only minus JPEG 50 (a: gap of 15 points or more with
+the interval excluding 0 is attributed to resampling in general). Partial runs are flagged, not
+combined. Cost about 21 GPU hours.
+
 ## 4. Surrogate validation (partly done)
 
 Three separate properties. Forward fidelity: held-out PSNR 48.9 dB clean and 48.1 dB adversarial.

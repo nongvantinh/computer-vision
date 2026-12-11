@@ -1,0 +1,45 @@
+{
+ "variant": "lossless",
+ "band": 8,
+ "steps": 4000,
+ "seed": 1234,
+ "n_pairs": 800,
+ "n_train": 600,
+ "n_heldout": 200,
+ "train": {
+  "clean": {
+   "n": 150,
+   "psnr_db_mean": 55.78669012415531,
+   "psnr_db_min": 52.43928592380353,
+   "ssim_mean": 0.999592934335287,
+   "max_abs_diff_levels_mean": 6.59333335796992,
+   "psnr_input_vs_real_db_mean": 47.5074036902975
+  },
+  "adv": {
+   "n": 450,
+   "psnr_db_mean": 53.66035145227813,
+   "psnr_db_min": 52.25078780239306,
+   "ssim_mean": 0.9994876913553654,
+   "max_abs_diff_levels_mean": 7.015555574099223,
+   "psnr_input_vs_real_db_mean": 42.474045422652765
+  }
+ },
+ "heldout": {
+  "clean": {
+   "n": 50,
+   "psnr_db_mean": 56.061651303668825,
+   "psnr_db_min": 51.32160463951644,
+   "ssim_mean": 0.9995977097226125,
+   "max_abs_diff_levels_mean": 6.940000150203705,
+   "psnr_input_vs_real_db_mean": 46.90239752887293
+  },
+  "adv": {
+   "n": 150,
+   "psnr_db_mean": 53.5954809289099,
+   "psnr_db_min": 51.53120442109354,
+   "ssim_mean": 0.9994431556985028,
+   "max_abs_diff_levels_mean": 7.573333336512248,
+   "psnr_input_vs_real_db_mean": 42.24823450443779
+  }
+ }
+}

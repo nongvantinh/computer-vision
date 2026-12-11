@@ -14,3 +14,13 @@ def test_adapter_surrogate_shape_and_gradient():
     assert y.shape == x.shape
     y.sum().backward()
     assert torch.isfinite(x.grad).all() and x.grad.abs().sum() > 0
+
+
+def test_resample_surrogate_shape_and_gradient():
+    d = build_adaptive_defense("resample_only")
+    assert d.name == "resample_only"
+    x = torch.rand(1, 3, 336, 336, requires_grad=True)
+    y = d(x)
+    assert y.shape == x.shape
+    y.sum().backward()
+    assert torch.isfinite(x.grad).all() and x.grad.abs().sum() > 0

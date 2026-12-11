@@ -253,6 +253,10 @@ def build_adaptive_defense(name: str, surrogate_dir: Path | None = None):
         s = FittedLinearSurrogate(d / "dangerzone_lossless.npz")
         s.name = "dangerzone_ll"
         return s
+    if n == "resample_only":
+        s = FittedLinearSurrogate(d / "resample_only.npz")
+        s.name = "resample_only"
+        return s
     if n == "adapter_only_ll":
         s = FittedLinearSurrogate(d / "adapter_only_lossless.npz")
         s.name = "adapter_only_ll"
