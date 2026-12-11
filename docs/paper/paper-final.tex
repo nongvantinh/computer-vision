@@ -47,7 +47,7 @@
   lane/.style={font=\footnotesize\bfseries, anchor=east},
 }
 
-\title{\vspace{-2.2em}\textbf{Defense-Aware Attacks on Content Disarm and Reconstruction
+\title{\vspace{-2.2em}\textbf{Defense-Aware Attacks on the Dangerzone Image Pipeline
 and JPEG as Defenses for a Vision-Language Model}}
 \author{Nông Văn Tình}
 \date{Advanced Computer Vision (ACV / MCS) \\ \today}
@@ -76,7 +76,9 @@ so we repeat the tests with classes as the unit: five of the six differences hol
 converged. On a 100-image subset both success rates still rose between 500 and 2000 steps (JPEG~50
 21\% to 37\%, Dangerzone 75\% to 91\%). With a stronger optimizer on the same subset JPEG~50
 reaches 48\% and Dangerzone 98\%, a paired gap of 50 points (interval 40 to 60), so Dangerzone
-was broken more often, with the caveats that the attacks are built differently and not converged. The results show
+was broken more often, with the caveats that the attacks are built differently and not converged.
+The same attack through the Dangerzone adapter without Dangerzone also reaches 98\%, with the same
+result on every image, so we do not show a benefit of Dangerzone beyond its adapter. The results show
 that file sanitization does not by itself guarantee adversarial robustness. They cover one
 model, one target rule, 20 ImageNet classes and one CDR tool, and they do not speak to
 Dangerzone's intended purpose of neutralizing malicious file content.
@@ -692,6 +694,24 @@ is at 98\%, close to the ceiling, and JPEG~50 may still rise with more steps. Th
 Table~\ref{tab:cluster} and no class-level test was run on it. It supports the direction of the
 ordering on this subset. It does not give a converged rate for either defense.
 
+\paragraph{Adapter-only arm.}
+\emph{Question.} Does Dangerzone itself add protection beyond the transformations its adapter
+needs (PDF wrap, 150 dpi raster, Lanczos resize)? \emph{Design.} Registered before any run
+(deviation log): the equal-strength attack on the same 100 images, crafted through a banded linear
+surrogate of the adapter without Dangerzone (held-out PSNR 50.1 dB clean and 51.5 dB
+adversarial, against a 40 dB gate) and scored through the real adapter pipeline. The primary
+estimand is the paired Dangerzone-minus-adapter-only difference. \emph{Observation.} The attack
+reaches 98 of 100 images through the adapter alone, the same count as through Dangerzone, and the
+two arms agree on every image (paired difference $0$ points, interval $[0,0]$, no discordant
+pairs). The adapter alone is $+50$ points above JPEG~50 on the same images (interval $[+40,+60]$).
+The adversarial images of the two arms are different files from independent runs.
+\emph{Interpretation.} By the registered rule no benefit of Dangerzone beyond its adapter was
+shown. The gap to JPEG~50 is carried by the PDF-to-raster-to-resize path, which Dangerzone
+shares with the adapter. \emph{Limit.} Both rates are at 98\%, so the arm can show that Dangerzone
+adds nothing against this attack but cannot rank the two under a weaker one. The result is one seed
+on 100 images, it is not a proof of equivalence, and it covers this surrogate-based attack only.
+The plain-resample control was not run.
+
 \begin{table}[t]
 \centering
 \caption{Convergence arm: targeted success at $16/255$ on the same 100 images, exact match, each
@@ -857,9 +877,10 @@ target cannot be separated. Success is concentrated in a few classes, which is w
 effect at $8/255$ fails the class-level test. Randomized targets crossed with class and more
 classes would remove this.
 \item \textbf{Dangerzone as a resampler.} Our surrogate describes Dangerzone's image path as a
-chain of resamplings and a colour matrix. We did not run the adapter-only and plain-resample
-controls that separate Dangerzone itself from that path, so the results are about this tool used
-as an image preprocessor and do not support a statement about CDR as a class.
+chain of resamplings and a colour matrix. The adapter-only arm (Section~\ref{sec:conv}) reached the same
+98\% as Dangerzone with no discordant image, so the Dangerzone results are about the adapter's
+PDF-raster-resize path and not shown to depend on Dangerzone's own sanitization. We did not run
+a plain-resample control, and the results do not support a statement about CDR as a class.
 \item \textbf{One model, one task, one CDR tool.} One 4-bit VLM, one benign targeted task, 20
 ImageNet classes. We did not run a second VLM, a typographic or prompt-injection attack, ICDR
 (its code needs a commercial library and did not build), or other CDR products. The adaptive
@@ -890,8 +911,8 @@ budgets and random restarts, uninterrupted, until each rate stops rising. This i
 ranking, because every rate we measured was still rising.
 \item \textbf{Stronger adaptive optimization.} Other optimizers and a better gradient estimate
 for the Dangerzone surrogate, to estimate how far the 500-step rates are from converged.
-\item \textbf{Component ablations of the CDR pipeline.} Separate Dangerzone from the PDF
-wrapping and rasterization to test the resampling explanation in Section~\ref{sec:discussion}.
+\item \textbf{Component ablations of the CDR pipeline.} The adapter-only arm is done. Add a
+plain-resample control and a weaker attack that does not saturate, so the two paths can be ranked.
 \item \textbf{More VLMs, datasets and tasks.} A second model and more classes would show
 whether the pattern holds beyond LLaVA-1.5-7B and these 20 classes.
 \item \textbf{More CDR tools.} A second tool would test whether the result is specific to
