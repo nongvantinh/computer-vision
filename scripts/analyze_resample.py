@@ -1,13 +1,13 @@
 #!/usr/bin/env python
 """Plain-resample arm (docs/phase3_plan.md section 3c). Read-only.
 
-    python scripts/analyze_adapter.py [--runs results/runs] [--out results/adapter]
+    python scripts/analyze_resample.py [--runs results/runs] [--out results/resample]
 
-Paired Dangerzone minus adapter-only success on the 100-image convergence subset, both attacked
-with the equal-strength optimizer (momentum 0.9, decaying step, 500 steps, 16/255) through their
-own fitted surrogate and scored through the real defense (Dangerzone, or the real adapter
-pipeline). Exact McNemar, percentile bootstrap 95% interval (10,000, seed 1234), registered
-rules a/b/c. A partial result is flagged and never padded.
+Paired resample-only minus adapter-only and resample-only minus JPEG 50 success on the
+100-image convergence subset. Each arm uses the equal-strength optimizer (momentum 0.9,
+decaying step, 500 steps, 16/255) and is scored through its real defense. Exact McNemar,
+percentile bootstrap 95% intervals (10,000, seed 1234), and the registered rules in
+docs/phase3_plan.md section 3c apply. A partial result is flagged and never padded.
 """
 import argparse
 import json
@@ -51,7 +51,7 @@ def main() -> int:
     rep["paired_rs_minus_ao"] = p = paired(rs, ao, ids)
     rep["paired_rs_minus_jpeg50"] = q = paired(rs, jp, ids)
     rep["paired_rs_minus_dz"] = paired(rs, dz, ids)
-    rep["complete"] = bool(p and p["n"] == len(ids))
+    rep["complete"] = bool(p and q and p["n"] == len(ids) and q["n"] == len(ids))
 
     def rule(t, a_, b_):
         if t is None:
@@ -63,9 +63,12 @@ def main() -> int:
             return f"a: {a_} below {b_} by >= MEI, interval below 0"
         return f"b: no difference between {a_} and {b_} shown (interval includes 0 or |diff| < MEI)"
 
-    flag = "" if rep["complete"] else f" [PARTIAL: {p['n'] if p else 0} of {len(ids)}]"
-    rep["decision_vs_adapter"] = rule(p, "resample-only", "adapter-only") + flag
-    rep["decision_vs_jpeg50"] = rule(q, "resample-only", "JPEG 50") + flag
+    adapter_n = p["n"] if p else 0
+    jpeg_n = q["n"] if q else 0
+    adapter_flag = "" if adapter_n == len(ids) else f" [PARTIAL: {adapter_n} of {len(ids)}]"
+    jpeg_flag = "" if jpeg_n == len(ids) else f" [PARTIAL: {jpeg_n} of {len(ids)}]"
+    rep["decision_vs_adapter"] = rule(p, "resample-only", "adapter-only") + adapter_flag
+    rep["decision_vs_jpeg50"] = rule(q, "resample-only", "JPEG 50") + jpeg_flag
     (out / "resample.json").write_text(json.dumps(rep, indent=1))
     for nm in ("resample_only", "adapter_only_ll", "dangerzone_ll", "jpeg50"):
         r = rep[nm]
