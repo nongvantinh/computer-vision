@@ -15,6 +15,7 @@ Status: V = value checked against the raw result file this session; D = taken fr
 | Dangerzone 75/84/87/91% final, 75/93/97/98% best at 500/1000/1500/2000; rule fires (+16) | `results/convergence/success_by_step.json`, `decision.json`, `results/runs/conv_dangerzone_ll_e16_s{1000,2000}/ckpt_results.jsonl` | `scripts/analyze_convergence.py` | V |
 | Dangerzone lost successes 9 + 8 + 6 | `results/convergence/lost_successes.json` | same | V |
 | Paired DZ minus JPEG 50: +54 / +57 / +54 points (500/1000/2000), only-DZ 57/59/57, only-JPEG 3/2/3, McNemar p 6e-14 to 2e-15 | `results/convergence/paired_dz_minus_jpeg.json` | `scripts/convergence_paired.py` | V |
+| Plain-resample arm: 97/100, adapter and Dangerzone 98/100, JPEG 50 48/100; paired resample minus adapter -1 point (CI -5 to +2, discordant 1/2, p=1); minus JPEG 50 +49 (CI +39 to +59, discordant 51/2, p=3.2e-13) | `results/runs/strong_rs_e16/defense_results.jsonl`, `results/resample/resample.json` | `scripts/analyze_resample.py`; counts and exact p independently recomputed from raw answers | V |
 | Probes: restart 2/25 and 5/25, momentum + step decay 12/25, baseline 3/25 | `results/convergence/probes.json` | `scripts/analyze_convergence.py` | V |
 | Continuation check failed; U1 vs U2 up to 32/255 | `docs/phase3_plan.md` 1.2, `docs/provenance/continuation_validation.json` | | D |
 | Clean accuracy 68.5% (all three), exact 12.5/14.0/13.5, preservation 92.0/93.5 | `results/corrected/clean_task.json` | | V |
@@ -22,8 +23,9 @@ Status: V = value checked against the raw result file this session; D = taken fr
 | Loss tail drops (21.9, 14.7, 9.2, 2.3%) and final loss (0.41, 1.55, 2.74, 4.53) | `results/runs/conf_*/jobs/attack/*.json` | `scripts/loss_tail_stats.py` | V (recomputed; replaces the old 17.7/13.6/7.8/1.9, whose definition could not be reproduced) |
 | Defended-loss medians (0.43 vs 5.0 etc.) | old `paper.tex` | | D (not re-derived) |
 | G5 gate 96.8% (581/600), 39 rows, 561/561 | `docs/provenance/g5_provenance.md` | | V |
-| 186 tests, checksums for 21 runs | `docs/PROGRESS.md`, `docs/provenance/raw_checksums.json` | | D |
+| 194 tests, checksums for 22 runs | `pytest --collect-only -q`, `pytest -q`, `docs/provenance/raw_checksums.json` | | V |
 | Implementation list | `src/`, `scripts/` file names | | S |
+| Model ID and 4-bit settings recorded, immutable Hub revision absent | `results/runs/strong_rs_e16/config.json`, `model_info.json`; `src/models/llava.py` | | V |
 | Power 0.89 at N=200, discordant 0.3 | `docs/phase2_preregistration.md` | `scripts/power_analysis.py` | D |
 | Compute (12 to 15 min per image, ~180 + ~80 GPU hours) | `docs/phase3_plan.md` (about 7 minutes per image per 300 steps), project notes on Colab T4 throughput | | D |
 | Example image and rule | `scripts/select_example_image.py` (run, 94 candidates) | same | V |

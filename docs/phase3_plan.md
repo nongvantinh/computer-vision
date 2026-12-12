@@ -17,9 +17,10 @@ preferred. A null, a reversal, or an inconclusive outcome is reported as found.
 | Read-only analysis scripts, raw-data checksums | done | `ensure_derived`, `scripts/checksum_runs.py`, `docs/provenance/raw_checksums.json` |
 | Surrogate directional check (attack directions) | done | `scripts/surrogate_directional_check.py` |
 | Continuation-equivalence check | done, failed (section 1.2) | `scripts/validate_continuation.py`, stage `cont_validate` |
-| 500-step oblivious control, both budgets | attacks and standard defenses done; Dangerzone scoring pending | runs `obl500s_e16`, `obl500s_e08`, stage `obl_dz` |
-| Convergence and best-so-far study | designed below | section 2 |
-| Adapter-only adaptive ablation | designed below | section 3 |
+| 500-step oblivious control, both budgets | done | runs `obl500s_e16`, `obl500s_e08`, stage `obl_dz` |
+| Convergence and best-so-far study | done | section 2 |
+| Adapter-only adaptive ablation | done | section 3b |
+| Plain-resample adaptive ablation | done | section 3c, `results/resample/resample.json` |
 | Second VLM, mechanism, utility frontier, literature | later | sections 5 to 7 |
 
 ### Corrected numbers (exact normalized match; historical substring in brackets)
@@ -262,6 +263,20 @@ alone reproduces the adapter result on this attack (ceiling caveat: the adapter 
 the interval excluding 0 is attributed to resampling in general). Partial runs are flagged, not
 combined. Cost about 21 GPU hours.
 
+**Outcome (2026-12-13).** The surrogate passed the 40 dB gate: held-out PSNR was 56.1 dB
+on clean images and 53.6 dB on adversarial images. The run finished 100/100 attacks and
+400/400 defense evaluations with no failures. Exact-match success through real
+resample-only output was 97/100, against 98/100 for adapter-only and Dangerzone and
+48/100 for JPEG 50 on the same images. Resample-only minus adapter-only was -1 point
+(95% bootstrap interval [-5, +2], one image only for resample-only, two only for the
+adapter, exact McNemar p=1). Rule (b) applies: no difference is shown, with both rates
+near the ceiling. Resample-only minus JPEG 50 was +49 points ([+39, +59], 51 and two
+discordant images, p=3.2e-13), meeting rule (c). The high attack rate does not require
+the adapter's PDF wrap and rasterization in this setup. Different gradient
+approximations and the near-ceiling rates still limit attribution of the gap to any
+single operation. The stored analysis is `results/resample/resample.json`; its input
+is `results/runs/strong_rs_e16`.
+
 ## 4. Surrogate validation (partly done)
 
 Three separate properties. Forward fidelity: held-out PSNR 48.9 dB clean and 48.1 dB adversarial.
@@ -297,10 +312,11 @@ tradeoffs). Two 2026 papers named in the review are unverified and are not cited
 
 ## 8. Reproducibility
 
-Raw files of every run are checksummed (`scripts/checksum_runs.py`); analysis scripts do not write to
+Raw files of 22 recorded runs are checksummed (`scripts/checksum_runs.py`); analysis scripts do not write to
 run directories (`ensure_derived`, regression test `tests/test_read_only_analysis.py`). Every table in
 the paper is produced by a script from stored predictions. Environment: Colab T4, `environment.json`
-per run, model revision and 4-bit settings in `config.json` and `model_info.json`.
+per run, model identifier and 4-bit settings in `config.json` and `model_info.json`. The exact
+Hugging Face model revision was not captured for the historical runs, including `strong_rs_e16`.
 
 ## 9. GPU plan
 

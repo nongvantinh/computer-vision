@@ -269,3 +269,22 @@ Momentum 0.9 + linear step decay, 500 steps, 16/255, 100 images, both defenses a
 
 ## 2026-12-11 Adapter-only arm complete (registered in docs/phase3_plan.md 3b)
 Equal-strength attack (momentum 0.9, decaying step, 500 steps, 16/255, 100 images) through a fitted surrogate of the Dangerzone adapter WITHOUT Dangerzone (held-out PSNR 50.1/51.5 dB, gate 40), scored through the real adapter pipeline. Adapter-only 98/100, Dangerzone 98/100, no discordant image (paired diff 0, CI [0,0], p=1); adapter-only minus JPEG 50 +50 pts [+40,+60]. Rule (b): no benefit beyond the adapter shown (ceiling caveat: both 98%). Adversarial images differ between arms (distinct hashes). Output results/adapter/adapter.json via scripts/analyze_adapter.py. Paper: new Adapter-only paragraph in 7.5, limitations, future work, abstract; title changed to name the Dangerzone image pipeline. Colab runtime released. Remaining reviewer items (plain resample, randomized targets, EOT, second VLM) not started.
+
+## 2026-12-13 Plain-resample arm complete (registered in docs/phase3_plan.md 3c)
+
+The 100-image, 16/255 attack used the same momentum and step schedule as the equal-strength
+arms. Its fitted surrogate passed the 40 dB gate (held-out PSNR 56.1 dB clean, 53.6 dB
+adversarial). The run finished 100 attacks and 400 defense evaluations with zero failures,
+and Colab released its T4. Exact-match success through real resampling was 97/100, against
+98/100 for adapter-only and Dangerzone and 48/100 for JPEG 50. Paired resample-only minus
+adapter-only: -1 point, 95% bootstrap interval [-5, +2], one and two discordant images,
+exact McNemar p=1. Paired resample-only minus JPEG 50: +49 points, interval [+39, +59],
+51 and two discordant images, p=3.2e-13. Registered rule (b) applies against the adapter;
+rule (c) applies against JPEG 50. Plain resampling reaches the same near-ceiling rate
+without the PDF path under this attack. Separate gradient approximations and the ceiling
+limit attribution of the JPEG gap. The raw run is `results/runs/strong_rs_e16`; the analysis
+is `results/resample/resample.json` from `scripts/analyze_resample.py`. The paper and
+evidence traceability were updated. The full raw run was copied from Drive and added to
+the checksum ledger (22 recorded runs); all 194 local tests pass. Remaining review work
+includes randomized targets,
+an attack below the ceiling, an EOT baseline, a second VLM and a repeated-scoring noise floor.
