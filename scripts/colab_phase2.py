@@ -148,19 +148,21 @@ def start_sync():
     threading.Thread(target=_sync_loop, daemon=True).start()
 
 
-def setup():
+def setup(*, qwen_only=False):
     if os.path.exists(PROJECT + "/.git"):
         sh(f"git -C {PROJECT} fetch --all -q && git -C {PROJECT} checkout {BRANCH} -q && "
            f"git -C {PROJECT} pull --ff-only -q", check=True)
     else:
         sh(f"git clone -q --branch {BRANCH} {REPO_URL} {PROJECT}", check=True)
     sh(f"git -C {PROJECT} rev-parse HEAD")
-    sh("pip -q install transformers accelerate bitsandbytes scipy matplotlib pyyaml pillow",
+    transformer_pkg = "transformers==4.53.2" if qwen_only else "transformers"
+    sh(f"pip -q install {transformer_pkg} accelerate bitsandbytes scipy matplotlib pyyaml pillow",
        check=True)
     sh("which pdftoppm >/dev/null || (apt-get -qq update && apt-get -qq install -y poppler-utils)")
     sh("python scripts/fetch_imagenette.py --out data/imagenet/val", cwd=PROJECT, check=True)
     sh("python scripts/build_dataset.py --config configs/experiment.yaml", cwd=PROJECT, check=True)
-    sh("python scripts/test_llava.py", cwd=PROJECT)          # checkpoint 1
+    if not qwen_only:
+        sh("python scripts/test_llava.py", cwd=PROJECT)          # checkpoint 1
 
 
 def pull(run_id):   # Drive -> local (small files only)
@@ -649,6 +651,30 @@ def stage_resample():
         print(f"resample: {rid} still incomplete; run the notebook again to resume", flush=True)
 
 
+def stage_qwen_smoke():
+    """Short second-model path check before spending hours on an attack."""
+    rid = "qwen_smoke_e16"
+    def complete():
+        try:
+            s = json.load(open(f"{DRIVE_RUNS}/{rid}/summary.json"))
+            return (s["n_attack_jobs"] == 2 and s["n_defense_ok"] == 4
+                    and s["n_defense_failed"] == 0)
+        except (OSError, ValueError, KeyError):
+            return False
+    if complete():
+        print(f"qwen_smoke: {rid} already complete, skipped", flush=True)
+        return
+    pull_npy(rid)
+    sh(f"python scripts/run_experiment.py --config configs/qwen2_vl.yaml "
+       f"--run-id {rid} --runs-base {LOCAL_RUNS} --limit 2 "
+       f"--adaptive-defense jpeg50 --epsilon {CONV_EPS} --steps 2 "
+       f"--attack-seed 1234 --defenses D0,jpeg50 "
+       f"--experiment-id {rid} --max-hours {SESSION_HOURS}", cwd=PROJECT, check=True)
+    push(rid)
+    if not complete():
+        raise SystemExit(f"qwen_smoke: {rid} did not finish all attack and defense jobs")
+
+
 def stage_strong_dz():
     """Real-Dangerzone scoring of the equal-strength Dangerzone runs, after the local sanitize."""
     for rid, adaptive, _, n in STRONG_RUNS:
@@ -689,13 +715,14 @@ STAGES = {"controls": stage_controls, "dz_answers": stage_dz_answers, "pilot": s
           "obl_dz": stage_obl_dz, "conv": stage_conv, "conv_eval": stage_conv_eval,
           "conv_probe": stage_conv_probe, "conv_dz": stage_conv_dz,
           "strong": stage_strong, "strong_dz": stage_strong_dz,
-          "adapter": stage_adapter, "resample": stage_resample}
+          "adapter": stage_adapter, "resample": stage_resample,
+          "qwen_smoke": stage_qwen_smoke}
 
 todo = [s.strip() for s in STAGE.split(",") if s.strip()]
 bad = [s for s in todo if s not in STAGES]
 if bad:
     raise SystemExit(f"unknown STAGE {bad}; choose from {sorted(STAGES)}")
-setup()
+setup(qwen_only=all(s.startswith("qwen_") for s in todo))
 start_sync()
 for name in todo:
     print(f"=== STAGE START: {name}", flush=True)

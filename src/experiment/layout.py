@@ -104,7 +104,8 @@ def _git_commit() -> str:
 
 def _model_info(cfg: dict) -> dict:
     m = cfg.get("model", {})
-    return {"model_id": m.get("model_id"), "dtype": m.get("dtype"),
+    return {"model_id": m.get("model_id"), "revision": m.get("revision"),
+            "dtype": m.get("dtype"),
             "load_in_4bit": m.get("load_in_4bit", False),
             "gradient_checkpointing": m.get("gradient_checkpointing", True),
             "device": m.get("device"),

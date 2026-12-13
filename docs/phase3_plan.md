@@ -296,6 +296,18 @@ success, real-defense scoring, model-specific preprocessing, attack strength cal
 (steps to reach a stable loss on a 20-image pilot) and reported. The central comparisons are
 replicated, not the whole grid. Disagreement between models is investigated and reported.
 
+**Preflight registered 2026-12-13, before the second-model run.** Use
+`Qwen/Qwen2-VL-2B-Instruct` at revision
+`1860c46f12b7449d0f5b426a7474ab715342bc65`, fp16, on the same stored 336-pixel
+images. The first Colab stage (`qwen_smoke`) runs two images at 16/255, two PGD steps
+through JPEG 50 and scores both images through D0 and real JPEG 50. This is a path check,
+not a success-rate estimate. It passes only with two attack jobs, four successful
+defense jobs, finite nonzero attack gradients and no out-of-memory error. The local
+preprocessing test must match the official processor's 576-patch layout. After this
+check, calibrate the attack on 20 fixed images before launching the second-model
+comparison. The preflight and calibration results do not enter the paper's six-test
+family.
+
 ## 6. Mechanism and utility
 
 Clean accuracy (done above), clean-answer preservation, PSNR and SSIM, perturbation residuals,

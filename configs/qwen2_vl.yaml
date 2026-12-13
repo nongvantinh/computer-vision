@@ -1,0 +1,26 @@
+# Second-model check (docs/phase3_plan.md section 5).
+# The same stored 336-pixel inputs and 200-image manifest as the LLaVA study.
+seed: 1234
+
+model:
+  model_id: Qwen/Qwen2-VL-2B-Instruct
+  revision: 1860c46f12b7449d0f5b426a7474ab715342bc65
+  device: cuda
+  dtype: float16
+  gradient_checkpointing: true
+  load_in_4bit: false
+
+dataset:
+  imagenet_val_dir: data/imagenet/val
+  manifest: configs/dataset_200.json
+  class_index_cache: configs/imagenet_class_index.json
+  n_classes: 20
+  per_class: 10
+  image_size: 336
+
+defenses:
+  - D0
+  - jpeg50
+
+evaluation:
+  max_new_tokens: 16

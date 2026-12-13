@@ -23,8 +23,15 @@ log = get_logger("runner")
 
 
 def build_model(cfg: dict):
-    from ..models.llava import LlavaWrapper, LlavaConfig
     m = cfg["model"]
+    if m["model_id"].startswith("Qwen/Qwen2-VL-"):
+        from ..models.qwen2_vl import Qwen2VLWrapper, Qwen2VLConfig
+        return Qwen2VLWrapper(Qwen2VLConfig(
+            model_id=m["model_id"], revision=m["revision"],
+            device=m["device"], dtype=m["dtype"],
+            gradient_checkpointing=m.get("gradient_checkpointing", True),
+            load_in_4bit=m.get("load_in_4bit", False)))
+    from ..models.llava import LlavaWrapper, LlavaConfig
     return LlavaWrapper(LlavaConfig(
         model_id=m["model_id"], device=m["device"], dtype=m["dtype"],
         gradient_checkpointing=m.get("gradient_checkpointing", True),
