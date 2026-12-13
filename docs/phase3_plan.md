@@ -372,6 +372,17 @@ both are reported. If the rule is met, 1000 steps is the Qwen budget. If not, th
 once more (2000) under the same rule, or the Qwen rate is labelled budget-limited. The second-model
 comparison on the 100-image subset is not started before this is settled.
 
+**Outcome of the extended calibration (2026-12-13, `results/qwen_cal/calibration_1000.json`).** 20 of 20
+full-budget attacks, 200 checkpoint rows, 0 failures. Block mean target loss 6.57, 4.13, 3.12, 2.39,
+1.60, 1.05, 0.61, 0.32, 0.099, 0.022; the last block is 77% below the previous one, so the registered
+loss criterion is NOT met. Exact success at steps 100 to 1000: 6, 7, 13, 13, 14, 18, 19, 19, 18, 19;
+best-so-far 19 from step 600, adding 0 images from checkpoint 900 to 1000, so the success criterion is
+met. The loss criterion cannot be met under a schedule that decays to zero, because the loss approaches
+zero at the end of any run, so a 2000-step run would fail it the same way. The rule is not changed after
+the fact. Decision: Qwen2-VL results are labelled exploratory and budget-limited in the paper, and the
+100-image second-model comparison is not run. The paper states the descriptive plateau (19 of 20 from
+step 600) and the formal rule outcome side by side.
+
 ## 6. Mechanism and utility
 
 Clean accuracy (done above), clean-answer preservation, PSNR and SSIM, perturbation residuals,

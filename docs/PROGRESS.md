@@ -302,3 +302,6 @@ JPEG 50 calibration is running to choose the second-model attack budget.
 
 ## 2026-12-13 Qwen2-VL calibration complete
 20 images, JPEG 50, 500 steps, 16/255, momentum plus decaying step, 100-step checkpoints, 0 failures. Block mean target loss 6.70, 4.13, 2.58, 1.43, 0.47 (last 100 steps 67% below the previous 100). Exact success 6, 10, 12, 19, 17 of 20 at steps 100 to 500 (best-so-far 19 from step 400). Registered stability rule not met, so the second-model budget must be extended or its rate labelled budget-limited (phase3_plan section 5). Colab runtime released by the notebook; the stage log is now copied to Drive every minute.
+
+## 2026-12-13 Qwen2-VL extended calibration (1000 steps)
+20 images, JPEG 50, 16/255, 1000 steps, 0 failures. Exact success 6, 7, 13, 13, 14, 18, 19, 19, 18, 19 of 20 at steps 100 to 1000 (best-so-far 19 from step 600, +0 from 900 to 1000). Last-block loss 0.022, 77% below the previous block, so the registered loss criterion is not met (it cannot be under a schedule that decays to zero). Rule left unchanged; Qwen reported as exploratory and budget-limited, second-model comparison not run.
