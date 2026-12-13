@@ -308,6 +308,16 @@ check, calibrate the attack on 20 fixed images before launching the second-model
 comparison. The preflight and calibration results do not enter the paper's six-test
 family.
 
+**Preflight outcome (2026-12-13).** The two-image T4 check passed: two attack jobs,
+four real-defense jobs, no failures, finite nonzero attack gradients and bounded
+stored perturbations. Its run is `results/runs/qwen_smoke_e16`. The run used a
+two-step attack only to test the code path, so its success rate is not analyzed.
+The next stage uses `configs/qwen_cal_20.json`, the first image from each class
+in the fixed 100-image subset. It runs 500 steps through JPEG 50 at 16/255 with
+momentum 0.9, a decaying step and saved 100-step checkpoints. The target-loss
+curve and defended success at the checkpoints set the subsequent budget. An
+attack that keeps improving at 500 steps is reported as unconverged.
+
 ## 6. Mechanism and utility
 
 Clean accuracy (done above), clean-answer preservation, PSNR and SSIM, perturbation residuals,
