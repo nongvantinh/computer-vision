@@ -1,0 +1,73 @@
+\chapter{Thiết kế và triển khai hệ thống}
+\section{Mô hình đe dọa}
+Người tấn công có quyền chọn giá trị màu trong miền cho phép trên một ảnh có sẵn. Họ biết trọng số mô hình, câu hỏi và nhãn đích. Họ không thay đổi trọng số, câu hỏi, chương trình tiền xử lý hay tham số sinh câu trả lời. Trong điều kiện thích ứng, họ còn biết phiên bản công cụ, cách nhúng ảnh, độ phân giải khi dựng trang và phép thu nhỏ. Đây là giả định truy cập hộp trắng.
+
+Nếu một dịch vụ chỉ cho người dùng gửi tệp rồi trả về văn bản, người dùng thường không có đủ thông tin để tính trực tiếp gradient như trong thí nghiệm. Ngược lại, một hệ thống công khai mô hình và quy trình xử lý có thể cho phép thử nghiệm ngoại tuyến trước khi gửi ảnh. Hai tình huống này khác nhau về chi phí và lượng thông tin có sẵn. Kết quả trong báo cáo mô tả tình huống thứ hai với giả định người dùng kiểm soát ảnh ở độ phân giải đầu vào của mô hình.
+
+\section{Cấu trúc phép so sánh}
+Gọi $A_0(x)$ là ảnh tạo ra khi bỏ qua bộ lọc, $A_D(x)$ là ảnh được tối ưu cho bộ lọc $D$. Với $M$ là phép sinh văn bản và $g$ là hàm chuẩn hóa, đặt
+\[
+ S(A,D;x)=\mathbf{1}\{g(M(D(A(x)),q))=g(y)\}.
+\]
+Đại lượng chính của nghiên cứu là
+\[
+ \Delta_D=\frac{1}{N}\sum_{i=1}^N
+ [S(A_D,D;x_i)-S(A_0,D;x_i)].
+\]
+Trong hiệu này, hai ảnh đối kháng được tạo khác nhau nhưng cùng đi qua một bộ lọc khi chấm. Ngược lại, khi tính chênh lệch giữa hai cách tấn công thích ứng với Dangerzone và JPEG, cả $A$ lẫn $D$ đều thay đổi. Phép so sánh thứ hai vì thế đo kết quả của hai cặp tấn công và phòng vệ. Muốn biết một nhiễu cụ thể có tác dụng qua bộ lọc khác hay không, phải giữ nguyên mảng ảnh và thay riêng $D$ khi chấm.
+
+\section{Xấp xỉ đường xử lý ảnh}
+\subsection{JPEG}
+Trong một khối ảnh, gọi $u$ là hệ số biến đổi côsin rời rạc và $s$ là bước lượng tử hóa tương ứng. Một mô tả rút gọn của hệ số sau giải mã là
+\[
+ \hat u=s\,\mathrm{round}(u/s).
+\]
+Khi $u/s$ chưa vượt ranh giới làm tròn, nhiều giá trị đầu vào cho cùng đầu ra. Ngược lại, hai giá trị rất gần nhau nằm hai phía ranh giới có thể tạo ra hai đầu ra cách nhau một bước $s$. Điều này giải thích vì sao hiệu giữa hai ảnh sau nén có thể lớn hơn hiệu ban đầu ở một số điểm.
+
+Thí nghiệm dùng Pillow với lấy mẫu màu 4:2:0 ở lượt tính xuôi. Khi tính gradient, thuật toán dùng phép xấp xỉ truyền thẳng qua bước làm tròn. Ước lượng này giúp quá trình tối ưu tiếp tục, song không cho biết chính xác khi nào hệ số sẽ vượt qua ranh giới lượng tử hóa.
+
+\subsection{Dangerzone}
+Bộ chuyển đổi tạo tài liệu từ ảnh, dựng trang và lấy mẫu lại theo hai chiều. Đầu ra của một điểm ảnh phụ thuộc nhiều vào vùng lân cận. Mô hình xấp xỉ khai thác tính chất này bằng ma trận dải tác động theo hàng và cột với tham số bề rộng dải bằng 8. Một ma trận $3\times3$ mô tả quan hệ giữa ba kênh màu. Với $X_k$ là kênh đầu vào thứ $k$, mô hình dùng cùng ma trận $B$ cho cả hai chiều và có độ lệch $b_c$ cho từng kênh, với dạng
+\[
+ \widehat D(X)_c=\sum_{k=1}^{3} C_{ck}\, B X_k B^\top + b_c .
+\]
+Việc tách hai chiều giúp giảm số hệ số cần ước lượng so với ánh xạ đầy đủ giữa mọi cặp điểm ảnh. Mô hình này chỉ mô tả phép biến đổi ảnh ở cấu hình đã đo. Nó không mô phỏng chức năng kiểm tra cấu trúc tệp.
+
+\subsection{Ba phép kiểm tra độc lập về ý nghĩa}
+Đầu tiên, 600 cặp đầu vào và đầu ra được dùng để khớp mô hình, 200 cặp còn lại để kiểm tra. Các biến thể của cùng một ảnh thuộc cùng một nhóm khi chia dữ liệu. Đây là phép chia trong tập nghiên cứu. Một phần ảnh dùng để khớp cũng xuất hiện trong đánh giá tấn công, nên kết quả chưa xác nhận khả năng khái quát trên một tập ảnh hoàn toàn khác.
+
+Tiếp theo, đặt $r=D(x+\delta)-D(x)$ và $\hat r=\widehat D(x+\delta)-\widehat D(x)$. Hai chỉ số bổ sung nhau là
+\[
+ \cos(r,\hat r)=\frac{\langle r,\hat r\rangle}{\|r\|_2\|\hat r\|_2},
+ \qquad e=\frac{\|r-\hat r\|_2}{\|r\|_2}.
+\]
+Nếu $\hat r=2r$ với $r\ne0$, độ tương đồng côsin bằng 1 nhưng sai số tương đối bằng 1. Vì thế chỉ kiểm tra sự trùng hướng có thể bỏ sót sai lệch về biên độ.
+
+\begin{table}[H]\centering
+\caption{Trung vị trên 200 hướng nhiễu thực tế ở mỗi mức. Đối chứng đồng nhất giả định nhiễu đi qua công cụ mà không thay đổi.}
+\begin{tabular}{@{}lccc@{}}\toprule
+Mức nhiễu & Côsin xấp xỉ & Côsin đồng nhất & Sai số tương đối\\\midrule
+$8/255$ & 0,977 & $\approx0{,}78$ & 21\%\\
+$16/255$ & 0,993 & $\approx0{,}78$ & 12\%\\\bottomrule
+\end{tabular}
+\end{table}
+Cuối cùng, sau khi tạo ảnh, nghiên cứu đo mất mát trên đầu ra của phần mềm thực. Mất mát của ảnh thích ứng thấp hơn ảnh đối chứng trên cả 200 ảnh ở từng điều kiện chính. Điều này cho thấy tác dụng của quá trình tối ưu còn quan sát được sau xử lý thật. Hướng nhiễu dùng trong kiểm tra do chính mô hình xấp xỉ hỗ trợ tạo ra nên chưa đại diện cho mọi hướng thay đổi có thể có.
+
+\section{Tổ chức công việc trên một GPU}
+Mỗi lượt chạy có mã riêng và lưu cấu hình, danh sách ảnh, thông tin thiết bị, phiên bản phần mềm cùng kết quả của từng công việc. Khóa của một công việc tạo nhiễu gồm mã ảnh và giới hạn biên độ trong lượt chạy đó. Khóa của công việc chấm điểm bổ sung tên bộ lọc. Cách tách này đặc biệt hữu ích khi nhiều bộ lọc cùng đánh giá ảnh được tạo trên mô hình gốc.
+
+\begin{table}[H]\centering
+\caption{Trình tự xử lý một ảnh và dữ liệu cần giữ lại}
+\small\begin{tabularx}{\linewidth}{@{}rXX@{}}\toprule
+Bước & Thao tác & Đầu ra dùng để đối chiếu\\\midrule
+1 & Đọc ảnh theo danh sách cố định và sinh câu trả lời sạch. & Mã ảnh, lớp thật, nhãn đích và câu trả lời ban đầu.\\
+2 & Kiểm tra mất mát, gradient và thực hiện PGD. & Đường mất mát, biên độ lớn nhất, thời gian và mảng ảnh.\\
+3 & Dùng cùng cấu hình xử lý ảnh sạch và ảnh có nhiễu. & Hai ảnh sau xử lý và số đo phần nhiễu còn lại.\\
+4 & Sinh văn bản từ ảnh đã xử lý. & Câu trả lời thô, mã bộ lọc và lỗi nếu có.\\
+5 & Ghép theo mã ảnh, kiểm tra độ phủ và chấm lại. & Bảng cặp bất đồng và tỷ lệ theo lớp.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Mỗi công việc ghi tệp tạm rồi đổi tên sau khi ghi xong. Khi phiên GPU bị thu hồi, chương trình có thể bỏ qua những ảnh đã có kết quả hợp lệ. Việc khôi phục một công việc đã xong khác với việc nối tiếp các bước tối ưu trên một ảnh đang làm dở. Ở trường hợp thứ hai, ngay cả hai lần chạy liên tục cùng hạt giống cũng từng cho khoảng cách cực đại $32/255$, bằng toàn bộ chiều rộng miền cho phép ở mức $16/255$.
+
+Môi trường Colab không chạy trực tiếp được cấu hình Podman không cần quyền quản trị của Dangerzone trong nghiên cứu này. Máy trạm nhận mảng ảnh, chạy công cụ thực rồi trả về ảnh PNG. GPU chỉ cần đọc các ảnh đã xử lý để sinh câu trả lời. Nhờ vậy, khi cần kiểm tra lại khâu dựng tài liệu, có thể giữ nguyên ảnh đối kháng ban đầu.

@@ -1,0 +1,66 @@
+\documentclass[a4paper,12pt,oneside]{report}
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec,polyglossia}
+\setmainlanguage{vietnamese}
+\setotherlanguage{english}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\usepackage[top=2cm,bottom=2cm,left=3cm,right=2cm]{geometry}
+\usepackage{setspace,amsmath,graphicx,booktabs,tabularx,float,tikz,titlesec}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,giveninits=true,maxbibnames=5,doi=false,isbn=false,url=false]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\addbibresource{references.bib}
+\usepackage[hidelinks,pdfauthor={Nông Văn Tình},pdftitle={Đánh giá khả năng phòng vệ của Dangerzone và JPEG trên LLaVA}]{hyperref}
+\onehalfspacing
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{.3em}
+\emergencystretch=3em
+\titleformat{\chapter}[display]{\Large\bfseries\centering}{Chương \thechapter}{6pt}{\Large}
+\titlespacing*{\chapter}{0pt}{-22pt}{18pt}
+\newcommand{\lecturer}{TS. Hứa Cẩm Hào}
+\begin{document}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{Danh mục hình}
+\renewcommand{\listtablename}{Danh mục bảng}
+\hypersetup{pageanchor=false}
+\input{chapters/titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\chapter*{TÓM TẮT}
+Khi một hệ thống nhận ảnh từ người dùng, bước làm sạch tệp có thể thay đổi cả những điểm ảnh mà mô hình dùng để trả lời câu hỏi. Báo cáo khảo sát liệu nén JPEG ở mức chất lượng 50 và quy trình xử lý ảnh qua Dangerzone có ngăn được việc ép mô hình LLaVA-1.5-7B trả lời bằng một nhãn sai định trước hay không.
+
+Trên 200 ảnh thuộc 20 lớp, nghiên cứu so sánh hai cách tạo nhiễu với cùng 500 bước tối ưu. Khi mỗi kênh màu được phép thay đổi tối đa 16 mức trên thang 255, cách tạo nhiễu bỏ qua khâu tiền xử lý đạt mục tiêu trên 167 ảnh có nhiễu chưa qua bộ lọc. Sau JPEG và Dangerzone, số ảnh đạt mục tiêu lần lượt còn 0 và 1. Khi đưa từng phép biến đổi vào quá trình tối ưu, hai con số tăng lên 42 và 146.
+
+Trên tập con 100 ảnh với bộ tối ưu có quán tính, riêng phép phóng to rồi thu nhỏ ảnh bằng Lanczos đã cho phép tấn công thành công trên 97 ảnh. Quy trình đầy đủ qua Dangerzone cho kết quả 98 ảnh. Mức thành công gần trần khiến thí nghiệm khó phân biệt các tác động nhỏ. Cả hai chuỗi tấn công chính vẫn cải thiện khi tăng số bước. Vì vậy, kết quả cho thấy tầm quan trọng của việc mô phỏng đúng khâu tiền xử lý khi đánh giá phòng vệ, còn thứ hạng giữa hai công cụ vẫn chưa thể xác định một cách tổng quát.
+
+Phân tích theo lớp cho thấy cả 17 lần đạt mục tiêu qua JPEG ở mức $8/255$ tập trung trong bốn lớp. Phân tích phổ cũng cho thấy hai nhóm ảnh có thể giữ lại lượng nhiễu tương đương nhưng khác nhau về khả năng điều khiển câu trả lời. Trên mô hình thứ hai là Qwen2-VL, phép thử sơ bộ với 20 ảnh chưa đạt tiêu chí ổn định sau 500 bước.
+
+\noindent\textbf{Từ khóa} \quad Mô hình thị giác và ngôn ngữ, nhiễu đối kháng, tái tạo tệp, JPEG, Dangerzone.
+\clearpage
+\tableofcontents
+\begingroup\singlespacing\listoffigures
+\listoftables\endgroup
+\chapter*{Danh mục từ viết tắt}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Ký hiệu & Ý nghĩa\\\midrule
+VLM & Mô hình thị giác và ngôn ngữ (Vision-Language Model)\\
+CDR & Loại bỏ thành phần nguy hiểm và tái tạo nội dung tệp (Content Disarm and Reconstruction)\\
+PGD & Hạ gradient có phép chiếu (Projected Gradient Descent)\\
+BPDA & Xấp xỉ đạo hàm khi truyền ngược (Backward Pass Differentiable Approximation)\\
+JPEG & Chuẩn nén ảnh của Joint Photographic Experts Group\\
+PSNR & Tỷ số tín hiệu trên nhiễu đỉnh (Peak Signal-to-Noise Ratio)\\
+GPU & Bộ xử lý đồ họa (Graphics Processing Unit)\\
+KTC & Khoảng tin cậy\\\bottomrule
+\end{tabularx}
+\clearpage\pagenumbering{arabic}
+\input{chapters/study}
+\input{chapters/results}
+\input{chapters/appendix}
+\clearpage
+\singlespacing
+\raggedright
+\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
+\end{document}

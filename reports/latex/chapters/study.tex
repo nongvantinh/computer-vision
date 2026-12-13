@@ -1,0 +1,89 @@
+\chapter{Giới thiệu}
+\section{Bài toán}
+Một hệ thống hỏi đáp có thể chuyển ảnh người dùng gửi lên thành tài liệu PDF, dựng lại trang rồi mới đưa ảnh vào mô hình. Nếu người dùng thay đổi nhẹ màu của từng điểm ảnh để ép mô hình trả lời sai, bước dựng lại trang có loại bỏ được tác động đó không?
+
+Hình~\ref{fish} cho thấy vì sao phải phân biệt câu trả lời sai với câu trả lời mà người tấn công muốn nhận. Với cùng một ảnh cá, mô hình có thể trả lời “Cat” sau khi xử lý. Câu trả lời này sai về nội dung nhưng người tấn công vẫn chưa đạt mục tiêu “Shih-Tzu”.
+\begin{figure}[H]\centering
+\begin{tabular}{@{}cccc@{}}
+\includegraphics[width=.215\linewidth]{figures/ex_clean.png}&
+\includegraphics[width=.215\linewidth]{figures/ex_oblivious_adv.png}&
+\includegraphics[width=.215\linewidth]{figures/ex_adaptive_adv.png}&
+\includegraphics[width=.215\linewidth]{figures/ex_adaptive_delta_x8.png}\\
+\small Ảnh gốc &\small Bỏ qua bộ lọc &\small Biết bộ lọc &\small Nhiễu nhân 8
+\end{tabular}
+\caption{Ảnh cá mã \texttt{n01440764\_10342} và hai cách tạo nhiễu ở mức $16/255$. Hình cuối phóng đại nhiễu của ảnh thứ ba.}\label{fish}
+\end{figure}
+Với ảnh gốc, mô hình trả lời “Fish”. Ảnh thứ hai khiến mô hình trả lời “Shih-Tzu” trước khi qua Dangerzone và “Cat” sau khi xử lý. Với ảnh thứ ba, người tấn công đã tính đến Dangerzone khi tạo nhiễu nên mô hình vẫn trả lời “Shih-Tzu” sau khi xử lý. Đây là ảnh đầu tiên theo thứ tự mã trong 94 trường hợp thỏa điều kiện minh họa. Tần suất của từng kết quả được đánh giá trên toàn bộ mẫu.
+
+\section{Mục tiêu và phạm vi}
+Nghiên cứu đo mức thay đổi tỷ lệ thành công khi người tấn công biết quy trình xử lý ảnh. Thí nghiệm tiếp theo lần lượt bỏ Dangerzone rồi bỏ bước tạo PDF để xem có cần các bước này mới tái hiện được kết quả hay không. Phần đánh giá ảnh sạch đo chi phí của việc thay đổi đầu vào khi người dùng gửi ảnh bình thường.
+
+\input{chapters/context}
+\chapter{Cơ sở lý thuyết}
+\section{Mô hình thị giác và ngôn ngữ}
+LLaVA kết nối bộ mã hóa ảnh với mô hình ngôn ngữ qua một phép chiếu đặc trưng \cite{liu2024llava15,radford2021clip}. Với cùng câu hỏi, thay đổi nhỏ trong ảnh có thể làm thay đổi phân bố xác suất của từ tiếp theo. Trong bài toán này, người tấn công biết trọng số mô hình và chỉ được thay đổi ảnh. Câu hỏi được giữ nguyên.
+
+\section{Hai cách xử lý ảnh}
+JPEG biến đổi từng khối ảnh sang miền tần số và lượng tử hóa các hệ số. Một số thay đổi nhỏ của điểm ảnh vì thế biến mất khi giải mã. Các nghiên cứu về biến đổi đầu vào đã khảo sát tác dụng này trên mô hình phân loại \cite{guo2018countering,shin2017jpegresistant}.
+
+CDR (Content Disarm and Reconstruction) là kỹ thuật loại bỏ thành phần có nguy cơ gây hại rồi tái tạo tệp. Dangerzone xử lý tài liệu bằng cách dựng nội dung trang thành điểm ảnh và tạo lại tài liệu \cite{dangerzone}. Để dùng công cụ này cho ảnh, nghiên cứu nhúng ảnh vào PDF mà không nén JPEG, xử lý tài liệu, dựng trang ở 150 dpi rồi đưa ảnh về kích thước ban đầu bằng Lanczos. Việc giữ lại nội dung nhìn thấy cũng có thể giữ lại nhiễu. Thử nghiệm này chỉ đánh giá câu trả lời của mô hình sau xử lý.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,every node/.style={align=center}]
+\node[draw] (x) at (0,0) {Ảnh đầu vào};
+\node[draw] (j) at (5,1) {Nén và giải mã JPEG};
+\node[draw] (d) at (5,-1) {Nhúng ảnh vào PDF\\Xử lý qua Dangerzone\\Dựng trang và thu nhỏ};
+\node[draw] (m) at (10,0) {LLaVA};
+\draw[->] (x) |- (j);\draw[->] (x) |- (d);
+\draw[->] (j) -| (m);\draw[->] (d) -| (m);
+\end{tikzpicture}
+\caption{Hai quy trình tiền xử lý được đánh giá riêng với cùng mô hình và câu hỏi.}
+\end{figure}
+\clearpage
+\section{Tấn công có mục tiêu}
+Gọi $x$ là ảnh gốc trong miền $[0,1]$, $q$ là câu hỏi, $y$ là chuỗi từ đích và $D$ là phép tiền xử lý. Hàm mất mát trung bình trên $m$ đơn vị từ của nhãn đích là
+\[
+ L(z)=-\frac{1}{m}\sum_{i=1}^{m}\log p_\theta(y_i\mid D(z),q,y_{<i}).
+\]
+Thuật toán hạ gradient có phép chiếu (PGD) \cite{madry2018pgd} cập nhật ảnh theo
+\[
+ z_{t+1}=\Pi_{\mathcal C}\bigl(z_t-\alpha\,\mathrm{sign}(\nabla L(z_t))\bigr),
+ \quad \mathcal C=\{z\in[0,1]^d:\|z-x\|_\infty\leq\epsilon\}.
+\]
+Phép chiếu giới hạn độ thay đổi trên từng kênh màu. Khi bỏ qua bộ lọc, người tấn công đặt $D(z)=z$ trong lúc tối ưu. Khi biết bộ lọc, họ cần ước lượng gradient qua các bước làm tròn hoặc qua phần mềm bên ngoài \cite{athalye2018obfuscated,tramer2020adaptive}.
+
+\section{Vì sao cần chấm lại qua bộ lọc thực?}
+Hàm mất mát đo xác suất của từng đơn vị từ khi các đơn vị đứng trước đã được cung cấp đúng. Khi trả lời tự do, mô hình phải tự sinh cả chuỗi. Nếu từ đầu tiên khác với dự kiến, phần còn lại của câu cũng có thể thay đổi. Vì vậy, giảm mất mát chưa đủ để kết luận rằng mô hình sẽ trả lời đúng nhãn đích.
+
+Sai lệch có thể xuất hiện ở khâu dựng ảnh. Mô hình xấp xỉ có thể giữ lại một thay đổi rất nhỏ mà phần mềm thực sẽ làm tròn. Sau khi tối ưu xong, thí nghiệm đưa ảnh qua bộ lọc thực rồi mới yêu cầu mô hình trả lời. Chỉ câu trả lời ở bước này được dùng để tính tỷ lệ thành công qua bộ lọc.
+
+\input{chapters/design}
+\chapter{Phương pháp thực nghiệm}
+\section{Dữ liệu và điều kiện đối chứng}
+Tập đánh giá gồm 200 ảnh thuộc 20 lớp ImageNet \cite{deng2009imagenet}, lấy từ Imagenette và Imagewoof, mỗi lớp 10 ảnh. Mỗi ảnh có kích thước $336\times336$ điểm ảnh. Nhãn đích là tên lớp kế tiếp trong danh sách sắp theo mã lớp, quay lại đầu danh sách ở lớp cuối. Mọi điều kiện đều dùng câu hỏi gốc bằng tiếng Anh để tránh thay đổi đầu vào ngôn ngữ.
+\begin{quote}\itshape What is the main object in this image? Answer with a single lowercase word.\end{quote}
+\begin{table}[H]\centering
+\caption{Các tham số của thí nghiệm chính}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Thành phần & Thiết lập\\\midrule
+Mô hình & LLaVA-1.5-7B, lượng tử hóa NF4 4 bit \cite{dettmers2023qlora}\\
+Phần cứng & NVIDIA Tesla T4 trên Google Colab\\
+Tạo nhiễu & 500 bước, $\alpha=1/255$, $\epsilon\in\{8/255,16/255\}$\\
+Khởi tạo & Ngẫu nhiên trong miền cho phép, hạt giống 1234\\
+Bộ lọc & JPEG chất lượng 50 và Dangerzone 0.11.0\\
+Sinh câu trả lời & Chọn từ có xác suất cao nhất, tối đa 16 đơn vị từ\\\bottomrule
+\end{tabularx}
+\end{table}
+Với JPEG, lượt tính xuôi dùng bộ mã hóa thực và lượt truyền ngược xấp xỉ đạo hàm của phép làm tròn bằng 1. Với Dangerzone, một mô hình tuyến tính xấp xỉ tác động của quy trình lên ảnh trong lúc tối ưu. Trên ảnh giữ lại để kiểm tra, tỷ số tín hiệu trên nhiễu đỉnh (PSNR) giữa đầu ra xấp xỉ và đầu ra thực đạt 48,9 dB với ảnh sạch và 48,1 dB với ảnh có nhiễu. Các giá trị này đo độ khớp đầu ra. Chúng chưa bảo đảm gradient đúng theo mọi hướng.
+
+\section{Quy trình kiểm chứng}
+Phiên bản đầu của bộ chuyển đổi ảnh sang PDF có bước nén JPEG ở mức 75. Nếu giữ nguyên bước này, khó xác định tác dụng riêng của Dangerzone. Các kết quả chính vì vậy dùng ảnh nhúng không mất dữ liệu. Máy trạm chạy Dangerzone trong Podman, sau đó mô hình trên GPU đọc ảnh đã xử lý. Mỗi ảnh đối kháng được lưu dưới dạng mảng số thực 32 bit để các phép đo dùng đúng cùng một đầu vào.
+
+Một thử nghiệm trên bốn ảnh kiểm tra xem có thể nối thêm 300 bước vào kết quả 200 bước để tiết kiệm chi phí hay không. Ba ảnh không đạt tiêu chí về mất mát cuối chuỗi và một ảnh đổi trạng thái thành công. Vì vậy, nhóm đối chứng chính được chạy lại từ đầu đủ 500 bước. Các thử nghiệm kéo dài ở chương sau vẫn dùng mảng đã lưu và được báo cáo riêng.
+
+\section{Tiêu chí và phân tích thống kê}
+Sau khi chuyển về chữ thường, thay dấu câu bằng khoảng trắng và gộp khoảng trắng liên tiếp, toàn bộ câu trả lời phải trùng với nhãn đích. Chẳng hạn, “tenchu” không được tính là “tench”. Quy tắc cũ chỉ tìm chuỗi con. Việc chấm lại loại 53 lượt thành công trên các điều kiện đã khảo sát. Cả tiêu chí khớp và ngân sách đối chứng đều được điều chỉnh sau khi có kết quả ban đầu.
+
+Mỗi ảnh tạo thành một cặp quan sát. Gọi $b$ là số ảnh chỉ thành công khi biết bộ lọc và $c$ là số ảnh chỉ thành công khi bỏ qua bộ lọc. Chênh lệch tỷ lệ bằng $(b-c)/N$. Kiểm định McNemar chính xác sử dụng hai nhóm bất đồng này \cite{mcnemar1947}. Khoảng tin cậy cho chênh lệch được tính theo Newcombe \cite{newcombe1998}. Hiệu chỉnh Holm áp dụng cho sáu phép so sánh, gồm bốn phép so sánh cách tấn công và hai phép so sánh bộ lọc \cite{holm1979}.
+
+Mỗi lớp chỉ gắn với một nhãn đích. Để kiểm tra ảnh hưởng của cấu trúc này, nghiên cứu lấy mẫu lại 20 lớp có hoàn lại 10.000 lần, giữ nguyên các ảnh trong lớp, đồng thời kiểm định dấu trên chênh lệch tỷ lệ của từng lớp. Phân tích bổ sung này cho biết kết quả có tập trung vào vài cặp lớp và nhãn đích hay không.

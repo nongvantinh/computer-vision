@@ -1,0 +1,46 @@
+\section{Câu hỏi nghiên cứu và cách trả lời}
+Trong một hệ thống tiếp nhận hồ sơ trực tuyến, ảnh có thể được dựng lại trước khi chuyển đến mô hình đọc nội dung. Người quản trị quan tâm đến hai loại lỗi. Một tệp có thể chứa thành phần nguy hiểm đối với phần mềm mở tệp. Một ảnh hợp lệ về định dạng cũng có thể khiến mô hình mô tả sai nội dung. Thí nghiệm tập trung vào loại lỗi thứ hai. Với ví dụ ở Hình~\ref{fish}, tệp sau xử lý vẫn hiển thị được và người quan sát vẫn thấy cá, nhưng mô hình sinh ra tên một giống chó.
+
+Bốn câu hỏi dưới đây cụ thể hóa mục tiêu của đề cương. Mỗi câu hỏi gắn với một đại lượng quan sát được và một giới hạn diễn giải.
+
+\begin{description}
+\item[Câu hỏi 1.] Khi người tấn công bỏ qua bộ lọc, bao nhiêu ảnh còn tạo ra nhãn đích sau xử lý? Để biết chi phí trên ảnh bình thường, cần đếm cả số câu trả lời sạch bị đổi.
+\item[Câu hỏi 2.] Với chi phí tương đương trên ảnh sạch, Dangerzone có lợi hơn nén JPEG hay không? Muốn trả lời trọn vẹn phải đối chiếu nhiều mức chất lượng JPEG ở cùng mức hiểu biết của người tấn công. Nghiên cứu có phép so sánh trực tiếp ở chất lượng 50 và các phép thử chuyển nhiễu sang mức 75 và 90.
+\item[Câu hỏi 3.] Bộ lọc thay đổi năng lượng và phổ của nhiễu ra sao? Phân tích dùng hiệu giữa hai ảnh đã đi qua cùng một bộ lọc. Một phép can thiệp độc lập vào từng dải tần vẫn cần thiết để xác định quan hệ nhân quả.
+\item[Câu hỏi 4.] Khi được biết bộ lọc, người tấn công khôi phục được bao nhiêu lượt thành công? Hai cách tạo nhiễu dùng cùng số bước và cùng giới hạn biên độ để so sánh theo cặp.
+\end{description}
+
+\section{Đóng góp và giới hạn của đề tài}
+Đề tài xây dựng quy trình đánh giá có thể kiểm tra lại ở cấp từng ảnh. Mỗi kết quả liên kết với ảnh gốc, nhãn đích, cấu hình bộ lọc và mảng nhiễu đã lưu. Cách tổ chức này cho phép thay quy tắc chấm điểm mà không cần tính lại gradient, đồng thời cho phép xem một ảnh cụ thể thay đổi câu trả lời ở bước nào.
+
+Đóng góp thực nghiệm nằm ở phép đối chứng tách công cụ làm sạch tài liệu khỏi các bước chuyển đổi cần thiết để đưa ảnh qua công cụ. Cùng với kiểm tra số bước tối ưu, phép đối chứng này giới hạn phạm vi kết luận về Dangerzone. Công cụ ICDR trong đề cương phụ thuộc vào thư viện thương mại và chưa được chạy. Báo cáo cũng chưa khảo sát ảnh chứa câu lệnh dưới dạng chữ.
+
+\chapter{Tổng quan nghiên cứu}
+\section{Từ sai nhãn đến điều khiển câu trả lời}
+Các nghiên cứu về ví dụ đối kháng chỉ ra rằng mô hình phân loại có thể đổi dự đoán khi đầu vào thay đổi rất ít \cite{szegedy2014intriguing,goodfellow2015explaining}. Trong bài toán phân loại, người đánh giá có thể so trực tiếp chỉ số lớp dự đoán với lớp đích. Mô hình sinh văn bản đặt ra một khó khăn khác. Cùng một đối tượng, mô hình có thể trả lời bằng tên phổ thông, tên giống hoặc một câu hoàn chỉnh.
+
+Các công trình về điều khiển đầu ra bằng ảnh cho thấy nhiễu có thể tác động đến chuỗi văn bản được sinh \cite{bailey2023imagehijacks,zhao2023evaluating,schlarmann2023adversarial}. Đề tài chọn một nhãn vô hại làm đích để tách câu hỏi về khả năng điều khiển đầu ra khỏi việc đánh giá nội dung. Nhãn được ấn định trước khi tối ưu từng ảnh. Cách làm này tránh việc chọn một câu trả lời bất kỳ sau khi đã quan sát lỗi rồi tính lỗi đó là thành công.
+
+\section{Biến đổi đầu vào và đánh giá thích ứng}
+Nén ảnh có thể làm mất những thay đổi mà một mô hình phân loại dựa vào \cite{dziugaite2016study,guo2018countering}. Tuy nhiên, một phép biến đổi có khả năng loại bỏ nhiễu đã có vẫn có thể cho phép tạo ra một nhiễu khác vượt qua nó. Các nghiên cứu về JPEG đã xét cả việc đưa phép nén vào quá trình tạo ảnh đối kháng \cite{shin2017jpegresistant,reich2024diffjpeg}.
+
+Vấn đề đặc biệt rõ khi phép biến đổi có bước làm tròn. Đạo hàm bằng không trên phần lớn miền của hàm làm tròn có thể khiến thuật toán tối ưu dừng sớm. Athalye và cộng sự đề xuất xấp xỉ đạo hàm khi truyền ngược để đánh giá các trường hợp như vậy \cite{athalye2018obfuscated}. Tramer và cộng sự nhấn mạnh việc thiết kế phép thử theo từng cơ chế phòng vệ \cite{tramer2020adaptive}. Do đó, báo cáo kiểm tra cả đường đi của gradient lẫn kết quả sau khi chạy phần mềm thực.
+
+\section{Làm sạch tệp và phục hồi ảnh}
+Một số phương pháp dùng mô hình sinh để đưa ảnh có nhiễu về gần phân bố ảnh tự nhiên \cite{samangouei2018defensegan,nie2022diffpure}. Cách tiếp cận này đòi hỏi thêm mô hình và thêm bước suy luận. Với Dangerzone, nội dung hiển thị của tài liệu được dựng lại thành điểm ảnh. Nếu hai tệp khác nhau về cấu trúc nhưng hiển thị giống nhau, việc dựng lại có thể xóa phần khác biệt về cấu trúc. Nếu chúng khác nhau ngay trong giá trị màu, một phần khác biệt có thể tồn tại trong ảnh mới.
+
+\begin{table}[H]\centering
+\caption{Phạm vi áp dụng của các cách xử lý đầu vào}
+\small\begin{tabularx}{\linewidth}{@{}p{3.2cm}XX@{}}\toprule
+Cách xử lý & Đại lượng chịu tác động & Điều cần kiểm tra\\\midrule
+Nén JPEG & Hệ số biến đổi và thông tin màu & Nhiễu còn tác dụng sau mã hóa và giải mã hay không?\\
+Dựng lại tài liệu & Cấu trúc tệp và lưới điểm ảnh & Hiệu ứng đến từ bộ chuyển đổi hay từ công cụ làm sạch?\\
+Phục hồi bằng mô hình sinh & Phân bố tín hiệu ảnh & Nội dung ngữ nghĩa còn chính xác sau phục hồi hay không?\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Phân biệt nhiễu điểm ảnh với chữ trong ảnh}
+Ảnh chứa văn bản có thể tác động đến câu trả lời vì mô hình đọc được nội dung chữ \cite{gong2025figstep,qraitem2024typographic}. Một bộ dựng trang có nhiệm vụ giữ chữ rõ nét có thể giữ nguyên cả câu lệnh xuất hiện trong ảnh. Kiểm tra tình huống này cần đo thêm khả năng đọc chữ và mức độ mô hình làm theo câu lệnh. Các phép đo năng lượng nhiễu trong báo cáo không cho biết hai đại lượng đó.
+
+\section{Vị trí của nghiên cứu}
+Từ các hướng nghiên cứu trên, phép so sánh có ý nghĩa thực tế là so sánh cùng một hệ thống khi thay đổi kiến thức của người tạo nhiễu. Việc đặt thêm hai điều kiện chỉ dùng bộ chuyển đổi và chỉ đổi kích thước giúp xác định phần nào của quy trình đủ để tái hiện kết quả. Phạm vi tổng quan là các công trình liên quan trực tiếp đến thiết kế thí nghiệm. Báo cáo không đưa ra tuyên bố về quyền ưu tiên phát hiện.

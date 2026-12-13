@@ -1,0 +1,106 @@
+\chapter{Kết quả và thảo luận}
+\section{Ảnh hưởng của việc biết bộ lọc}
+Khi chưa qua bộ lọc, ảnh tạo bằng cách tấn công bỏ qua tiền xử lý đạt mục tiêu trên 68/200 ảnh ở mức $8/255$ và 167/200 ảnh ở mức $16/255$. Sau tiền xử lý, chỉ một ảnh còn đạt mục tiêu qua Dangerzone ở cả hai mức. Đó là ảnh \texttt{n03000684\_7222} với nhãn đích “church”. Mô hình đã trả lời sai là “sculpture” với ảnh sạch qua Dangerzone.
+
+\begin{table}[H]\centering
+\caption{Số ảnh đạt mục tiêu trên 200 ảnh sau 500 bước. Chênh lệch tính bằng điểm phần trăm, kèm khoảng tin cậy 95\% theo ảnh.}
+\small
+\begin{tabular}{@{}lcrrc@{}}\toprule
+Bộ lọc & $\epsilon$ & Bỏ qua & Biết bộ lọc & Chênh lệch\\\midrule
+JPEG 50 & $8/255$ & 0 & 17 & $8{,}5\ [4{,}9\,;\,13{,}2]$\\
+Dangerzone & $8/255$ & 1 & 56 & $27{,}5\ [21{,}5\,;\,34{,}1]$\\
+JPEG 50 & $16/255$ & 0 & 42 & $21{,}0\ [15{,}6\,;\,27{,}2]$\\
+Dangerzone & $16/255$ & 1 & 146 & $72{,}5\ [65{,}7\,;\,78{,}2]$\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.106cm,y=.8cm,font=\small]
+\foreach \x in {0,20,40,60,80,100}{
+\draw[gray!30] (\x,0)--(\x,4.4);
+\node[below] at (\x,0){\x};}
+\foreach \y/\name/\a/\b/\val in {4/JPEG 50 (8)/0/8.5/{8,5},3/Dangerzone (8)/.5/28/28,2/JPEG 50 (16)/0/21/21,1/Dangerzone (16)/.5/73/73}{
+\node[left] at (0,\y){\name};
+\draw[gray,thick](\a,\y)--(\b,\y);
+\fill[black] (\a,\y) circle (2pt);
+\fill[blue!65!black] (\b,\y) circle (3pt) node[right]{\val\%};}
+\node at (48,-.95){Tỷ lệ thành công (\%)};
+\end{tikzpicture}
+\caption{Mỗi đoạn nối kết quả khi bỏ qua bộ lọc (đen) với kết quả khi biết bộ lọc (xanh). Số trong ngoặc là mức nhiễu trên thang 255.}
+\end{figure}
+
+Ở mức $16/255$, có 145 ảnh chuyển từ thất bại sang thành công qua Dangerzone khi người tấn công biết bộ lọc. Không ảnh nào chuyển theo chiều ngược lại. Chênh lệch 72,5 điểm phần trăm vì thế phản ánh thay đổi trên chính những ảnh đã thử.
+
+\section{Mức độ nhất quán giữa các lớp}
+Cả sáu phép so sánh đều có ý nghĩa thống kê ở mức 5\% sau hiệu chỉnh Holm nếu coi mỗi ảnh là một đơn vị độc lập. Khi chuyển sang kiểm định dấu theo lớp, năm phép so sánh còn có ý nghĩa. Trường hợp ngoại lệ là JPEG 50 ở mức $8/255$. Toàn bộ 17 lượt thành công đến từ bốn lớp, lần lượt có 7, 5, 3 và 2 ảnh. Mười sáu lớp còn lại đều hòa. Với bốn lớp có chênh lệch cùng chiều, xác suất hai phía theo kiểm định dấu là $2/2^4=0{,}125$. Do mỗi lớp dùng chung một nhãn đích, chưa thể tách ảnh hưởng của nội dung ảnh khỏi độ khó của từ cần sinh.
+
+\section{Ảnh hưởng của số bước tối ưu}
+Thí nghiệm trên 100 ảnh, mỗi lớp năm ảnh, dùng mức $16/255$. Từ bước 500, quá trình tối ưu tiếp tục trên các mảng đã lưu. Bảng~\ref{conv} chỉ so sánh các mốc có dữ liệu của cả hai bộ lọc.
+\begin{table}[H]\centering
+\caption{Số ảnh thành công tại từng mốc và số ảnh từng thành công tính đến mốc đó trên 100 ảnh.}\label{conv}
+\begin{tabular}{@{}rcccc@{}}\toprule
+&\multicolumn{2}{c}{JPEG 50}&\multicolumn{2}{c}{Dangerzone}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Bước & Tại mốc & Tích lũy & Tại mốc & Tích lũy\\\midrule
+500&21&21&75&75\\
+1.000&27&35&84&93\\
+2.000&37&46&91&98\\\bottomrule
+\end{tabular}
+\end{table}
+Cả hai tỷ lệ tại mốc đều tăng 16 điểm phần trăm từ 500 đến 2.000 bước, vượt ngưỡng 15 điểm đặt trước. Mức 500 bước vì thế chưa đủ để xếp hạng hai bộ lọc. Riêng Dangerzone có thêm mốc 1.500 bước với 87 ảnh thành công. Cột tích lũy của Dangerzone tính cả mốc này nên có thêm một cơ hội ghi nhận thành công.
+
+\section{Vai trò của từng bước xử lý}
+Trên cùng 100 ảnh, nghiên cứu thay bước cập nhật cố định bằng bộ tối ưu có hệ số quán tính 0,9 và bước đi giảm tuyến tính từ $1/255$ về gần 0 sau 500 bước. Nhiễu được tạo riêng cho từng quy trình. Mỗi ảnh cuối cùng đều được chấm qua đúng phép biến đổi thực tế.
+\begin{table}[H]\centering
+\caption{Tấn công thích ứng với cùng lịch cập nhật ở mức $16/255$.}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
+Quy trình xử lý & Số ảnh đạt mục tiêu\\\midrule
+Dangerzone và bộ chuyển đổi PDF & 98/100\\
+Chỉ dùng bộ chuyển đổi PDF & 98/100\\
+Chỉ phóng to và thu nhỏ bằng Lanczos & 97/100\\
+Nén JPEG ở mức chất lượng 50 & 48/100\\\bottomrule
+\end{tabularx}
+\end{table}
+Hai quy trình có PDF cho cùng trạng thái thành công trên từng ảnh. Khi so Lanczos với bộ chuyển đổi PDF, một ảnh chỉ thành công qua Lanczos và hai ảnh chỉ thành công qua PDF. Chênh lệch là $-1$ điểm phần trăm, khoảng tin cậy 95\% khi lấy mẫu lại theo cặp từ $-5$ đến $+2$ điểm. Riêng Lanczos đã tái hiện tỷ lệ thành công cao. Do chỉ còn hai hoặc ba ảnh thất bại, phép thử ít khả năng phân biệt các hiệu ứng nhỏ gần mức trần.
+
+So với JPEG 50, Lanczos có tỷ lệ thành công cao hơn 49 điểm phần trăm, khoảng tin cậy 95\% từ 39 đến 59 điểm. Phép lượng tử hóa của JPEG có thể làm mất một phần nhiễu. Tuy nhiên, cách ước lượng gradient của JPEG cũng khác với Lanczos. Dữ liệu hiện có chưa tách được hai tác động này.
+
+\section{Chất lượng câu trả lời trên ảnh sạch}
+\begin{table}[H]\centering
+\caption{Ba thước đo trên 200 ảnh sạch trong lượt đánh giá ở mức $16/255$.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Xử lý & Đúng tên lớp & Tên được chấp nhận & Giữ câu trả lời gốc\\\midrule
+Ảnh gốc & 12,5\% & 68,5\% & 100\%\\
+JPEG 50 & 14,0\% & 68,5\% & 92,0\%\\
+Dangerzone & 13,5\% & 68,5\% & 93,5\%\\\bottomrule
+\end{tabular}
+\end{table}
+Mô hình thường trả lời “dog” thay cho tên giống chó. Danh sách tên được chấp nhận cho phép dùng tên chung này và được lập sau khi xem câu trả lời. Tỷ lệ 68,5\% phụ thuộc vào lựa chọn đó. Dù tỷ lệ chung bằng nhau, JPEG làm thay đổi 16 câu trả lời và Dangerzone làm thay đổi 13 câu. Một ứng dụng cần phân biệt giống chó phải đánh giá riêng độ chính xác ở mức tên giống.
+
+\input{chapters/analysis}
+\chapter{Kết luận và hướng phát triển}
+\section{Kết luận}
+Trên 200 ảnh đã khảo sát, việc bỏ qua bộ lọc khi tạo nhiễu dẫn đến đánh giá quá cao khả năng phòng vệ. Ở mức $16/255$, nếu chỉ xem kết quả sau lọc của cách tấn công này, người đánh giá sẽ quan sát tối đa một lần thành công. Khi tính đến bộ lọc, cùng ngân sách 500 bước cho phép đạt mục tiêu trên 21\% số ảnh qua JPEG và 73\% qua Dangerzone.
+
+Khi bỏ riêng bước làm sạch tài liệu, kết quả của 100 ảnh trong thí nghiệm bổ sung giữ nguyên. Khi bỏ tiếp đường xử lý PDF, tỷ lệ thành công vẫn đạt 97\%. Trong phạm vi này, chưa thấy lợi ích phòng vệ bổ sung từ bước làm sạch của Dangerzone. Khả năng loại bỏ mã độc trong tài liệu nằm ngoài phép đo.
+
+\section{Đối chiếu với mục tiêu nghiên cứu}
+\begin{table}[H]\centering
+\caption{Mức độ trả lời bốn câu hỏi của đề cương}
+\small\begin{tabularx}{\linewidth}{@{}p{3.4cm}X@{}}\toprule
+Câu hỏi & Bằng chứng và giới hạn\\\midrule
+1. Hiệu quả và chi phí & Với nhiễu tạo trên mô hình gốc, cả hai bộ lọc làm giảm mạnh số ảnh đạt mục tiêu. Trên ảnh sạch, từ 13 đến 16 câu trả lời thay đổi dù tỷ lệ đúng theo danh sách tên được chấp nhận giữ nguyên.\\
+2. Lợi ích so với JPEG & Ở chất lượng 50, số lần thành công của tấn công thích ứng qua JPEG thấp hơn qua Dangerzone. Chưa có đủ lượt tối ưu riêng cho các mức chất lượng khác để dựng đường đánh đổi giữa chất lượng và khả năng phòng vệ.\\
+3. Cơ chế phổ & Ở mức $16/255$, trung vị tỷ số năng lượng qua JPEG xấp xỉ 0,69 ở cả hai cách tạo nhiễu, trong khi số ảnh đạt mục tiêu khác nhau 42 ảnh. Giả thuyết về vai trò nhân quả của cao tần vẫn còn mở.\\
+4. Khả năng thích ứng & Ba trong bốn chênh lệch giữa hai cách tạo nhiễu còn có ý nghĩa khi kiểm định theo lớp. Trường hợp JPEG ở mức $8/255$ cần thêm cặp lớp và nhãn đích để đánh giá.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Nếu triển khai một hệ thống hỏi đáp qua ảnh, người vận hành có thể giữ bước làm sạch tài liệu vì mục tiêu an toàn tệp. Khi nghiệm thu phần nhận dạng, cần thử lại trên ảnh được tạo cho chính quy trình đã triển khai. Thay tham số nén hoặc thay cách dựng trang cũng làm thay đổi điều kiện kiểm thử. Với ứng dụng có chi phí sai sót cao, nên xác định trước danh sách câu trả lời chấp nhận được và báo cáo riêng từng nhóm đối tượng.
+
+\section{Giới hạn và hướng kiểm chứng}
+Thí nghiệm chính dùng một mô hình lượng tử hóa, một câu hỏi và một nhãn đích cố định cho mỗi lớp. Cần hoán đổi nhãn đích giữa các ảnh trong cùng lớp để kiểm tra mức độ phụ thuộc vào từ đích. Một thí nghiệm với biên độ nhiễu nhỏ hơn cũng giúp phân biệt các quy trình đang có tỷ lệ thành công gần 100\%.
+
+Để đánh giá vai trò của tần số, có thể lần lượt loại bỏ từng dải tần của nhiễu rồi chấm lại trên cùng ảnh. Số liệu hiện tại chưa chứng minh rằng giảm năng lượng cao tần là nguyên nhân khiến tấn công thất bại. Việc so sánh trên mô hình khác cần hiệu chỉnh số bước riêng cho mô hình đó trước khi diễn giải chênh lệch.
+
+\section{Khả năng tái lập}
+Mã nguồn tại \href{https://github.com/nongvantinh/computer-vision}{\texttt{github.com/nongvantinh/computer-vision}} ghi lại cấu hình, danh sách ảnh và quy tắc phân tích. Các lượt LLaVA lưu tên mô hình nhưng thiếu mã phiên bản trọng số bất biến. Hai lượt chạy GPU cùng hạt giống có thể cho kết quả khác nhau. Để kiểm tra các bảng, cần dùng dự đoán đã lưu cùng mã kiểm tra SHA-256 của dữ liệu gốc.

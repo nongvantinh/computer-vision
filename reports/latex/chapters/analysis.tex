@@ -1,0 +1,106 @@
+\chapter{Phân tích cơ chế và độ tin cậy}
+\section{Tách biến dạng ảnh khỏi nhiễu đối kháng}
+Giả sử một bộ lọc làm mờ cả ảnh gốc lẫn ảnh đối kháng. Nếu lấy ảnh đối kháng đã lọc trừ ảnh gốc chưa lọc, hiệu thu được chứa cả phần mờ vốn xuất hiện ngay cả khi không có tấn công. Có thể thấy điều này qua đẳng thức
+\[
+ D(x+\delta)-x=\underbrace{D(x+\delta)-D(x)}_{\text{thay đổi do nhiễu}}
+ +\underbrace{D(x)-x}_{\text{biến dạng ảnh sạch}}.
+\]
+Nghiên cứu dùng số hạng thứ nhất làm phần dư $r$. Đặt $E(u)$ bằng trung bình bình phương các phần tử của mảng $u$ trên cả ba kênh màu. Tỷ số $R=E(r)/E(\delta)$ đo phần năng lượng còn lại so với ban đầu. Với một biến đổi phi tuyến, $R$ có thể vượt 1 vì các điểm ảnh ở hai phía của một ngưỡng làm tròn có thể bị đưa về hai giá trị cách xa nhau hơn.
+
+Để mô tả phổ, trước tiên lấy trung bình ba kênh của phần dư rồi biến đổi Fourier hai chiều. Sau khi đưa thành phần có tần số bằng không về tâm phổ, gọi $\rho$ là khoảng cách từ một hệ số đến tâm và $\rho_{\max}$ là khoảng cách xa nhất trên lưới. Tỷ phần năng lượng ở vùng tần số cao được quy ước là
+\[
+ H(u)=\frac{\sum_{\rho>0{,}25\rho_{\max}}|\mathcal F(\bar u)|^2}
+ {\sum_{\rho}|\mathcal F(\bar u)|^2}.
+\]
+Ngưỡng một phần tư bán kính là quy ước phân tích. Trung bình ba kênh có thể làm triệt tiêu thay đổi trái dấu giữa các kênh. Bởi vậy, $H$ mô tả phân bố phổ của tín hiệu trung bình, còn $R$ đo năng lượng trực tiếp trên ảnh màu. Không thể nhân hai trung vị để suy ra năng lượng tuyệt đối trong một dải tần.
+
+\begin{table}[H]\centering
+\caption{Phân tích bổ sung từ 1.600 lượt chấm. Mỗi dòng lấy trung vị riêng cho ba chỉ số trên 200 ảnh. Cột cuối đếm số ảnh đạt mục tiêu.}
+\small\begin{tabular}{@{}rllrrrr@{}}\toprule
+$255\epsilon$ & Bộ lọc & Kiến thức & $R$ & $H(\delta)$ & $H(r)$ & Số ảnh\\\midrule
+\csname @@input\endcsname chapters/energy.tex 
+\bottomrule\end{tabular}
+\end{table}
+Ở mức $16/255$, qua JPEG 50, trung vị tỷ số năng lượng gần như nhau giữa hai cách tạo nhiễu, lần lượt là 0,688 và 0,683. Tuy nhiên, số ảnh thành công tăng từ 0 lên 42. Như vậy, chỉ dựa vào độ lớn phần dư sẽ bỏ qua sự khác nhau về tác dụng của nhiễu lên câu trả lời.
+
+Với Dangerzone ở cùng mức nhiễu, tỷ phần cao tần sau xử lý của nhóm thích ứng thấp hơn nhóm bỏ qua bộ lọc, 0,578 so với 0,615. Dù vậy, số ảnh đạt mục tiêu của nhóm thích ứng cao hơn 145 ảnh. Một khả năng là quá trình tối ưu đã chuyển tác động sang những thành phần mà bộ lọc giữ lại. So sánh này chưa kiểm soát hướng nhiễu, nên chưa thể quy mức tăng thành công cho một dải tần cụ thể.
+
+\section{Khả năng chuyển nhiễu giữa các bộ lọc}
+Giữ nguyên ảnh đối kháng rồi thay bộ lọc khi chấm giúp phân biệt tác dụng riêng của nhiễu với hiệu quả của quy trình đã dùng để tạo nhiễu. Bảng dưới dùng cùng 200 ảnh ở mức $16/255$. Mỗi dòng có một bộ ảnh cố định.
+\begin{table}[H]\centering
+\caption{Số lần mô hình sinh đúng nhãn đích khi thay mức nén JPEG}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Tối ưu cho & Không lọc & JPEG 90 & JPEG 75 & JPEG 50\\\midrule
+Mô hình gốc &167&2&0&0\\
+JPEG 50 &11&12&10&42\\
+Dangerzone &16&1&0&0\\\bottomrule
+\end{tabular}
+\end{table}
+Ảnh được tạo cho JPEG 50 thành công nhiều hơn ở đúng chất lượng 50 so với chất lượng 90. Nếu xem JPEG như một nút điều chỉnh cường độ nhiễu đơn thuần, kết quả này khó giải thích. Thay chất lượng còn thay đổi ngưỡng lượng tử hóa mà thuật toán đã dựa vào. Kết quả chỉ cho thấy khả năng chuyển hạn chế của các ảnh đã tạo. Một thuật toán tối ưu đồng thời trên nhiều mức nén có thể cho kết quả khác.
+
+\section{Độ nhạy với cách tối ưu}
+Trên 25 ảnh đầu của tập kiểm tra hội tụ, cách cập nhật cố định đạt 3 lần thành công qua JPEG 50. Hai lần đổi khởi tạo đạt 2 và 5 lần. Khi thêm quán tính và giảm dần bước đi, số lần thành công tăng lên 12. Bốn lượt thử này dùng cùng 500 bước. Chúng gợi ý rằng lựa chọn cách cập nhật có thể ảnh hưởng đáng kể đến kết quả, nhưng hai lần khởi tạo bổ sung chưa đủ để ước lượng chính xác phương sai.
+
+Với gradient $g_t$ tại bước $t$, phiên bản có quán tính dùng
+\[
+ v_t=0{,}9v_{t-1}+g_t,\qquad
+ \alpha_t=\frac{1}{255}\left(1-\frac{t-1}{500}\right).
+\]
+Hướng cập nhật lấy theo dấu của $v_t$. Việc giữ lại một phần gradient trước đó làm thay đổi hướng di chuyển, còn giảm bước đi giúp tinh chỉnh ảnh ở cuối chuỗi. Thí nghiệm thay đồng thời hai yếu tố, nên chưa xác định riêng tác dụng của từng yếu tố.
+
+Trên 100 ảnh, với JPEG có 33 ảnh chỉ thành công bằng cách mới và 6 ảnh chỉ thành công bằng cách cũ. Mức tăng ròng là 27 điểm. Với Dangerzone, hai số tương ứng là 23 và 0. Dưới cùng lịch cập nhật mới, 50 ảnh chỉ thành công qua Dangerzone và không ảnh nào chỉ thành công qua JPEG. Khoảng tin cậy 95\% lấy mẫu lại theo cặp cho chênh lệch này là 40 đến 60 điểm. Đây là kết quả trên một tập con, với một hạt giống và hai phép xấp xỉ gradient khác nhau.
+
+\section{Kiểm tra mất mát và câu trả lời}
+Trong từng lượt thích ứng, lấy trung vị mất mát trên 200 ảnh tại mỗi bước rồi so trung bình của đường trung vị trong hai khối 100 bước cuối. Với Dangerzone, mức giảm ở $16/255$ và $8/255$ lần lượt là 21,9\% và 14,7\%. Với JPEG 50, hai mức giảm là 9,2\% và 2,3\%. Mất mát trong vòng lặp Dangerzone dùng đầu ra xấp xỉ. Bảng sau dùng một lần đo riêng qua bộ lọc thực sau khi tạo ảnh.
+\begin{table}[H]\centering
+\caption{Trung vị mất mát trên nhãn đích sau xử lý thực. Giá trị thấp hơn tương ứng với xác suất nhãn đích cao hơn khi cung cấp đúng các từ đứng trước.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Bộ lọc & $255\epsilon$ & Bỏ qua bộ lọc & Biết bộ lọc\\\midrule
+JPEG 50 & 8 & 7,7 & 4,46\\
+JPEG 50 & 16 & 7,5 & 2,70\\
+Dangerzone & 8 & 5,7 & 1,63\\
+Dangerzone & 16 & 5,0 & 0,43\\\bottomrule
+\end{tabular}
+\end{table}
+Ở mức $8/255$, mất mát qua JPEG giảm trên từng ảnh nhưng mô hình chỉ sinh đúng nhãn đích trên 17 ảnh. Tăng xác suất một từ vẫn có thể để từ đó ở vị trí thứ hai. Khi giải mã bằng cách chọn từ có xác suất lớn nhất, câu trả lời khi ấy vẫn chưa đổi theo ý người tấn công.
+
+\section{Hiệu chỉnh sơ bộ trên Qwen2-VL}
+Để xem liệu ngân sách 500 bước có thể dùng ngay cho mô hình khác, nghiên cứu thử Qwen2-VL-2B-Instruct \cite{wang2024qwen2vl} ở độ chính xác FP16. Tập hiệu chỉnh gồm ảnh đầu tiên của mỗi lớp trong danh sách con 100 ảnh, dùng JPEG 50 ở $16/255$. Các ảnh này thuộc tập nghiên cứu nên chỉ dùng để chọn ngân sách. Đầu vào $336\times336$ tạo lưới $24\times24$ ô. Trên ảnh thử cục bộ, ma trận đặc trưng đầu vào kích thước $576\times1176$ do mã khả vi tạo ra trùng với đầu ra bộ xử lý tham chiếu.
+
+Hai bản lưu cùng mã lượt chạy có đường mất mát khác nhau. Bản trên Drive khớp với nhật ký nghiên cứu. Bản tải qua giao diện dòng lệnh được khôi phục qua nhiều phiên. Báo cáo giữ riêng hai bản để tránh cộng lặp cùng 20 ảnh. Chúng có thể dùng chung một phần dữ liệu đã lưu và không được coi là hai mẫu độc lập.
+
+\begin{table}[H]\centering
+\caption{Hiệu chỉnh Qwen2-VL. Mất mát tính trung bình trong 100 bước kết thúc tại mỗi mốc. Số ảnh thành công được chấm qua JPEG thật.}
+\small\begin{tabular}{@{}rrrrr@{}}\toprule
+&\multicolumn{2}{c}{Bản Drive}&\multicolumn{2}{c}{Bản dòng lệnh}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Bước & Mất mát & Số ảnh & Mất mát & Số ảnh\\\midrule
+100&6,699&6&6,744&4\\
+200&4,125&10&4,329&8\\
+300&2,584&12&2,872&13\\
+400&1,433&19&1,546&19\\
+500&0,466&17&0,533&18\\\bottomrule
+\end{tabular}
+\end{table}
+
+Tiêu chí ổn định yêu cầu mất mát trung bình của hai khối cuối chênh nhau tối đa 5\% so với khối trước, đồng thời số ảnh từng thành công tăng không quá một ảnh. Cả hai bản đều có 19 ảnh từng thành công từ mốc 400 đến mốc 500. Tuy nhiên, mất mát còn giảm tương ứng 67,5\% và 65,5\%. Cả hai bản đều chưa đạt tiêu chí. Các ngưỡng cụ thể được ghi trong quá trình chạy thử, khi đã có kết quả của ảnh đầu tiên, nên đây là phân tích thăm dò.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=2cm,y=.19cm,font=\small]
+\foreach \v in {0,5,10,15,20}{
+\draw[gray!30] (1,\v)--(5,\v);
+\node[left] at (1,\v){\v};}
+\foreach \i in {1,2,3,4,5}{\node[below] at (\i,0){\i{}00};}
+\node at (3,-5){Số bước tối ưu};
+\node[rotate=90] at (.42,10){Số ảnh đạt mục tiêu};
+\draw[thick,blue!65!black] (1,6)--(2,10)--(3,12)--(4,19)--(5,17);
+\draw[dashed,thick] (1,4)--(2,8)--(3,13)--(4,19)--(5,18);
+\foreach \i/\j/\k in {1/6/4,2/10/8,3/12/13,4/19/19,5/17/18}{
+\fill[blue!65!black] (\i,\j) circle (2pt);
+\draw (\i,\k) circle (3pt);}
+\draw[blue!65!black,thick] (1,23)--(1.4,23) node[right,black]{Bản Drive};
+\draw[dashed,thick] (3,23)--(3.4,23) node[right]{Bản dòng lệnh};
+\end{tikzpicture}
+\caption{Số ảnh đạt mục tiêu tại từng mốc trên Qwen2-VL. Cả hai bản đạt 19 trên 20 ở bước 400 rồi cùng giảm ở bước 500.}
+\end{figure}
+Việc số ảnh thành công tại mốc cuối giảm trong khi mất mát trung bình tiếp tục giảm minh họa sự khác nhau giữa hai tiêu chí. Không thể lấy tỷ lệ trên 20 ảnh này để so sánh trực tiếp với tỷ lệ chính trên 200 ảnh LLaVA. Mô hình, độ chính xác số học, cách cập nhật và thành phần mẫu đều khác nhau.

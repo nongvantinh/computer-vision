@@ -1,0 +1,76 @@
+\appendix
+\titleformat{\chapter}[display]{\Large\bfseries\centering}{Phụ lục \thechapter}{6pt}{\Large}
+\chapter{Kết quả theo lớp và nhãn đích}
+Mỗi dòng gồm 10 ảnh. J là JPEG 50, D là Dangerzone. Số sau ký hiệu là $255\epsilon$. Tên lớp được giữ nguyên bằng tiếng Anh để đối chiếu với đầu ra mô hình, dấu gạch dưới được thay bằng khoảng trắng khi trình bày.
+\begin{table}[H]\centering
+\caption{Số ảnh đạt mục tiêu dưới tấn công thích ứng theo lớp}
+\small\singlespacing\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Lớp gốc & Nhãn đích & J8 & D8 & J16 & D16\\\midrule
+\csname @@input\endcsname chapters/classes.tex 
+\midrule Tổng & &17&56&42&146\\\bottomrule
+\end{tabular}
+\end{table}
+Ở mức $8/255$, riêng cặp “chain saw” và “church” đóng góp 7 trong 17 lượt thành công của JPEG. Nếu tạm bỏ cặp này, tỷ lệ mô tả còn $10/190=5{,}26\%$. Phép tính sau khi xem dữ liệu này minh họa độ nhạy với thành phần mẫu. Kết quả chính vẫn giữ đủ 20 lớp.
+
+\chapter{Sáu phép so sánh theo cặp}
+J và D ký hiệu mức tăng do biết bộ lọc với JPEG 50 và Dangerzone. D trừ J so sánh hai tỷ lệ khi đều biết bộ lọc. Các chênh lệch và hai đầu khoảng tin cậy (KTC) đều tính bằng điểm phần trăm. Mỗi bảng dùng hiệu chỉnh Holm riêng cho sáu phép thử.
+
+\begin{table}[H]\centering
+\caption{Kiểm định McNemar theo ảnh và khoảng Newcombe 95\%}
+\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+So sánh & $255\epsilon$ & Chênh lệch & KTC & $b/c$ & $p_{\rm Holm}$\\\midrule
+J&8&8,5&4,9 đến 13,2&17/0&$1{,}5\times10^{-5}$\\
+D&8&27,5&21,5 đến 34,1&55/0&$<10^{-6}$\\
+D trừ J&8&19,5&13,6 đến 25,7&42/3&$<10^{-6}$\\
+J&16&21,0&15,6 đến 27,2&42/0&$<10^{-6}$\\
+D&16&72,5&65,7 đến 78,2&145/0&$<10^{-6}$\\
+D trừ J&16&52,0&44,1 đến 58,7&107/3&$<10^{-6}$\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering
+\caption{Lấy mẫu lại theo lớp và kiểm định dấu. Ba số đếm theo thứ tự tăng, giảm, hòa.}
+\small\begin{tabular}{@{}lrrrr@{}}\toprule
+So sánh & $255\epsilon$ & KTC 95\% & Số lớp & $p_{\rm Holm}$ xấp xỉ\\\midrule
+J&8&1,5 đến 17,5&4/0/16&0,125\\
+D&8&16,5 đến 39,5&15/0/5&0,0002\\
+D trừ J&8&11,0 đến 28,5&14/0/6&0,0004\\
+J&16&10,0 đến 33,5&10/0/10&0,004\\
+D&16&62,0 đến 82,0&20/0/0&0,00001\\
+D trừ J&16&41,5 đến 62,5&20/0/0&0,00001\\\bottomrule
+\end{tabular}
+\end{table}
+Với J8, khoảng lấy mẫu lại không chứa 0 nhưng kiểm định dấu có $p=0{,}125$. Khoảng thứ nhất dùng độ lớn của chênh lệch khi lấy lại các lớp. Kiểm định dấu bỏ qua các lớp hòa và chỉ đếm chiều thay đổi. Khi chỉ còn bốn lớp, ngay cả trường hợp cả bốn cùng tăng cũng chưa đủ để bác bỏ giả thuyết hai chiều ở mức 5\%.
+
+\chapter{Đối chiếu dữ liệu và tái lập}
+\section{Từ thí nghiệm ban đầu đến kết quả chính}
+Thí nghiệm ban đầu dùng 200 bước. Sau khi chấm khớp toàn bộ nhãn, số ảnh đạt mục tiêu khi không lọc là 21, 52 và 104 trên 200 ảnh ở các mức $4/255$, $8/255$ và $16/255$. JPEG 50 không để lại lần thành công nào. Dangerzone với bộ chuyển đổi không nén JPEG có lần lượt 0, 1 và 3 lần thành công. Dữ liệu này chỉ dùng để mô tả giai đoạn ban đầu.
+
+\begin{table}[H]\centering
+\caption{Ảnh hưởng của quy tắc chấm trên cùng dự đoán thích ứng}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Bộ lọc & $255\epsilon$ & Chuỗi con & Khớp toàn bộ & Giảm\\\midrule
+JPEG 50&8&18&17&1\\
+Dangerzone&8&58&56&2\\
+JPEG 50&16&42&42&0\\
+Dangerzone&16&153&146&7\\\bottomrule
+\end{tabular}
+\end{table}
+Bốn dòng trên giải thích 10 trong 53 lượt bị loại trên toàn bộ các điều kiện. Với mức $16/255$, chênh lệch giữa hai cách tấn công thích ứng giảm từ $(153-42)/200$ xuống $(146-42)/200$, tức từ 55,5 xuống 52 điểm phần trăm. Đây là thay đổi do tiêu chí chấm trên cùng dự đoán. Việc thay 200 bước bằng 500 bước ở nhóm đối chứng lại đòi hỏi tạo ảnh mới.
+
+\section{Kiểm tra nguồn gốc dữ liệu}
+Khi chấm lại 600 trường hợp gốc chưa lọc, 581 câu trả lời trùng với lần đầu, đạt 96,8\%, thấp hơn ngưỡng yêu cầu 99\%. Kiểm tra tệp cho thấy 39 trường hợp thuộc 13 ảnh ở ba mức nhiễu có giá trị điểm ảnh khác với mảng đang lưu. Cả 19 câu trả lời sai khác đều thuộc nhóm này. Trong 561 trường hợp có đầu vào trùng nhau, tất cả câu trả lời đều trùng.
+
+Phân tích trên 561 trường hợp được bổ sung sau khi phát hiện sai lệch. Nó giúp khoanh vùng vấn đề và không thay đổi kết luận rằng phép kiểm tra ban đầu thất bại. Sáu phép so sánh chính dùng các lượt đối chứng 500 bước tạo mới. Các dòng 200 bước có sai lệch không được dùng làm đối chứng trong sáu phép so sánh đó.
+
+\section{Thứ tự tái lập từ kết quả lưu trữ}
+\begin{enumerate}
+\item Kiểm tra mã SHA-256 theo danh mục trong thư mục \texttt{docs/provenance/}. Giữ riêng bản gốc và thư mục kết quả tính lại. Kiểm tra đủ mã ảnh, đúng nhãn và không có bản ghi lỗi trước khi tính tỷ lệ.
+\item Ghép các lượt \texttt{conf\_jpeg50}, \texttt{conf\_dz\_ll} và \texttt{obl500s} theo hậu tố \texttt{\_e08} hoặc \texttt{\_e16}. Đọc trường câu trả lời trong \texttt{defense\_results.jsonl} và áp dụng hàm \texttt{exact\_match}. Cờ thành công lưu từ phiên bản cũ dùng quy tắc chuỗi con.
+\item Chạy \texttt{analyze\_confirmatory.py} với hai đối chứng 500 bước, sau đó dùng \texttt{analyze\_clustered.py} để kiểm tra theo lớp. Với nghiên cứu hội tụ, đối chiếu \texttt{analyze\_convergence.py} và \texttt{convergence\_paired.py} trên cùng tập con.
+\item Dùng \texttt{analyze\_adapter.py} và \texttt{analyze\_resample.py} cho hai phép loại bỏ thành phần. Mỗi điều kiện phải có đúng 100 mã ảnh khác nhau. Không ghép một lượt còn thiếu với các ảnh lấy từ điều kiện khác.
+\item Chương trình \texttt{tables.py} trong thư mục báo cáo tạo bảng năng lượng và bảng theo lớp từ tám nhóm dự đoán. Chương trình kiểm tra tập mã ảnh, tên lớp và nhãn đích của từng nhóm trước khi ghi bảng.
+\end{enumerate}
+
+\section{Các quyết định được đưa ra sau khi xem dữ liệu}
+Cấu trúc sáu phép thử đã được đặt ra trước các kết quả thích ứng chính. Mức nhiễu $4/255$ được loại khỏi phần thích ứng vì chi phí tính toán. Sau bước sàng lọc, ngân sách được giới hạn ở 500 bước. Đối chứng cùng ngân sách, tiêu chí khớp toàn bộ nhãn và kiểm tra theo lớp được đưa vào ở những thời điểm khác nhau sau khi có dữ liệu. Hai thí nghiệm tách thành phần được lên kế hoạch sau nghiên cứu chính và trước khi chạy từng thí nghiệm. Phân tích phổ và bảng từng lớp trong bài luận là các phân tích mô tả bổ sung.
