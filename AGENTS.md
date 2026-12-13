@@ -171,5 +171,5 @@ session that stops early is simply run again with the same settings.
   0 failed; Dangerzone via the decoupled workflow. Numbers in `results.md`.
 - [x] Final report (`docs/report/report.tex`, 7 pp). ICDR and the adaptive attacker
   (RQ4) are not covered; see its limitations section.
-- [ ] Presentation (`slides/`).
+- [x] Presentation (`slides/slides.tex` and compiled `slides/slides.pdf`).
 - Full audit: `docs/implementation/final-status.md`.

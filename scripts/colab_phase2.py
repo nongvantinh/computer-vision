@@ -678,20 +678,22 @@ def stage_qwen_smoke():
 def stage_qwen_cal():
     """One image per class, JPEG 50, to measure second-model loss convergence."""
     rid = "qwen_cal_jpeg50_e16"
-    if _attack_done(rid, n=20):
-        print(f"qwen_cal: {rid} attack already complete, skipped", flush=True)
-        return
     pull_npy(rid)
-    sh(f"python scripts/run_experiment.py --config configs/qwen2_vl.yaml "
-       f"--run-id {rid} --runs-base {LOCAL_RUNS} "
-       f"--manifest configs/qwen_cal_20.json --adaptive-defense jpeg50 "
-       f"--epsilon {CONV_EPS} --steps 500 --attack-seed 1234 "
-       f"--momentum 0.9 --step-decay --checkpoint-every 100 "
-       f"--defenses D0,jpeg50 --experiment-id {rid} "
-       f"--max-hours {SESSION_HOURS}", cwd=PROJECT, check=True)
-    push(rid)
+    if not _attack_done(rid, n=20):
+        sh(f"python scripts/run_experiment.py --config configs/qwen2_vl.yaml "
+           f"--run-id {rid} --runs-base {LOCAL_RUNS} "
+           f"--manifest configs/qwen_cal_20.json --adaptive-defense jpeg50 "
+           f"--epsilon {CONV_EPS} --steps 500 --attack-seed 1234 "
+           f"--momentum 0.9 --step-decay --checkpoint-every 100 "
+           f"--defenses D0,jpeg50 --experiment-id {rid} "
+           f"--max-hours {SESSION_HOURS}", cwd=PROJECT, check=True)
+        push(rid)
     if not _attack_done(rid, n=20):
         print(f"qwen_cal: {rid} incomplete; run again to resume", flush=True)
+        return
+    sh(f"python scripts/score_checkpoints.py --run {LOCAL_RUNS}/{rid} "
+       f"--defense jpeg50 --max-hours {SESSION_HOURS}", cwd=PROJECT, check=True)
+    push(rid)
 
 
 def stage_strong_dz():

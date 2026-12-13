@@ -317,6 +317,10 @@ in the fixed 100-image subset. It runs 500 steps through JPEG 50 at 16/255 with
 momentum 0.9, a decaying step and saved 100-step checkpoints. The target-loss
 curve and defended success at the checkpoints set the subsequent budget. An
 attack that keeps improving at 500 steps is reported as unconverged.
+The pilot is called stable only if the mean target loss over steps 401 to 500
+is within 5% of the mean over steps 301 to 400, and best-so-far exact success
+adds at most one of 20 images from checkpoint 400 to 500. Otherwise the
+second-model budget is extended or its rate is explicitly labelled budget-limited.
 
 ## 6. Mechanism and utility
 

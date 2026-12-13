@@ -288,3 +288,14 @@ evidence traceability were updated. The full raw run was copied from Drive and a
 the checksum ledger (22 recorded runs); all 194 local tests pass. Remaining review work
 includes randomized targets,
 an attack below the ceiling, an EOT baseline, a second VLM and a repeated-scoring noise floor.
+
+## 2026-12-13 Presentation and Qwen2-VL preflight
+
+The main Beamer deck now reflects the final LLaVA paper, including the paired
+matched-budget rates, class-level caveat, attack convergence and resampling
+controls. `make slides` builds its 11-page PDF. The second-model path is pinned
+to Qwen2-VL-2B-Instruct revision `1860c46f12b7449d0f5b426a7474ab715342bc65`.
+Its differentiable 336-pixel preprocessing matched the official processor's
+patch tensor exactly in a local test. A two-image T4 preflight completed two
+attacks and four real-defense evaluations with no failure. A fixed 20-image
+JPEG 50 calibration is running to choose the second-model attack budget.

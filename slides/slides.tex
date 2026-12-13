@@ -1,101 +1,159 @@
-\documentclass[aspectratio=169,10pt]{beamer}
+\documentclass[aspectratio=169,11pt]{beamer}
+% Build with XeLaTeX: make slides
 \usepackage{fontspec}
+\setmainfont{Latin Modern Sans}
 \usetheme{default}
 \usecolortheme{seahorse}
+\usepackage{booktabs,graphicx,tabularx}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{footline}[frame number]
-\setbeamerfont{title}{size=\Large}
-\usepackage{graphicx,booktabs}
-\graphicspath{{figures/}}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.8cm,text margin right=0.8cm}
+\definecolor{deepblue}{HTML}{1D4ED8}
+\newcommand{\key}[1]{\textcolor{deepblue}{\textbf{#1}}}
+\newcommand{\source}[1]{\vfill{\scriptsize\color{gray}#1}}
 
-\title{Content disarm and reconstruction as a defense for vision-language models}
-\subtitle{An empirical evaluation and adaptive-attack analysis}
+\title{Adaptive attacks on Dangerzone's image path}
+\subtitle{A paired evaluation against JPEG 50 on LLaVA-1.5-7B}
 \author{Nông Văn Tình}
 \institute{Advanced Computer Vision}
 \date{}
-
 \begin{document}
 \begin{frame}\titlepage\end{frame}
 
-\begin{frame}{Question}
+\begin{frame}{Question and scope}
+\large Can a file sanitization pipeline stop a small adversarial change to an
+image before a vision-language model reads it?
+\medskip
+\normalsize
 \begin{itemize}
-  \item A VLM reads an image. An attacker adds a small perturbation (each channel moves at most 16 of 255 levels) so the model answers with an attacker-chosen word.
-  \item Image CDR (Dangerzone) rasterizes the file and rebuilds it. Does that stop the attack better than plain JPEG compression?
-  \item Setup: LLaVA-1.5-7B (4-bit), 200 ImageNet images, 20 classes, targeted attack, success is an exact match of the target word.
+  \item The attacker changes pixels by at most $8/255$ or $16/255$ and tries to force an innocuous target label.
+  \item We compare JPEG quality 50 with Dangerzone 0.11.0's lossless image adapter.
+  \item We evaluate adversarial pixels, not Dangerzone's removal of malicious file content.
 \end{itemize}
+\source{Study and threat model: \texttt{docs/paper/paper-final.tex}, Sections 1 and 3.}
 \end{frame}
 
-\begin{frame}{Phase 1: attacks that ignore the defense}
-\begin{itemize}
-  \item Undefended, the attack succeeds on 21, 53 and 112 of 200 images at 4, 8 and 16/255.
-  \item JPEG 90, 75 and 50 remove almost all of it. The first Dangerzone adapter embeds a JPEG 75, so its result was the JPEG's.
-  \item A lossless adapter (\texttt{dangerzone\_ll}) separates the two. Both defenses reach 0 to 1 successes of 200 against a non-adaptive attacker.
-  \item Clean accuracy is 68.5\% (accepted-answer set) and unchanged by JPEG 50 or lossless Dangerzone.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Phase 2: the attacker knows the defense}
-\begin{itemize}
-  \item BPDA: the forward pass goes through the defense, the backward pass through a differentiable stand-in. JPEG uses real Pillow with a straight-through gradient. Dangerzone uses a fitted linear surrogate (48 dB on held-out images).
-  \item Surrogate check: the real tool's response along the final perturbation matches the surrogate with median cosine 0.993 (16/255) and 0.977 (8/255).
-  \item Same 500 steps for the defense-aware and the defense-unaware attacker, scored through the real defense. N = 200 paired, exact McNemar, Holm over six tests.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Result: knowing the defense raises success through both}
-\centering
-\includegraphics[width=0.62\textwidth]{asr_matched}
-
-\small Dangerzone: 56/200 and 146/200 adaptive against 1/200 oblivious. JPEG 50: 17/200 and 42/200 against 0/200. All six tests reject (Holm).
-\end{frame}
-
-\begin{frame}{Dangerzone is not harder than JPEG 50 for the adaptive attacker}
-\small
-\begin{tabular}{lcc}
+\begin{frame}{Two attackers, same images and budget}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
 \toprule
-Dangerzone minus JPEG 50, adaptive & 8/255 & 16/255 \\
+\key{Unaware} & Optimizes against the undefended model, then passes the image through the defense.\\[0.3em]
+\key{Aware} & Optimizes through a differentiable estimate of the defense. Every finished image is scored through the real tool.\\
+\bottomrule
+\end{tabularx}
+\medskip
+Both use 500 steps, the same 200 images and the same target per image. JPEG uses a straight-through gradient; Dangerzone uses a fitted linear surrogate.
+\medskip
+The primary success rule is \key{exact normalized match} to the target label.
+\source{ImageNet subset: 20 classes, 10 images per class. LLaVA-1.5-7B uses 4-bit NF4.}
+\end{frame}
+
+\begin{frame}{The matched-budget result}
+\centering
+\includegraphics[width=0.88\textwidth]{../docs/paper/figures/fig_main_matched.pdf}
+\par\medskip\raggedright\small
+An attacker that ignores the defense almost never succeeds through either tool.
+The defense-aware attack succeeds much more often through both.
+\source{Exact match; real-defense scoring; $N=200$ paired images per condition. Error bars show 95\% rate intervals.}
+\end{frame}
+
+\begin{frame}{What the paired tests support}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Defense & Budget & Unaware & Aware & Increase\\
 \midrule
-Difference (points) & +19.5 & +52.0 \\
-Holm-adjusted $p$ & $1.7\times10^{-9}$ & $1.7\times10^{-27}$ \\
+JPEG 50 & $8/255$ & 0/200 & 17/200 & +8.5 points\\
+Dangerzone & $8/255$ & 1/200 & 56/200 & +27.5 points\\
+JPEG 50 & $16/255$ & 0/200 & 42/200 & +21.0 points\\
+Dangerzone & $16/255$ & 1/200 & 146/200 & +72.5 points\\
 \bottomrule
 \end{tabular}
-
-\bigskip
-\begin{itemize}
-  \item Under this attack the sign is the reverse of the defense hypothesis: the CDR pipeline leaks more.
-  \item The surrogate for Dangerzone is a linear fit, so the attack optimizes through it easily. This says the tested surrogate attack works, not that no defense-aware attack beats JPEG.
-\end{itemize}
+\par\medskip\noindent
+The image-level tests reject after Holm correction. With \key{class as the unit}, five of six pre-specified differences remain supported. JPEG 50 at $8/255$ is concentrated in four classes; its class-level sign test gives $p=0.12$.
+\source{Each class has one fixed target, so class and target effects are confounded.}
 \end{frame}
 
-\begin{frame}{Budget check: success is still rising}
-\begin{columns}
-\column{0.5\textwidth}
-\includegraphics[width=\textwidth]{convergence_jpeg50}
-\column{0.5\textwidth}
+\begin{frame}{The attacks had not converged}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\includegraphics[width=\textwidth]{../docs/paper/figures/fig_convergence.pdf}
+\column{0.40\textwidth}
 \small
+On 100 images at $16/255$:
 \begin{itemize}
-  \item 100 images, 16/255, JPEG 50 attack: 21\% at 500 steps, 37\% at 2000.
-  \item The pre-set rule (more than 15 points) fires: 500 steps does not bound JPEG 50.
-  \item Results are reported as final-iterate rates at 500 steps, not as limits.
+  \item JPEG 50 rises from 21\% at 500 steps to 37\% at 2000.
+  \item Dangerzone rises from 75\% to 91\%.
+  \item Both rises exceed the pre-set 15-point budget rule.
 \end{itemize}
+The 500-step rates describe a compute budget, not a maximum attack success rate.
 \end{columns}
+\source{Longer runs resumed stored arrays; continuation is not equivalent to an uninterrupted attack.}
 \end{frame}
 
-\begin{frame}{What is established and what is not}
-\small
+\begin{frame}{A stronger optimizer breaks both more often}
+\large Momentum 0.9 and a decaying step, 500 steps, $16/255$, same 100 images:
+\medskip
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Attack through & Original optimizer & Stronger optimizer\\
+\midrule
+JPEG 50 & 21/100 & \key{48/100}\\
+Dangerzone & 75/100 & \key{98/100}\\
+\bottomrule
+\end{tabular}
+\par\medskip\normalsize\raggedright
+The paired difference is +50 points (95\% interval +40 to +60). The two defenses use different gradient estimates, and neither success rate is shown to have stopped rising.
+\source{These runs show an ordering for this optimizer and subset, not a converged defense ranking.}
+\end{frame}
+
+\begin{frame}{Where does the high attack rate come from?}
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Attack crafted through and scored by & Success on 100 images\\
+\midrule
+Dangerzone with lossless adapter & 98/100\\
+Adapter without Dangerzone & 98/100\\
+Plain Lanczos resampling, no PDF path & 97/100\\
+JPEG 50 & 48/100\\
+\bottomrule
+\end{tabular}
+\par\medskip\raggedright
+Plain resampling is one point below the adapter (paired 95\% interval $[-5,+2]$).
+The PDF path and Dangerzone sanitization are not needed to reproduce a high attack rate in this setup.
+\source{Near-ceiling rates and separate gradient estimates limit claims of equivalence or causal attribution.}
+\end{frame}
+
+\begin{frame}{Utility and interpretation}
 \begin{itemize}
-  \item Established: a defense-aware attack beats both defenses by a margin the oblivious attack does not (six paired tests); lossless Dangerzone leaks more than JPEG 50 under it.
-  \item Open: Dangerzone convergence (grid incomplete), restart variance and optimizer variant (probes not run), adapter-only ablation, a second model (Qwen2-VL-2B).
-  \item Limits: one model, one task, one surrogate; the clean-accuracy answer set was written after seeing the answers; the 8/255 JPEG effect (+8.5) is below the 15-point minimum effect.
-  \item Not claimed: that CDR beats JPEG.
+  \item Clean accepted-set accuracy is 68.5\% for no defense, JPEG 50 and Dangerzone on these 200 images.
+  \item JPEG 50 changes 8\% of clean answers; Dangerzone changes 6.5\%.
+  \item The accepted-answer list was written after the model's answers were seen, so this utility measure is post hoc.
+  \item The experiment covers one model, one target rule, 20 classes and one CDR tool.
 \end{itemize}
+\source{Exact class-name accuracy is only 12.5\% without a defense; the model often uses broader labels.}
 \end{frame}
 
 \begin{frame}{Takeaways}
+\large
+\begin{enumerate}
+  \item A preprocessing defense needs evaluation against an attacker that includes it in the optimization loop.
+  \item Dangerzone's image path, its adapter alone and plain resampling all allowed near-ceiling success under the stronger attack on this subset.
+  \item JPEG and Dangerzone cannot be ranked generally from these unconverged, differently built attacks.
+\end{enumerate}
+\vfill
+\normalsize Next: test another VLM, vary targets, and improve the gradient estimate for JPEG.
+\end{frame}
+
+\begin{frame}{Sources and reproducibility}
+\small
 \begin{itemize}
-  \item Evaluate preprocessing defenses against attackers that include them.
-  \item Against a non-adaptive attacker, JPEG and lossless Dangerzone look equally strong. Against an adaptive one, JPEG 50 held better in this study.
-  \item All numbers regenerate from \texttt{results/} with the scripts and checksums in the repository.
+  \item Methods: Athalye et al., 2018 (BPDA); Tramer et al., 2020 (adaptive evaluation); Madry et al., 2018 (PGD).
+  \item Model: LLaVA-1.5-7B. Tool: Dangerzone 0.11.0. Dataset: fixed ImageNet validation subset.
+  \item Code, run manifests, raw-file checksums and analysis: this repository's \texttt{src/}, \texttt{scripts/}, \texttt{configs/} and \texttt{docs/provenance/}.
+  \item Full result definitions and limitations: \texttt{docs/paper/paper-final.pdf}.
 \end{itemize}
 \end{frame}
 \end{document}

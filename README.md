@@ -16,15 +16,16 @@ it with an adaptive attacker.
 | Deliverable  | Location                     | Status |
 |--------------|------------------------------|--------|
 | Proposal     | `docs/proposal/proposal.pdf` | ✅ built |
-| Final report | `docs/report/`               | planned |
-| Presentation | `slides/`                    | planned |
-| Experiments  | `experiments/` → `results/`  | planned |
+| Final report | `docs/report/report.pdf` and `docs/paper/paper-final.pdf` | built |
+| Presentation | `slides/slides.pdf` | built |
+| Experiments  | `src/`, `scripts/`, `configs/` → `results/` | LLaVA study complete; second-model check in progress |
 
 ## Quick start
 
 ```bash
 make proposal      # build docs/proposal/proposal.pdf (XeLaTeX + biber)
 make docs          # build proposal + report + slides (as available)
+make slides        # build slides/slides.pdf with XeLaTeX
 make help          # list all targets
 uv sync            # set up the Python environment for experiments
 ```
