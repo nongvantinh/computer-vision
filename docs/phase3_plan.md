@@ -322,6 +322,16 @@ is within 5% of the mean over steps 301 to 400, and best-so-far exact success
 adds at most one of 20 images from checkpoint 400 to 500. Otherwise the
 second-model budget is extended or its rate is explicitly labelled budget-limited.
 
+**Calibration outcome (2026-12-13, `results/runs/qwen_cal_jpeg50_e16`, 20 images, JPEG 50, 16/255).**
+All 20 attacks and 100 checkpoint scores completed with no failure. Mean target loss by 100-step
+block: 6.70, 4.13, 2.58, 1.43, 0.47. The mean over steps 401 to 500 is 67% below the mean over
+steps 301 to 400, so the loss rule is not met. Exact success at checkpoints 100 to 500: 6, 10,
+12, 19, 17 of 20; best-so-far 6, 10, 14, 19, 19 (final iterate lost 2 successes between steps
+400 and 500). The registered stability rule is not satisfied: the 500-step attack on Qwen2-VL-2B
+is still improving in loss. Consequence under the rule above: the second-model budget is
+extended, or any Qwen rate at 500 steps is labelled budget-limited. No Qwen number enters the
+paper's six-test family.
+
 ## 6. Mechanism and utility
 
 Clean accuracy (done above), clean-answer preservation, PSNR and SSIM, perturbation residuals,
