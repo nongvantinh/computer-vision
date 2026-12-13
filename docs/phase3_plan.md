@@ -332,6 +332,17 @@ is still improving in loss. Consequence under the rule above: the second-model b
 extended, or any Qwen rate at 500 steps is labelled budget-limited. No Qwen number enters the
 paper's six-test family.
 
+**Extended calibration registered 2026-12-13, before it runs (`qwen_cal1000`).** The same 20 images,
+JPEG 50, 16/255, momentum 0.9, a step that decays linearly to zero over 1000 steps (a fresh run, not
+a continuation of the 500-step run), checkpoints every 100 steps, run id `qwen_cal_jpeg50_e16_s1000`.
+Stability rule shifted to the last two blocks: the mean target loss over steps 901 to 1000 is within
+5% of the mean over steps 801 to 900, and best-so-far exact success adds at most one of 20 images
+from checkpoint 900 to 1000. Because the schedule decays to zero, the loss floors at the end of any
+run; the success criterion is the check that guards against reading that floor as convergence, and
+both are reported. If the rule is met, 1000 steps is the Qwen budget. If not, the budget is extended
+once more (2000) under the same rule, or the Qwen rate is labelled budget-limited. The second-model
+comparison on the 100-image subset is not started before this is settled.
+
 ## 6. Mechanism and utility
 
 Clean accuracy (done above), clean-answer preservation, PSNR and SSIM, perturbation residuals,

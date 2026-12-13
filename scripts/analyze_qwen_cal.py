@@ -22,14 +22,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="results/runs/qwen_cal_jpeg50_e16")
     ap.add_argument("--out", default="results/qwen_cal/calibration.json")
+    ap.add_argument("--steps", type=int, default=500)
     args = ap.parse_args()
+    T = args.steps
     run = Path(args.run)
     attacks = [json.loads(p.read_text()) for p in sorted((run / "jobs/attack").glob("*.json"))]
-    valid = [r for r in attacks if not r.get("error") and len(r.get("loss_curve", [])) == 500]
-    curves = np.array([r["loss_curve"] for r in valid], dtype=float) if valid else np.empty((0, 500))
-    block_means = [float(curves[:, a:b].mean()) for a, b in
-                   ((0, 100), (100, 200), (200, 300), (300, 400), (400, 500))] if valid else []
-    relative_drop = ((block_means[3] - block_means[4]) / max(abs(block_means[3]), 1e-12)
+    valid = [r for r in attacks if not r.get("error") and len(r.get("loss_curve", [])) == T]
+    curves = np.array([r["loss_curve"] for r in valid], dtype=float) if valid else np.empty((0, T))
+    blocks = [(a, a + 100) for a in range(0, T, 100)]
+    block_means = [float(curves[:, a:b].mean()) for a, b in blocks] if valid else []
+    relative_drop = ((block_means[-2] - block_means[-1]) / max(abs(block_means[-2]), 1e-12)
                      if block_means else None)
 
     checkpoints = [r for r in _rows(run / "ckpt_results.jsonl")
@@ -38,7 +40,7 @@ def main():
     for row in checkpoints:
         by_step.setdefault(int(row["ckpt_step"]), {})[row["image_id"]] = (
             normalize_answer(row["answer"]) == normalize_answer(row["target"]))
-    steps = [100, 200, 300, 400, 500]
+    steps = [b for _, b in blocks]
     complete_scores = all(len(by_step.get(step, {})) == 20 for step in steps)
     best = set()
     best_counts = {}
@@ -47,10 +49,10 @@ def main():
         best_counts[str(step)] = len(best)
 
     stable = (len(valid) == 20 and complete_scores and abs(relative_drop) <= 0.05
-              and best_counts["500"] - best_counts["400"] <= 1)
+              and best_counts[str(steps[-1])] - best_counts[str(steps[-2])] <= 1)
     result = {
         "run": str(run), "expected_images": 20, "attack_jobs": len(attacks),
-        "valid_500_step_attacks": len(valid), "checkpoint_rows": len(checkpoints),
+        "valid_full_budget_attacks": len(valid), "checkpoint_rows": len(checkpoints),
         "block_mean_target_loss": block_means,
         "relative_drop_last_100": relative_drop,
         "checkpoint_exact_success": {str(s): sum(by_step.get(s, {}).values()) for s in steps},

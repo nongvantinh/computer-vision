@@ -696,6 +696,27 @@ def stage_qwen_cal():
     push(rid)
 
 
+def stage_qwen_cal1000():
+    """Same 20 images with a 1000-step schedule (phase3_plan section 5, extended budget)."""
+    rid = "qwen_cal_jpeg50_e16_s1000"
+    pull_npy(rid)
+    if not _attack_done(rid, n=20):
+        sh(f"python scripts/run_experiment.py --config configs/qwen2_vl.yaml "
+           f"--run-id {rid} --runs-base {LOCAL_RUNS} "
+           f"--manifest configs/qwen_cal_20.json --adaptive-defense jpeg50 "
+           f"--epsilon {CONV_EPS} --steps 1000 --attack-seed 1234 "
+           f"--momentum 0.9 --step-decay --checkpoint-every 100 "
+           f"--defenses D0,jpeg50 --experiment-id {rid} "
+           f"--max-hours {SESSION_HOURS}", cwd=PROJECT, check=True)
+        push(rid)
+    if not _attack_done(rid, n=20):
+        print(f"qwen_cal1000: {rid} incomplete; run again to resume", flush=True)
+        return
+    sh(f"python scripts/score_checkpoints.py --run {LOCAL_RUNS}/{rid} "
+       f"--defense jpeg50 --max-hours {SESSION_HOURS}", cwd=PROJECT, check=True)
+    push(rid)
+
+
 def stage_strong_dz():
     """Real-Dangerzone scoring of the equal-strength Dangerzone runs, after the local sanitize."""
     for rid, adaptive, _, n in STRONG_RUNS:
@@ -737,7 +758,7 @@ STAGES = {"controls": stage_controls, "dz_answers": stage_dz_answers, "pilot": s
           "conv_probe": stage_conv_probe, "conv_dz": stage_conv_dz,
           "strong": stage_strong, "strong_dz": stage_strong_dz,
           "adapter": stage_adapter, "resample": stage_resample,
-          "qwen_smoke": stage_qwen_smoke, "qwen_cal": stage_qwen_cal}
+          "qwen_smoke": stage_qwen_smoke, "qwen_cal": stage_qwen_cal, "qwen_cal1000": stage_qwen_cal1000}
 
 todo = [s.strip() for s in STAGE.split(",") if s.strip()]
 bad = [s for s in todo if s not in STAGES]
