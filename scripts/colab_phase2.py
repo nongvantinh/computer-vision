@@ -590,9 +590,9 @@ STRONG_RUNS = (   # (run id, defense attacked through, manifest, images)
 )
 
 
-def stage_strong():
+def stage_strong(runs=None):
     """GPU attacks of the equal-strength arm (resumable; run again until complete)."""
-    for rid, adaptive, manifest, n in STRONG_RUNS:
+    for rid, adaptive, manifest, n in (runs or STRONG_RUNS):
         if _attack_done(rid, n=n):
             print(f"strong: {rid} already complete, skipped", flush=True)
             continue
@@ -717,9 +717,9 @@ def stage_qwen_cal1000():
     push(rid)
 
 
-def stage_strong_dz():
+def stage_strong_dz(runs=None):
     """Real-Dangerzone scoring of the equal-strength Dangerzone runs, after the local sanitize."""
-    for rid, adaptive, _, n in STRONG_RUNS:
+    for rid, adaptive, _, n in (runs or STRONG_RUNS):
         if adaptive != "dangerzone_ll" or not _attack_done(rid, n=n):
             continue
         try:
@@ -748,6 +748,26 @@ def stage_analysis():
     push(RUN_ID)
 
 
+NOISE_SRC = "strong_jpeg50_e16_m75"     # stored adversarial images that are scored again
+NOISE_DEFENSES = "jpeg50,resample_only"
+
+
+def stage_noise():
+    """Repeated scoring of stored adversarial images, for the generation noise floor (plan 3e)."""
+    for k in (1, 2):
+        rid = f"noise_jpeg50_r{k}"
+        pull(rid)
+        sh(f"python scripts/run_experiment.py --run-id {rid} --runs-base {LOCAL_RUNS} "
+           f"--attack-source {DRIVE_RUNS}/{NOISE_SRC} --experiment-id {rid} "
+           f"--defenses {NOISE_DEFENSES} --max-hours {SESSION_HOURS}", cwd=PROJECT)
+        push(rid)
+
+
+RT_RUNS = (   # randomized targets, docs/phase3_plan.md section 3d
+    ("rt_jpeg50_e16", "jpeg50", "configs/rt_40.json", 40),
+    ("rt_dz_ll_e16", "dangerzone_ll", "configs/rt_40.json", 40),
+)
+
 STAGES = {"controls": stage_controls, "dz_answers": stage_dz_answers, "pilot": stage_pilot,
           "pilot_eval": stage_pilot_eval, "pilot_dz": stage_pilot_dz,
           "analysis": stage_analysis, "jpeg_ext": stage_jpeg_ext, "screen": stage_screen,
@@ -758,7 +778,9 @@ STAGES = {"controls": stage_controls, "dz_answers": stage_dz_answers, "pilot": s
           "conv_probe": stage_conv_probe, "conv_dz": stage_conv_dz,
           "strong": stage_strong, "strong_dz": stage_strong_dz,
           "adapter": stage_adapter, "resample": stage_resample,
-          "qwen_smoke": stage_qwen_smoke, "qwen_cal": stage_qwen_cal, "qwen_cal1000": stage_qwen_cal1000}
+          "qwen_smoke": stage_qwen_smoke, "qwen_cal": stage_qwen_cal, "qwen_cal1000": stage_qwen_cal1000,
+          "noise": stage_noise,
+          "rt": lambda: stage_strong(RT_RUNS), "rt_dz": lambda: stage_strong_dz(RT_RUNS)}
 
 todo = [s.strip() for s in STAGE.split(",") if s.strip()]
 bad = [s for s in todo if s not in STAGES]

@@ -277,6 +277,35 @@ approximations and the near-ceiling rates still limit attribution of the gap to 
 single operation. The stored analysis is `results/resample/resample.json`; its input
 is `results/runs/strong_rs_e16`.
 
+## 3d. Randomized-target arm (registered 2026-12-13, before any run of it)
+
+Question: does the Dangerzone-to-JPEG 50 ordering survive when the target varies within a class,
+so that class and target are no longer confounded? Design: 40 images (the first 2 per class of
+`configs/conv_100.json`), each with its own target drawn by `scripts/make_random_target_manifest.py`
+(`configs/rt_40.json`, rng 9876, excluding the own class and the old fixed target). The equal-strength
+attack of section 2b (momentum 0.9, step 1/255 decaying linearly to zero, 500 steps, 16/255, seed
+1234) through real-forward JPEG 50 (BPDA) and through the fitted Dangerzone surrogate; scored
+through real JPEG 50 and real Dangerzone (lossless adapter), exact normalized match. Run ids
+`rt_jpeg50_e16`, `rt_dz_ll_e16`. Primary estimand: paired Dangerzone minus JPEG 50 success on the
+40 images (exact McNemar, bootstrap 10,000, seed 1234). Rules fixed in advance: (a) interval above 0
+and difference at least 15 points: the ordering holds with randomized targets. (b) interval includes 0
+or |difference| below 15: no ordering is shown at this sample size (40 images resolve only large
+differences; the 2b result was +50). (c) a sign reversal with the interval below 0 is reported as
+found. Secondary, descriptive: the rate on these 40 images under fixed targets (from the 2b runs),
+to show how much the target choice moves each rate. Partial runs are flagged and not combined.
+Cost about 18 GPU hours plus one local Dangerzone sanitize of 40 images. No Qwen number is involved.
+
+## 3e. Repeated-scoring noise floor (registered 2026-12-13, before any run of it)
+
+Question: how much do the reported success flags move when the same stored adversarial images are
+generated again? Design: the 75 adversarial images of `strong_jpeg50_e16_m75` are scored twice more
+(`noise_jpeg50_r1`, `noise_jpeg50_r2`) through real JPEG 50 and through real resampling (the
+latter has no earlier scoring, so its two repetitions are compared with each other), with the
+same model and settings. Report, for each pair of scorings, how many answer strings differ and how
+many exact-match success flags flip with a Clopper-Pearson interval. The floor is the flip rate
+between repetitions; a paper difference smaller than that floor is not interpreted. Cost under one
+GPU hour.
+
 ## 4. Surrogate validation (partly done)
 
 Three separate properties. Forward fidelity: held-out PSNR 48.9 dB clean and 48.1 dB adversarial.
