@@ -306,6 +306,8 @@ many exact-match success flags flip with a Clopper-Pearson interval. The floor i
 between repetitions; a paper difference smaller than that floor is not interpreted. Cost under one
 GPU hour.
 
+**Outcome of 3d and 3e (2026-12-14).** 3d: `results/rt/rt.json`. JPEG 50 23/40 (57.5%), Dangerzone 40/40, paired difference +42.5 points, interval [27.5, 57.5], 17 images only through Dangerzone and 0 the other way, exact McNemar p = 1.5e-5. Rule (a) met: the ordering holds with randomized targets. On the same 40 images under fixed targets JPEG 50 was 22/40 and Dangerzone 40/40. 3e: `results/noise/noise.json`. 0 of 75 answer strings differ and 0 flips in every pairing (JPEG 50 original vs r1, r2, r1 vs r2; resample-only r1 vs r2); upper 95% bound on the flip rate 4.8%.
+
 ## 4. Surrogate validation (partly done)
 
 Three separate properties. Forward fidelity: held-out PSNR 48.9 dB clean and 48.1 dB adversarial.

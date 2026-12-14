@@ -77,6 +77,7 @@ converged. On a 100-image subset both success rates still rose between 500 and 2
 21\% to 37\%, Dangerzone 75\% to 91\%). With a stronger optimizer on the same subset JPEG~50
 reaches 48\% and Dangerzone 98\%, a paired gap of 50 points (interval 40 to 60), so Dangerzone
 was broken more often, with the caveats that the attacks are built differently and not converged.
+With a random target per image on 40 images the gap is $+42.5$ points (interval 27.5 to 57.5), so the ordering does not depend on the fixed target.
 The same attack through the adapter without Dangerzone also reaches 98\%, with the same
 result on every image. Plain Lanczos enlargement and reduction without the PDF path reaches
 97\%, one point below the adapter (paired interval $[-5,+2]$). The high attack rate therefore
@@ -639,6 +640,28 @@ exploits the specific defense it was given. An attacker who wants success throug
 defense has to attack that one. \emph{Limit.} The counts are small, and the attacks were
 optimized for one defense each, so this says nothing about a joint attack on several.
 
+\subsection{Experiment 4b: randomized targets and scoring noise}
+\emph{Question.} Does the Dangerzone-to-JPEG~50 ordering survive when the target varies within
+a class, so that class and target are no longer confounded? \emph{Design.} Forty images (the
+first two of each of the 20 classes in the 100-image subset) each received its own target, drawn
+at random from the other 19 class names, excluding the old fixed target. The equal-strength attack
+of Section~\ref{sec:conv} (500 steps, $16/255$) was run against JPEG~50 and against the Dangerzone
+surrogate and scored through the real defenses. The rule was fixed in advance
+(\texttt{docs/phase3\_plan.md}, section 3d): an interval above 0 with a difference of at least 15
+points means the ordering holds. \emph{Observation.} With randomized targets JPEG~50 succeeded on
+23 of 40 images (57.5\%, 95\% interval 41 to 73\%) and Dangerzone on 40 of 40 (100\%, 91 to 100\%).
+The paired difference is $+42.5$ points (interval 27.5 to 57.5; 17 images succeed only through
+Dangerzone, none only through JPEG~50; exact McNemar $p=1.5\times10^{-5}$). On the same 40 images
+under the fixed targets the rates were 22 of 40 and 40 of 40. \emph{Interpretation.} The
+registered rule is met: the ordering does not depend on the fixed target. Randomizing the
+target did not change either rate by more than one image. \emph{Limit.} Forty images from 20
+classes resolve only large differences, Dangerzone is at the ceiling, and the attack is the same
+500-step budget whose convergence is not established. A repeated-scoring check on the 75 stored
+JPEG~50 images (scored twice more through JPEG~50, and twice through plain resampling) gave no
+changed answer string and no changed success flag in any pairing; the upper 95\% bound on the
+flip rate is 4.8\%. Differences in this paper are therefore not scoring noise at that
+resolution, although the check does not cover GPU nondeterminism in the attacks themselves.
+
 \subsection{Experiment 5: attack convergence}
 \label{sec:conv}
 \emph{Question.} Does the 500-step budget limit the conclusions? \emph{Design.} For each defense
@@ -893,9 +916,10 @@ codec and a straight-through gradient, Dangerzone through a fitted linear surrog
 compares both defenses and attacks.
 \item \textbf{Clustered data and confounded targets.} The 200 images are 10 from each of 20
 classes, and each class has one fixed target (the next class in sorted order), so class and
-target cannot be separated. Success is concentrated in a few classes, which is why the JPEG~50
-effect at $8/255$ fails the class-level test. Randomized targets crossed with class and more
-classes would remove this.
+target cannot be separated in the main tables. Success is concentrated in a few classes, which is why the JPEG~50
+effect at $8/255$ fails the class-level test. A randomized-target arm on 40 images
+(Experiment 4b) reproduced the ordering, but it is small and covers one budget. More classes
+and randomized targets at $N=200$ would remove the confound.
 \item \textbf{Dangerzone as a resampler.} Our surrogate describes Dangerzone's image path as a
 chain of resamplings and a colour matrix. The adapter-only arm (Section~\ref{sec:conv}) reached the same
 98\% as Dangerzone with no discordant image. Plain resampling reached 97\%, with a paired
@@ -903,7 +927,10 @@ difference from the adapter of $-1$ point and an interval of $[-5,+2]$. These ne
 rates show that the PDF path is not needed for high success in this setup. They do not
 establish equivalence under weaker attacks or support a statement about CDR as a class.
 \item \textbf{One model, one task, one CDR tool.} One 4-bit VLM, one benign targeted task, 20
-ImageNet classes. We did not run a second VLM, a typographic or prompt-injection attack, ICDR
+ImageNet classes. A second VLM (Qwen2-VL-2B) was calibrated on 20 images but is not reported
+as a comparison: its attack reached 19 of 20 by step 600 and stayed there to 1000 steps, yet
+the registered loss-stability rule was not met (the loss is still falling because the step size
+decays to zero), so we did not run it at scale. We did not run a typographic or prompt-injection attack, ICDR
 (its code needs a commercial library and did not build), or other CDR products. The adaptive
 setting excludes $4/255$.
 \item \textbf{The surrogate is an approximation.} Its 48 to 49~dB fidelity is high and
@@ -937,7 +964,8 @@ for the Dangerzone surrogate, to estimate how far the 500-step rates are from co
 arms are done. A weaker attack that avoids the 97 to 98\% ceiling would better distinguish
 their paths.
 \item \textbf{More VLMs, datasets and tasks.} A second model and more classes would show
-whether the pattern holds beyond LLaVA-1.5-7B and these 20 classes.
+whether the pattern holds beyond LLaVA-1.5-7B and these 20 classes. The Qwen2-VL calibration
+above is a starting point, with a stability rule that does not depend on a decaying step size.
 \item \textbf{More CDR tools.} A second tool would test whether the result is specific to
 Dangerzone.
 \item \textbf{Broader multimodal attacks.} Typographic and prompt-injection settings differ
@@ -1100,6 +1128,12 @@ registration.
 \item The adapter-only and plain-resample arms were registered in
 \texttt{docs/phase3\_plan.md} after the confirmatory results, before their own runs.
 They are exploratory component checks and do not alter the six-test family.
+\item The randomized-target arm and the repeated-scoring noise floor were registered in the same
+file before their runs (2026-12-13) and are reported in full. A Qwen2-VL calibration at 500 steps
+did not meet the registered stability rule, an extended 1000-step calibration did not meet its
+loss criterion either, and the rule was left unchanged; no Qwen comparison is reported.
+\item One Dangerzone sanitize of the randomized-target arm timed out at 300 seconds and was
+rerun; the rerun completed in seconds and is the image used.
 \end{itemize}
 
 \printbibliography

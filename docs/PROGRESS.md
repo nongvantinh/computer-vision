@@ -305,3 +305,6 @@ JPEG 50 calibration is running to choose the second-model attack budget.
 
 ## 2026-12-13 Qwen2-VL extended calibration (1000 steps)
 20 images, JPEG 50, 16/255, 1000 steps, 0 failures. Exact success 6, 7, 13, 13, 14, 18, 19, 19, 18, 19 of 20 at steps 100 to 1000 (best-so-far 19 from step 600, +0 from 900 to 1000). Last-block loss 0.022, 77% below the previous block, so the registered loss criterion is not met (it cannot be under a schedule that decays to zero). Rule left unchanged; Qwen reported as exploratory and budget-limited, second-model comparison not run.
+
+## 2026-12-14 Randomized-target arm and noise floor
+Randomized targets, 40 images, 16/255 equal-strength: JPEG 50 23/40, Dangerzone 40/40, paired +42.5 points [27.5, 57.5], rule (a) met. Noise floor: 0 of 75 flips in all pairings, upper bound 4.8%. Paper section 4b, limitations, abstract, deviation list and checklist updated. One Dangerzone sanitize timed out once and was rerun.
