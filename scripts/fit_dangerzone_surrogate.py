@@ -133,9 +133,19 @@ def main() -> int:
     ap.add_argument("--out", default=None)
     ap.add_argument("--pairs-dir", default=None,
                     help="directory of real (clean/adv) outputs, e.g. from make_adapter_pairs.py")
+    ap.add_argument("--exclude-manifest", default=None,
+                    help="manifest whose images are removed from the fit and used only for an "
+                         "out-of-sample check (docs/phase3_plan.md section 3f)")
     args = ap.parse_args()
     lay = RunLayout(Path(args.run))
     pairs = load_pairs(lay, args.variant, args.pairs_dir)
+    oos = []
+    if args.exclude_manifest:
+        ex = {sanitize_id(s["image_id"]) for s in
+              json.loads(Path(args.exclude_manifest).read_text())["samples"]}
+        oos = [p for p in pairs if p[1] in ex]
+        pairs = [p for p in pairs if p[1] not in ex]
+        print(f"excluded {len(oos)} pairs of {len(ex)} evaluation images from the fit")
     print(f"{len(pairs)} (input, real-Dangerzone-output) pairs, variant={args.variant}")
     B, C, b, tr, te, forward = fit(pairs, args.band, args.steps, args.seed)
     rep = {"variant": args.variant, "band": args.band, "steps": args.steps,
@@ -143,6 +153,10 @@ def main() -> int:
            "n_heldout": int(len(te)),
            "train": evaluate(pairs, tr, forward, "train:"),
            "heldout": evaluate(pairs, te, forward, "heldout:")}
+    if oos:
+        allp = oos
+        rep["out_of_sample_evaluation_images"] = evaluate(allp, range(len(allp)), forward, "oos:")
+        rep["excluded_manifest"] = args.exclude_manifest
     out = Path(args.out) if args.out else (Path(__file__).resolve().parents[1] / "configs"
                                            / "surrogates" / f"dangerzone_{args.variant}.npz")
     out.parent.mkdir(parents=True, exist_ok=True)

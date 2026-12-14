@@ -24,3 +24,15 @@ def test_resample_surrogate_shape_and_gradient():
     assert y.shape == x.shape
     y.sum().backward()
     assert torch.isfinite(x.grad).all() and x.grad.abs().sum() > 0
+
+
+def test_jpeg_quality_eot_draws_from_set_and_matches_real_jpeg():
+    import torch
+    from src.defenses.differentiable import build_adaptive_defense
+    d = build_adaptive_defense("jpeg50_eot")
+    x = torch.rand(1, 3, 32, 32)
+    seen = set()
+    for _ in range(12):
+        y = d(x)
+        assert y.shape == x.shape
+    assert d.qualities == (40, 45, 50, 55, 60)

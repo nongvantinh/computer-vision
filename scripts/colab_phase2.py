@@ -768,6 +768,79 @@ RT_RUNS = (   # randomized targets, docs/phase3_plan.md section 3d
     ("rt_dz_ll_e16", "dangerzone_ll", "configs/rt_40.json", 40),
 )
 
+
+# ---- journal-readiness arms, docs/phase3_plan.md sections 3f to 3j (all full-strength attacks) ----
+EQ = "--momentum 0.9 --step-decay --attack-seed 1234"
+ARMS = {   # name: run id, in-loop defense, images, eps, steps, scored defenses, extra flags, config
+    "eot": dict(rid="eot_jpeg50_e16", adaptive="jpeg50_eot", n=100, eps=CONV_EPS, steps=500,
+                defs="D0,jpeg50"),
+    "conv2000": dict(rid="conv2000_jpeg50_e16", adaptive="jpeg50", n=100, eps=CONV_EPS, steps=2000,
+                     defs="D0,jpeg50", ckpt=250),
+    "refit": dict(rid="refit_dz_ll_e16", adaptive="dangerzone_ll_refit", n=100, eps=CONV_EPS,
+                  steps=500, defs="D0,jpeg50"),
+    "u8_jpeg50": dict(rid="u8_jpeg50", adaptive="jpeg50", n=100, eps="0.031372549", steps=500,
+                      defs="D0,jpeg50"),
+    "u8_dz": dict(rid="u8_dz_ll", adaptive="dangerzone_ll", n=100, eps="0.031372549", steps=500,
+                  defs="D0,jpeg50"),
+    "u8_ao": dict(rid="u8_ao_ll", adaptive="adapter_only_ll", n=100, eps="0.031372549", steps=500,
+                  defs="D0,adapter_only_ll,jpeg50"),
+    "u8_rs": dict(rid="u8_rs", adaptive="resample_only", n=100, eps="0.031372549", steps=500,
+                  defs="D0,resample_only,adapter_only_ll,jpeg50"),
+    "qwen_jpeg50": dict(rid="qwen_jpeg50_e16_s1000", adaptive="jpeg50", n=100, eps=CONV_EPS,
+                        steps=1000, defs="D0,jpeg50", config="configs/qwen2_vl.yaml"),
+    "qwen_dz": dict(rid="qwen_dz_ll_e16_s1000", adaptive="dangerzone_ll", n=100, eps=CONV_EPS,
+                    steps=1000, defs="D0,jpeg50", config="configs/qwen2_vl.yaml"),
+}
+
+
+def stage_arm(name):
+    a = ARMS[name]
+    rid, n = a["rid"], a["n"]
+    if not _attack_done(rid, n=n):
+        pull_npy(rid)
+        cfg = f"--config {a['config']} " if a.get("config") else ""
+        ck = f"--checkpoint-every {a['ckpt']} " if a.get("ckpt") else ""
+        sh(f"python scripts/run_experiment.py {cfg}--run-id {rid} --runs-base {LOCAL_RUNS} "
+           f"--manifest configs/conv_100.json --adaptive-defense {a['adaptive']} "
+           f"--epsilon {a['eps']} --steps {a['steps']} {EQ} {ck}--defenses {a['defs']} "
+           f"--experiment-id {rid} --max-hours {SESSION_HOURS}", cwd=PROJECT)
+        push(rid)
+    if not _attack_done(rid, n=n):
+        print(f"{name}: {rid} still incomplete; run the notebook again to resume", flush=True)
+        raise SystemExit(0)
+    if a.get("ckpt"):
+        pull(rid)
+        sh(f"python scripts/score_checkpoints.py --run {LOCAL_RUNS}/{rid} "
+           f"--defense jpeg50 --max-hours {SESSION_HOURS}", cwd=PROJECT)
+        push(rid)
+
+
+def stage_arm_dz(name):
+    """Real-Dangerzone scoring after the agent's local sanitize."""
+    a = ARMS[name]
+    rid, n = a["rid"], a["n"]
+    if not _attack_done(rid, n=n):
+        return
+    try:
+        scored = sum(1 for l in open(f"{DRIVE_RUNS}/{rid}/defense_results.jsonl")
+                     if '"defense": "dangerzone_ll"' in l and '"error": null' in l)
+    except OSError:
+        scored = 0
+    if scored >= n:
+        print(f"{name}: already scored through real Dangerzone, skipped", flush=True)
+        return
+    n_pngs = len(list(Path(f"{DRIVE_RUNS}/{rid}/dz_ll").glob("*__adv.png"))) \
+        if os.path.isdir(f"{DRIVE_RUNS}/{rid}/dz_ll") else 0
+    if n_pngs < n:
+        print(f"{name}: {n_pngs} sanitized images on Drive, expects {n}; skipped", flush=True)
+        return
+    pull(rid)
+    cfg = f"--config {a['config']} " if a.get("config") else ""
+    sh(f"python scripts/dangerzone_finalize.py {cfg}--run {LOCAL_RUNS}/{rid} "
+       f"--variant lossless --dz-dir {DRIVE_RUNS}/{rid}/dz_ll", cwd=PROJECT)
+    push(rid)
+
+
 STAGES = {"controls": stage_controls, "dz_answers": stage_dz_answers, "pilot": stage_pilot,
           "pilot_eval": stage_pilot_eval, "pilot_dz": stage_pilot_dz,
           "analysis": stage_analysis, "jpeg_ext": stage_jpeg_ext, "screen": stage_screen,
@@ -780,6 +853,9 @@ STAGES = {"controls": stage_controls, "dz_answers": stage_dz_answers, "pilot": s
           "adapter": stage_adapter, "resample": stage_resample,
           "qwen_smoke": stage_qwen_smoke, "qwen_cal": stage_qwen_cal, "qwen_cal1000": stage_qwen_cal1000,
           "noise": stage_noise,
+          **{k: (lambda k=k: stage_arm(k)) for k in ARMS},
+          **{k + "_score": (lambda k=k: stage_arm_dz(k))
+             for k in ("refit", "u8_dz", "qwen_dz")},
           "rt": lambda: stage_strong(RT_RUNS), "rt_dz": lambda: stage_strong_dz(RT_RUNS)}
 
 todo = [s.strip() for s in STAGE.split(",") if s.strip()]

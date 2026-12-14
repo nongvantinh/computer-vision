@@ -183,6 +183,25 @@ class DifferentiableJpeg:
         return bpda_apply(self, x)
 
 
+class JpegQualityEot:
+    """Transform-robust attacker for JPEG (docs/phase3_plan.md section 3g).
+
+    Each call draws a quality from `qualities` (real Pillow forward, differentiable-JPEG
+    backward at that quality), so the perturbation is optimized in expectation over nearby
+    quantization tables. It is scored only through the real JPEG 50.
+    """
+
+    def __init__(self, qualities=(40, 45, 50, 55, 60), seed=0):
+        self.name = "jpeg50_eot"
+        self.qualities = tuple(qualities)
+        self.rng = np.random.default_rng(seed)
+        self._jpegs = {q: DifferentiableJpeg(q) for q in self.qualities}
+
+    def __call__(self, x):
+        q = int(self.rng.choice(self.qualities))
+        return self._jpegs[q](x)
+
+
 class FittedLinearSurrogate:
     """Differentiable stand-in for the Dangerzone adapter's resampling chain.
 
@@ -253,6 +272,12 @@ def build_adaptive_defense(name: str, surrogate_dir: Path | None = None):
         s = FittedLinearSurrogate(d / "dangerzone_lossless.npz")
         s.name = "dangerzone_ll"
         return s
+    if n == "dangerzone_ll_refit":      # fitted without the 100 evaluation images (plan 3f)
+        s = FittedLinearSurrogate(d / "dangerzone_lossless_refit.npz")
+        s.name = "dangerzone_ll_refit"
+        return s
+    if n == "jpeg50_eot":
+        return JpegQualityEot((40, 45, 50, 55, 60), seed=0)
     if n == "resample_only":
         s = FittedLinearSurrogate(d / "resample_only.npz")
         s.name = "resample_only"

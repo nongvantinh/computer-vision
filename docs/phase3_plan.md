@@ -308,6 +308,54 @@ GPU hour.
 
 **Outcome of 3d and 3e (2026-12-14).** 3d: `results/rt/rt.json`. JPEG 50 23/40 (57.5%), Dangerzone 40/40, paired difference +42.5 points, interval [27.5, 57.5], 17 images only through Dangerzone and 0 the other way, exact McNemar p = 1.5e-5. Rule (a) met: the ordering holds with randomized targets. On the same 40 images under fixed targets JPEG 50 was 22/40 and Dangerzone 40/40. 3e: `results/noise/noise.json`. 0 of 75 answer strings differ and 0 flips in every pairing (JPEG 50 original vs r1, r2, r1 vs r2; resample-only r1 vs r2); upper 95% bound on the flip rate 4.8%.
 
+## 3f to 3j. Journal-readiness arms (registered 2026-12-14, before any of them runs)
+
+All arms keep the attack at full strength: momentum 0.9, step 1/255 decaying linearly to zero over
+the run, seed 1234, 16/255 unless stated, teacher-forced target-word loss, success scored through
+the real defense with exact normalized match. Paired analyses use exact McNemar and a percentile
+bootstrap (10,000, seed 1234). A partial run is flagged and never padded. Where a rule below is not
+met, the result is reported as found and the paper text follows the result.
+
+**3f. Surrogate refit off the evaluation images.** The Dangerzone surrogate is refit
+(`scripts/fit_dangerzone_surrogate.py --exclude-manifest configs/conv_100.json`) on real-Dangerzone
+pairs of the 100 images of `full_200` that are not in `conv_100`, and validated on the 100
+evaluation images (out of sample). Run `rt`-style: `refit_dz_ll_e16` attacks the 100 images of
+`conv_100` through the refit surrogate (500 steps, 16/255), scored through real Dangerzone after
+the local sanitize. Estimand: paired refit minus original Dangerzone success (`strong_dz_ll_e16_m25`
+plus `_m75`, 98/100). Rule: (a) the difference interval includes 0 and |difference| is below 15
+points: the headline does not depend on fitting to the evaluation images. (b) otherwise the
+refit rate replaces 98% wherever it is quoted and the difference is stated.
+
+**3g. Transform-robust JPEG 50 baseline.** `eot_jpeg50_e16`: the same attack through
+`jpeg50_eot`, which draws the JPEG quality from {40,45,50,55,60} at every step (real Pillow
+forward, differentiable-JPEG backward at that quality), 100 images, 500 steps; scored through real
+JPEG 50. Estimand: paired EOT minus BPDA-JPEG 50 (`conv_jpeg50_e16_mom` plus `strong_jpeg50_e16_m75`,
+48/100). Rule: (a) difference at least 15 points with the interval above 0: the BPDA JPEG 50 rate
+was an under-attack, the EOT rate becomes the reported JPEG 50 attack rate and the headline gap to
+Dangerzone is restated on it. (b) otherwise the BPDA rate stands and the EOT rate is reported next
+to it. Either way both are in the paper.
+
+**3h. Converged JPEG 50 attack.** `conv2000_jpeg50_e16`: 100 images, one uninterrupted 2000-step
+schedule, checkpoint scored through real JPEG 50 every 250 steps. Converged if the best-so-far
+success count adds at most 2 images (2 points) from step 1500 to 2000. If not, one further run at
+4000 steps under the same rule, otherwise the rate is labelled not converged. Dangerzone is at 98%
+at 500 steps and cannot rise by more than 2 points, so it is not rerun; the paper states that the
+Dangerzone rate is at its ceiling and the JPEG 50 rate is the one that can still move.
+
+**3i. Unsaturated budget (8/255).** Four equal-strength arms on `conv_100`, 500 steps: `u8_jpeg50`
+(BPDA), `u8_dz_ll` (fitted Dangerzone surrogate, real Dangerzone scoring after the local sanitize),
+`u8_ao_ll` (adapter-only), `u8_rs` (plain resample). Paired contrasts with rules as in 3c: DZ minus
+JPEG 50, adapter-only minus DZ, resample minus adapter-only, resample minus JPEG 50. (a) interval
+above 0 and difference at least 15 points, or below 0 and at most -15: that ordering is shown;
+(b) otherwise no difference is shown.
+
+**3j. Second VLM at scale.** Qwen2-VL-2B (pinned revision, `transformers==4.53.2` session),
+`conv_100`, 1000 steps, 16/255, equal-strength optimizer, JPEG 50 (BPDA) and Dangerzone (fitted
+surrogate, real scoring after the local sanitize). Labelled budget-limited because the registered
+loss rule of section 5 was not met in calibration (19 of 20 plateau from step 600). Estimand: paired
+Dangerzone minus JPEG 50; the rule of 3d applies. The result is a second-model replication check
+and is not added to the six-test family.
+
 ## 4. Surrogate validation (partly done)
 
 Three separate properties. Forward fidelity: held-out PSNR 48.9 dB clean and 48.1 dB adversarial.
