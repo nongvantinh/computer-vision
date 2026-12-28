@@ -754,6 +754,54 @@ without a PDF step on these images. \emph{Limit.} The resample-only and adapter 
 the ceiling, and their attacks use separately fitted surrogates. The result does not establish
 equivalence under a weaker attack or isolate a single causal operation behind the JPEG gap.
 
+\paragraph{Uninterrupted long attack.}
+\emph{Question.} Is the JPEG~50 rate at 500 steps a limit of the defense or of the budget?
+\emph{Design.} Registered before the run (\texttt{docs/phase3\_plan.md}, Section 3h): one
+uninterrupted 2000-step schedule with the equal-strength optimizer (the step decays to zero over
+the 2000 steps, so this is a fresh run and not a continuation), 100 images, $16/255$, a
+checkpoint scored through real JPEG~50 every 250 steps. The criterion was that the best-so-far
+count adds at most 2 images between steps 1500 and 2000. \emph{Observation.} Exact success
+at steps 250 to 2000 is 28, 35, 35, 47, 50, 59, 70 and 85 of 100, and the final iterate scored
+through real JPEG~50 is 85 of 100 (95\% interval 76 to 91\%). The best-so-far count rises from 73 at
+step 1500 to 90 at 2000, a gain of 17 images, so the criterion is not met.
+\emph{Interpretation.} The 48\% at 500 steps was budget-limited. A longer attack on the same
+images breaks JPEG~50 on most of them and brings it within 13 points of the 98\% Dangerzone
+rate. \emph{Limit.} The rate is still rising at 2000 steps, so 85\% is not a converged rate either.
+
+\paragraph{Transform-robust JPEG~50 attack.}
+\emph{Question.} Is the JPEG~50 rate low because the straight-through attack is weak?
+\emph{Design.} Registered before the run (Section 3g): the same attack with the JPEG quality
+drawn from $\{40,45,50,55,60\}$ at every step (real Pillow forward, differentiable-JPEG backward
+at that quality), 500 steps, 100 images, scored through real JPEG~50. \emph{Observation.} The
+attack reaches 45 of 100 images, against 48 for the straight-through attack (paired difference
+$-3$ points, interval $[-14,+8]$, 14 images only with the transform-robust attack and 17 only with
+the other, $p=0.72$). \emph{Interpretation.} The registered rule gives no gain, so the
+straight-through rate stands. \emph{Limit.} This is one transform-robust variant over quality
+only, at the same budget as the rate it is compared with.
+
+\paragraph{Surrogate refit away from the evaluation images.}
+\emph{Question.} Does the Dangerzone rate depend on the surrogate having been fitted to the
+images it was evaluated on? \emph{Design.} Registered before the run (Section 3f): a new surrogate
+fitted to real-Dangerzone pairs from the 100 images of the 200-image study that are not in the
+100-image subset, validated on the subset (49.7~dB on clean and 49.6~dB on adversarial images, so
+no loss of fidelity out of sample), then the equal-strength attack through it, scored through
+the real tool. \emph{Observation.} 98 of 100, the same as with the original surrogate, with one
+image each way (difference 0 points, interval $[-3,+3]$). \emph{Interpretation.} The rule for
+no dependence on the fit images is met.
+
+\paragraph{The 8/255 budget.}
+\emph{Question.} Do the component results change when the budget is smaller and the rates
+might be less saturated? \emph{Design.} Registered before the runs (Section 3i): the equal-strength
+attack at $8/255$ on the same 100 images through JPEG~50, Dangerzone, the adapter alone and plain
+resampling, each scored through its own real defense. \emph{Observation.} JPEG~50 28, Dangerzone
+94, adapter-only 97 and resample-only 98 of 100. Dangerzone minus JPEG~50 is $+66$ points
+($[+56,+75]$, 67 and 1 discordant images), resample-only minus JPEG~50 is $+70$ ($[+61,+79]$), and
+the differences among the three resampling-type paths are $+3$ ($[-2,+8]$, adapter minus
+Dangerzone) and $+1$ ($[-3,+6]$, resample minus adapter). \emph{Interpretation.} The three
+paths stay indistinguishable at the smaller budget, and the rates are still near the ceiling,
+so the budget did not remove the saturation. \emph{Limit.} The same limits as at $16/255$:
+one seed, 20 classes with one target each.
+
 \begin{table}[t]
 \centering
 \caption{Convergence arm: targeted success at $16/255$ on the same 100 images, exact match, each
