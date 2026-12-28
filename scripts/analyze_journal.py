@@ -14,19 +14,31 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from analyze_strong import MEI, cp, jl, paired, vec  # noqa: E402
+from analyze_strong import MEI, cp, jl, paired  # noqa: E402
+import analyze_strong as _as  # noqa: E402
 from src.evaluation.metrics import normalize_answer  # noqa: E402
 
 DZ_ORIG = ["strong_dz_ll_e16_m25", "strong_dz_ll_e16_m75"]
 JP_ORIG = ["conv_jpeg50_e16_mom", "strong_jpeg50_e16_m75"]
 
 
-def get(runs, rids, defense, ids, metric="exact"):
+def vec(rows, defense, metric="exact", eps=None):
+    """Like analyze_strong.vec but with the epsilon of the arm (16/255 by default, 8/255 for 3i)."""
+    eps = _as.EPS if eps is None else eps
+    out = {}
+    for r in rows:
+        if r.get("error") or r.get("defense") != defense or abs(float(r["epsilon"]) - eps) >= 1e-6:
+            continue
+        out[r["image_id"]] = int(_as.L.tiers(r["answer"], r["target"])[metric])
+    return out
+
+
+def get(runs, rids, defense, ids, metric="exact", eps=None):
     v = {}
     for r in rids:
         f = runs / r / "defense_results.jsonl"
         if f.exists():
-            v.update(vec(jl(f), defense, metric))
+            v.update(vec(jl(f), defense, metric, eps))
     return {i: v[i] for i in ids if i in v}
 
 
@@ -103,7 +115,17 @@ def main() -> int:
             gain = s[2000]["best_so_far"] - s[1500]["best_so_far"]
             rep["3h_converged"]["gain_1500_to_2000"] = gain
             rep["3h_converged"]["converged"] = gain <= 2
-    u = {k: get(runs, [rid], d, ids) for k, rid, d in (
+    E8 = 0.031372549
+    c4 = runs / "conv4000_jpeg50_e16"                                      # 3h, extension
+    if (c4 / "ckpt_results.jsonl").exists():
+        s4 = ckpt_series(c4, ids)
+        rep["3h_conv4000"] = {"series": s4, "final_defense_scored":
+                              rate(get(runs, ["conv4000_jpeg50_e16"], "jpeg50", ids))}
+        if 3500 in s4 and 4000 in s4 and s4[4000]["n_scored"] == len(ids) == s4[3500]["n_scored"]:
+            g = s4[4000]["best_so_far"] - s4[3500]["best_so_far"]
+            rep["3h_conv4000"]["gain_3500_to_4000"] = g
+            rep["3h_conv4000"]["converged"] = g <= 2
+    u = {k: get(runs, [rid], d, ids, eps=E8) for k, rid, d in (
         ("jpeg50", "u8_jpeg50", "jpeg50"), ("dz", "u8_dz_ll", "dangerzone_ll"),
         ("ao", "u8_ao_ll", "adapter_only_ll"), ("rs", "u8_rs", "resample_only"))}   # 3i
     rep["3i_u8"] = {"rates": {k: rate(v) for k, v in u.items()},

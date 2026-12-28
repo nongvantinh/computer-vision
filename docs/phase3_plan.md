@@ -356,6 +356,23 @@ loss rule of section 5 was not met in calibration (19 of 20 plateau from step 60
 Dangerzone minus JPEG 50; the rule of 3d applies. The result is a second-model replication check
 and is not added to the six-test family.
 
+**Outcomes of 3f to 3i (2026-12-28, `results/journal/journal.json`, 100 images each).**
+3f: refit-surrogate Dangerzone attack 98/100, paired difference from the original surrogate 0.0 points
+(interval [-3, +3], 1 image each way), rule (a) met: the Dangerzone rate does not depend on the surrogate
+being fitted to the evaluation images (out-of-sample fidelity 49.7 dB clean, 49.6 dB adversarial).
+3g: EOT JPEG 50 attack 45/100 against 48/100 for BPDA, difference -3.0 [-14, +8], 14 images only EOT and 17
+only BPDA, rule (b): the transform-robust attack is not stronger, the BPDA rate stands.
+3h: 2000-step JPEG 50 schedule, 100 images. Exact success at checkpoints 250 to 2000: 28, 35, 35, 47, 50,
+59, 70, 85 (best-so-far 28, 38, 44, 56, 62, 73, 78, 90); final real-JPEG 50 score 85/100. Gain in
+best-so-far from step 1500 to 2000 is 17 images, so the convergence criterion is NOT met. Under the rule
+registered in 3h one further run at 4000 steps follows (`conv4000_jpeg50_e16`, checkpoints every 500,
+converged if best-so-far adds at most 2 images from step 3500 to 4000). This changes how the 500-step
+JPEG 50 rate must be described: it was budget-limited.
+3i: 8/255, 500 steps, 100 images: JPEG 50 28, Dangerzone 94, adapter-only 97, resample-only 98 of 100.
+Dangerzone minus JPEG 50 +66 [+56, +75] (rule a); adapter-only minus Dangerzone +3 [-2, +8] (b);
+resample-only minus adapter-only +1 [-3, +6] (b); resample-only minus JPEG 50 +70 [+61, +79] (a). The
+8/255 budget is not unsaturated for the Dangerzone-type paths.
+
 ## 4. Surrogate validation (partly done)
 
 Three separate properties. Forward fidelity: held-out PSNR 48.9 dB clean and 48.1 dB adversarial.
